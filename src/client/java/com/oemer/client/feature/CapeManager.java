@@ -75,7 +75,12 @@ public final class CapeManager {
 		return name.length() > 14 ? name.substring(0, 13) + "…" : name;
 	}
 
+	/** Bilder im Ordner (kurz gecacht, damit das MenÃ¼ nicht bei jedem Bild die Festplatte liest). */
 	public static List<String> imageFiles(Path dir) {
+		return FileCache.list(dir, () -> imageFilesNow(dir));
+	}
+
+	private static List<String> imageFilesNow(Path dir) {
 		List<String> files = new ArrayList<>();
 		try {
 			Files.createDirectories(dir);

@@ -18,6 +18,7 @@ public final class OwnFiles {
 			Path f = dir.resolve(name).normalize();
 			if (!f.startsWith(dir.normalize()) || !Files.isRegularFile(f)) return false;
 			Files.delete(f);
+			FileCache.invalidate();
 			return true;
 		} catch (Exception e) {
 			OemerClient.LOGGER.warn("Konnte {} nicht löschen", name, e);

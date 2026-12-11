@@ -66,8 +66,20 @@ public final class Draw {
 		}
 	}
 
+	/** Weicher, runder Lichtfleck (ein vorberechnetes Bild, eingefärbt). alpha 0-255 = Stärke in der Mitte. */
+	public static void glow(GuiGraphicsExtractor g, int cx, int cy, int radius, int color, int alpha) {
+		if (radius <= 0 || alpha <= 0) return;
+		com.oemer.client.feature.Textures.Tex t = com.oemer.client.feature.Textures.glow();
+		if (t == null) return;
+		com.oemer.client.feature.Textures.drawTinted(g, t, cx - radius, cy - radius, radius * 2, radius * 2, alpha(color, alpha));
+	}
+
 	/** Weicher Schatten unter einer Karte (mehrere sehr durchsichtige Schichten). */
 	public static void shadow(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int strength) {
+		if (com.oemer.client.feature.FpsBoost.lite()) {
+			round(g, x - 1, y + 1, w + 2, h + 2, r + 1, Math.max(0, Math.min(255, strength / 2)) << 24);
+			return;
+		}
 		for (int i = 4; i >= 1; i--) {
 			int a = Math.max(0, Math.min(255, strength / (i + 1)));
 			round(g, x - i, y - i + 2, w + i * 2, h + i * 2, r + i, (a << 24));
@@ -152,6 +164,21 @@ public final class Draw {
 			b.append(c);
 		}
 		return b + dots;
+	}
+
+	/** Weich auslaufend (0..1 → 0..1). */
+	public static float easeOut(float t) {
+		t = Math.max(0, Math.min(1, t));
+		float u = 1 - t;
+		return 1 - u * u * u;
+	}
+
+	/** Schießt ein kleines bisschen über das Ziel hinaus und federt zurück (0..1 → 0..1). */
+	public static float easeOutBack(float t) {
+		t = Math.max(0, Math.min(1, t));
+		float c1 = 1.55f, c3 = c1 + 1;
+		float u = t - 1;
+		return 1 + c3 * u * u * u + c1 * u * u;
 	}
 
 	/** Weiche Annäherung für Animationen (unabhängig von den FPS). */

@@ -58,15 +58,16 @@ public final class Backdrop {
 					Draw.vGradient(g, 0, 0, w, h, Theme.BACKGROUND, Theme.BACKGROUND_2);
 				}
 			}
-			// zwei weiche Lichtflecken, die langsam wandern
-			glow(g, (int) (w * (0.22f + 0.06f * (float) Math.sin(t * 0.21))), (int) (h * (0.25f + 0.05f * (float) Math.cos(t * 0.17))),
+			// zwei weiche Lichtflecken, die langsam wandern (im FPS Boost weggelassen)
+			if (!com.oemer.client.feature.FpsBoost.lite()) glow(g, (int) (w * (0.22f + 0.06f * (float) Math.sin(t * 0.21))), (int) (h * (0.25f + 0.05f * (float) Math.cos(t * 0.17))),
 					Math.max(w, h) / 3, Theme.accent(), 26);
-			glow(g, (int) (w * (0.82f + 0.05f * (float) Math.cos(t * 0.13))), (int) (h * (0.85f + 0.04f * (float) Math.sin(t * 0.19))),
+			if (!com.oemer.client.feature.FpsBoost.lite()) glow(g, (int) (w * (0.82f + 0.05f * (float) Math.cos(t * 0.13))), (int) (h * (0.85f + 0.04f * (float) Math.sin(t * 0.19))),
 					Math.max(w, h) / 4, 0xFFFFFFFF, 14);
 		}
 
 		if (c.menuParticles) {
-			for (int i = 0; i < COUNT; i++) {
+			int count = com.oemer.client.feature.FpsBoost.lite() ? COUNT / 3 : COUNT;
+			for (int i = 0; i < count; i++) {
 				float y = (PY[i] - t * SPEED[i]) % 1f;
 				if (y < 0) y += 1f;
 				float x = PX[i] + 0.01f * (float) Math.sin(t * 0.5 + PHASE[i]);
@@ -113,14 +114,9 @@ public final class Backdrop {
 		return true;
 	}
 
-	/** Runder, sehr weicher Lichtfleck aus vielen durchsichtigen Ringen. */
+	/** Runder, sehr weicher Lichtfleck – ein einziges Bild statt hunderter Streifen (viel schneller). */
 	private static void glow(GuiGraphicsExtractor g, int cx, int cy, int radius, int color, int strength) {
-		int steps = 7;
-		for (int i = steps; i >= 1; i--) {
-			int r = radius * i / steps;
-			int a = Math.max(1, strength / steps);
-			Draw.round(g, cx - r, cy - r, r * 2, r * 2, r, Draw.alpha(color, a));
-		}
+		Draw.glow(g, cx, cy, radius, color, strength);
 	}
 
 	public static boolean inWorld() {

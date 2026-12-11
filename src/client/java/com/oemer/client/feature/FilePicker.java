@@ -134,6 +134,7 @@ public final class FilePicker {
 					// Sehr große Bilder gleich beim Hochladen verlustfrei verkleinern (nur unsere Kopie, nie das Original)
 					if (copied && patterns.length > 0 && patterns[0].equals("*.png")) target = ImageTools.shrinkFile(target, 2048);
 					name = target.getFileName().toString();
+					FileCache.invalidate();
 				} catch (Exception e) {
 					OemerClient.LOGGER.warn("Bild konnte nicht kopiert werden", e);
 				}

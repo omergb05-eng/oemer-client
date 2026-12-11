@@ -219,11 +219,7 @@ public final class NameShare {
 	}
 
 	private static long stampOf(String name) {
-		try {
-			return name.isEmpty() ? 0 : Files.getLastModifiedTime(folder().resolve(name)).toMillis();
-		} catch (Exception e) {
-			return 0;
-		}
+		return name.isEmpty() ? 0 : Math.max(0, FileCache.modified(folder().resolve(name)));
 	}
 
 	/** Das Logo links neben das Namensschild setzen. attachment/camera kommen aus dem Render-Zustand. */

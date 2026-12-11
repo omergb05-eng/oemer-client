@@ -132,6 +132,15 @@ public class OemerConfig {
 	public boolean distantHorizons = false;
 	public boolean kitAutoSave = true;   // beim Kit-Wechsel das alte Kit automatisch speichern
 	public int graphicsLevel = -1;       // zuletzt gewählte Grafik-Stufe (-1 = eigene)
+	public boolean graphicsV9 = false;   // einmalig: Stufen um "Turbo" erweitert
+
+	// ---- FPS Boost ----
+	public boolean fpsBoost = false;     // weit entfernte Entities/Block-Entities weglassen, sparsame Menüs
+	public int fpsEntityRange = 2;       // Index in FpsBoost.RANGES
+	public int fpsBlockRange = 2;        // Index in FpsBoost.RANGES
+	public boolean fpsCounter = false;   // FPS-Anzeige im Spiel
+	public int fpsCounterCorner = 0;     // Index in CORNERS
+	public boolean smoothMenus = true;   // Menüs ohne Welt nicht auf 60 FPS bremsen
 
 	// ---- Freunde (online) ----
 	public boolean shareMusic = true;     // meine Musik für Freunde sichtbar
@@ -196,6 +205,7 @@ public class OemerConfig {
 	public String lookImage = "web:0"; // "preset:<nr>" oder Dateiname aus looks/
 	public int lookDim = 1;             // Index in LOOK_DIM_NAMES
 	public boolean lookTitle = true;    // auch im Startscreen
+	public boolean lookMenus = true;    // auch in allen anderen Minecraft-Menüs (ohne Welt)
 	public boolean menuBlur = false;
 
 	public static final String[] KITS = {"Survival", "CPVP", "Sword", "Axe", "UHC", "SMP", "Mace"};
@@ -252,7 +262,9 @@ public class OemerConfig {
 	public static final String[] CLIP_QUALITY_NAMES = {"Niedrig (360p)", "Mittel (480p)", "Hoch (720p)"};
 	public static final String[] CLIP_FORMATS = {"MP4 (überall abspielbar)", "AVI (sofort fertig)"};
 
-	public static final String[] ACCENT_NAMES = {"Weiß", "Eisblau", "Rosa", "Lila", "Mint"};
+	public static final String[] ACCENT_NAMES = {"Weiß", "Eisblau", "Rosa", "Lila", "Mint", "Aus Bild"};
+	/** Index von "Aus Bild": Akzentfarbe passt sich deinem Hintergrundbild an. */
+	public static final int ACCENT_AUTO = 5;
 
 	public static OemerConfig get() {
 		return instance;
@@ -341,6 +353,14 @@ public class OemerConfig {
 		lowFireLevel = Math.floorMod(lowFireLevel, LOW_FIRE_NAMES.length);
 		capeFpsLevel = Math.floorMod(capeFpsLevel, CAPE_FPS.length);
 		if (searchItems == null) searchItems = new java.util.ArrayList<>();
+		if (!graphicsV9) {
+			graphicsV9 = true;
+			if (graphicsLevel >= 0) graphicsLevel++; // "Turbo" steht jetzt vorne
+		}
+		graphicsLevel = Math.max(-1, Math.min(graphicsLevel, com.oemer.client.feature.GraphicsPresets.NAMES.length - 1));
+		fpsEntityRange = Math.floorMod(fpsEntityRange, com.oemer.client.feature.FpsBoost.RANGES.length);
+		fpsBlockRange = Math.floorMod(fpsBlockRange, com.oemer.client.feature.FpsBoost.RANGES.length);
+		fpsCounterCorner = Math.floorMod(fpsCounterCorner, CORNERS.length);
 	portalLevel = Math.floorMod(portalLevel, PORTAL_NAMES.length);
 	nameMode = Math.floorMod(nameMode, 3);
 	nameColor1 = Math.floorMod(nameColor1, com.oemer.client.feature.NameStyle.COLORS.length);

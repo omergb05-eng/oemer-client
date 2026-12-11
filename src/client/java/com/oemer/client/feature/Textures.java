@@ -29,11 +29,12 @@ public final class Textures {
 	/** Bild aus einer Datei. Wird neu geladen, wenn sich die Datei ändert. null bei Fehler. */
 	public static Tex file(String slot, Path file, int maxSize) {
 		try {
-			if (file == null || !Files.isRegularFile(file)) {
+			long modified = FileCache.modified(file);
+			if (modified < 0) {
 				release(slot);
 				return null;
 			}
-			String stamp = file + "@" + Files.getLastModifiedTime(file).toMillis();
+			String stamp = file + "@" + modified;
 			if (stamp.equals(STAMP.get(slot)) && CACHE.containsKey(slot)) {
 				return CACHE.get(slot);
 			}
@@ -79,6 +80,28 @@ public final class Textures {
 		if (old != null) {
 			Minecraft.getInstance().getTextureManager().release(old.id());
 		}
+	}
+
+	/** Weißer, runder Verlauf (Mitte voll, Rand durchsichtig) für Lichtflecken. */
+	public static Tex glow() {
+		Tex t = cached("glow", "v1");
+		if (t != null) return t;
+		int s = 128;
+		BufferedImage img = new BufferedImage(s, s, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < s; y++) {
+			for (int x = 0; x < s; x++) {
+				double dx = (x + 0.5) / s * 2 - 1, dy = (y + 0.5) / s * 2 - 1;
+				double d = Math.min(1, Math.sqrt(dx * dx + dy * dy));
+				double a = (1 - d) * (1 - d) * (1 + 2 * d) * (1 - d); // weich, ohne harte Kante
+				img.setRGB(x, y, ((int) Math.round(255 * Math.max(0, a)) << 24) | 0xFFFFFF);
+			}
+		}
+		return image("glow", "v1", img);
+	}
+
+	/** Ganze Textur eingefärbt zeichnen (Farbe ARGB, Alpha = Deckkraft). */
+	public static void drawTinted(GuiGraphicsExtractor g, Tex t, int x, int y, int w, int h, int argb) {
+		g.blit(RenderPipelines.GUI_TEXTURED, t.id(), x, y, 0f, 0f, w, h, t.width(), t.height(), t.width(), t.height(), argb);
 	}
 
 	/** Ganze Textur in ein Rechteck strecken. */

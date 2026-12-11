@@ -69,9 +69,10 @@ public final class MaterialList {
 		}
 		Path p = folder().resolve(file);
 		String stamp;
-		try {
-			stamp = file + "@" + Files.getLastModifiedTime(p).toMillis();
-		} catch (Exception e) {
+		long modified = FileCache.modified(p);
+		if (modified >= 0) {
+			stamp = file + "@" + modified;
+		} else {
 			entries = Collections.emptyList();
 			error = "Datei nicht gefunden";
 			loadedStamp = "";

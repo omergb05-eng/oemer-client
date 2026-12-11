@@ -58,7 +58,7 @@ public final class Looks {
 
 	/** Lädt die Foto-Vorlage einmal herunter (im Hintergrund). true = liegt bereit. */
 	public static boolean photoReady(int i) {
-		if (java.nio.file.Files.isRegularFile(photoFile(i))) return true;
+		if (FileCache.exists(photoFile(i))) return true;
 		CompletableFuture<Boolean> f = DOWNLOADS.computeIfAbsent(i, k -> CompletableFuture.supplyAsync(() -> {
 			try {
 				java.nio.file.Files.createDirectories(photoFolder());
@@ -71,6 +71,7 @@ public final class Looks {
 					return false;
 				}
 				java.nio.file.Files.move(tmp, photoFile(k), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				FileCache.invalidate();
 				return true;
 			} catch (Exception e) {
 				com.oemer.client.OemerClient.LOGGER.warn("Vorlage {} konnte nicht geladen werden: {}", k, e.toString());
@@ -156,6 +157,96 @@ public final class Looks {
 		if (c.lookImage == null || c.lookImage.isEmpty()) c.lookImage = WEB + "0";
 		if (!c.lookImage.startsWith(PRESET) && !c.lookImage.startsWith(WEB) && !files().contains(c.lookImage)) c.lookImage = WEB + "0";
 		return texture(c.lookImage, "look");
+	}
+
+	// ------------------------------------------------- Farbe aus dem Bild
+
+	private static volatile int autoAccent = 0xFFFFFFFF;
+	private static String autoFor = "";
+	private static long autoRetryAt;
+	private static CompletableFuture<Integer> autoJob;
+
+	/**
+	 * Akzentfarbe passend zum gewählten Hintergrund (für "Aus Bild").
+	 * Wird einmal im Hintergrund berechnet, danach kostet der Aufruf nichts mehr.
+	 */
+	public static int autoAccent() {
+		String ch = OemerConfig.get().lookImage == null ? "" : OemerConfig.get().lookImage;
+		long now = System.currentTimeMillis();
+		if (!ch.equals(autoFor) && autoJob == null && now >= autoRetryAt) {
+			autoFor = ch;
+			autoJob = CompletableFuture.supplyAsync(() -> accentOf(sourceImage(ch)));
+		}
+		if (autoJob != null && autoJob.isDone()) {
+			Integer v = autoJob.getNow(null);
+			autoJob = null;
+			if (v != null) {
+				autoAccent = v;
+			} else {
+				autoFor = ""; // Bild noch nicht da (z. B. Download läuft) → gleich nochmal
+				autoRetryAt = now + 1000;
+			}
+		}
+		return autoAccent;
+	}
+
+	/** Das Bild hinter einer Wahl in klein (oder null, solange es noch nicht da ist). */
+	private static BufferedImage sourceImage(String choice) {
+		try {
+			if (choice.startsWith(WEB)) {
+				int i = index(choice, WEB, PHOTOS.length);
+				return photoReady(i) ? ImageTools.read(photoFile(i)) : null;
+			}
+			if (choice.startsWith(PRESET)) {
+				int i = Math.floorMod(Integer.parseInt(choice.substring(PRESET.length())), PresetArt.BACKGROUNDS.length);
+				return PresetArt.background(i, 320, 180);
+			}
+			return ImageTools.read(folder().resolve(choice));
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	/** Kräftige, helle Farbe aus einem Bild (Weiß bei schwarz-weißen Bildern). */
+	public static int vividColor(BufferedImage img) {
+		Integer v = accentOf(img);
+		return v == null ? 0xFFFFFFFF : v;
+	}
+
+	/** Sucht die kräftigste Farbe im Bild und macht sie hell genug für das Glas-Design. */
+	static Integer accentOf(BufferedImage img) {
+		if (img == null) return null;
+		int bins = 24;
+		double[] weight = new double[bins], rs = new double[bins], gs = new double[bins], bs = new double[bins];
+		int stepX = Math.max(1, img.getWidth() / 96), stepY = Math.max(1, img.getHeight() / 96);
+		float[] hsb = new float[3];
+		for (int y = 0; y < img.getHeight(); y += stepY) {
+			for (int x = 0; x < img.getWidth(); x += stepX) {
+				int argb = img.getRGB(x, y);
+				if ((argb >>> 24) < 128) continue;
+				int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+				java.awt.Color.RGBtoHSB(r, g, b, hsb);
+				if (hsb[2] < 0.2f || hsb[1] < 0.15f) continue;
+				double w = hsb[1] * hsb[1] * hsb[2];
+				int bin = Math.min(bins - 1, (int) (hsb[0] * bins));
+				weight[bin] += w;
+				rs[bin] += r * w;
+				gs[bin] += g * w;
+				bs[bin] += b * w;
+			}
+		}
+		int best = 0;
+		double total = 0;
+		for (int i = 0; i < bins; i++) {
+			total += weight[i];
+			if (weight[i] > weight[best]) best = i;
+		}
+		if (total < 1 || weight[best] <= 0) return 0xFFFFFFFF; // fast schwarz-weiß → Weiß passt am besten
+		int r = (int) (rs[best] / weight[best]), g = (int) (gs[best] / weight[best]), b = (int) (bs[best] / weight[best]);
+		java.awt.Color.RGBtoHSB(r, g, b, hsb);
+		float sat = Math.max(0.35f, Math.min(0.7f, hsb[1]));
+		float bri = Math.max(0.92f, hsb[2]);
+		return 0xFF000000 | (java.awt.Color.HSBtoRGB(hsb[0], sat, bri) & 0xFFFFFF);
 	}
 
 	/** Ist der Modus an und gibt es ein Bild? */

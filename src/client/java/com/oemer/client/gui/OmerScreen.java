@@ -118,6 +118,14 @@ public class OmerScreen extends Screen {
 	private double scroll;
 	private String pageKey = "";
 	private String dynKey = "";
+	/** Wann die aktuelle Seite aufgegangen ist (für die Einblend-Welle). */
+	private long pageAnimAt = System.currentTimeMillis();
+	// Gleitende Markierung in der Seitenleiste (bleibt zwischen Menüs erhalten)
+	private static float navY = -1;
+	private static long navNs;
+	/** Für den automatischen Test: Animationen aus, damit Screenshots den fertigen Zustand zeigen. */
+	public static volatile boolean calm;
+	private int navTop, navStep;
 
 	// Vorschau rechts (optional)
 	private Consumer<GuiGraphicsExtractor> previewArea;
@@ -206,6 +214,8 @@ public class OmerScreen extends Screen {
 		// ---- Seitenleiste
 		Section[] secs = Section.values();
 		int itemH = Math.min(30, (sideH - 12) / secs.length);
+		navTop = sideY + 6;
+		navStep = itemH;
 		for (int i = 0; i < secs.length; i++) {
 			Section s = secs[i];
 			int y = sideY + 6 + i * itemH;
@@ -240,6 +250,7 @@ public class OmerScreen extends Screen {
 			pageKey = key;
 			scroll = 0;
 			listening = null;
+			pageAnimAt = System.currentTimeMillis();
 		}
 
 		if (section == Section.MODS && openMod != null) {
@@ -520,6 +531,7 @@ public class OmerScreen extends Screen {
 	private List<ModInfo> mods() {
 		OemerConfig c = OemerConfig.get();
 		List<ModInfo> l = new ArrayList<>();
+		l.add(new ModInfo("fpsboost", "⚡", "FPS Boost", "Mehr FPS: Turbo-Grafik, Weit-Weg-Sachen aus, FPS-Anzeige", () -> c.fpsBoost, v -> c.fpsBoost = v, null));
 		l.add(new ModInfo("fullbright", "☀", "Fullbright", "Alles hell, auch nachts", () -> c.fullbright, v -> c.fullbright = v, null));
 		l.add(new ModInfo("freecam", "✈", "Free Cam", "Frei fliegen, nicht durch Blöcke", () -> c.freecam,
 				v -> c.freecam = v && this.minecraft.level != null, null));
@@ -649,6 +661,24 @@ public class OmerScreen extends Screen {
 				keyRow(OemerKeys.freecam, "Taste: Free Cam", "");
 				info(() -> this.minecraft.level != null ? "WASD fliegen, Leertaste hoch, Shift runter, Sprinten = schneller."
 						: "Free Cam geht nur in einer Welt oder auf Servern.");
+			}
+			case "fpsboost" -> {
+				button("⚡ Turbo-Grafik anwenden", () -> {
+					GraphicsPresets.apply(GraphicsPresets.TURBO);
+					refresh();
+				}, OmerWidgets.Style.PRIMARY, "Sichtweite 4, keine Wolken/Schatten, Partikel minimal, kein FPS-Limit, VSync aus");
+				toggle("FPS-Anzeige", () -> c.fpsCounter, v -> c.fpsCounter = v, "Zeigt deine FPS im Spiel (grün ab 120)");
+				cycle("FPS-Anzeige Ort", OemerConfig.CORNERS, () -> c.fpsCounterCorner, v -> c.fpsCounterCorner = v);
+				cycle("Mobs/Items zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsEntityRange, v -> c.fpsEntityRange = v);
+				cycle("Kisten/Schilder zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsBlockRange, v -> c.fpsBlockRange = v);
+				toggle("Flüssige Menüs (bis 240 FPS)", () -> c.smoothMenus, v -> c.smoothMenus = v, "Minecraft bremst Menüs sonst auf 60 FPS");
+				button("Sodium-Einstellungen", () -> {
+					Screen s = com.oemer.client.feature.ShaderBridge.sodiumScreen(this);
+					if (s != null) this.minecraft.gui.setScreen(s);
+				}, OmerWidgets.Style.GLASS);
+				endFlow();
+				info(() -> "Spieler werden nie ausgeblendet. Items und XP nur bis 20 Blöcke. Beacons bleiben sichtbar.");
+				info(() -> "Am meisten bringt: Turbo-Grafik + Shader aus + Distant Horizons aus. Sodium ist schon eingebaut.");
 			}
 			case "zoom" -> {
 				cycle("Stärke", OemerConfig.ZOOM_NAMES, () -> c.zoomLevel, v -> c.zoomLevel = v);
@@ -1109,6 +1139,7 @@ public class OmerScreen extends Screen {
 		toggle("Menü-Blur im Spiel", () -> c.menuBlur, v -> c.menuBlur = v, "Welt hinter dem Menü verschwommen");
 		toggle("Version anzeigen", () -> c.showVersion, v -> c.showVersion = v, "");
 		toggle("Menü-Partikel", () -> c.menuParticles, v -> c.menuParticles = v, "Funkelnde Punkte im Hintergrund");
+		toggle("Flüssige Menüs (bis 240 FPS)", () -> c.smoothMenus, v -> c.smoothMenus = v, "Minecraft bremst Menüs sonst auf 60 FPS");
 		button("Minecraft-Optionen", () -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options)), OmerWidgets.Style.GLASS);
 		heading("Minecraft-Tasten");
 		note("Hier änderst du auch F5, Springen, Inventar … Klick auf eine Taste, dann die neue drücken.");
@@ -1139,6 +1170,7 @@ public class OmerScreen extends Screen {
 			c.lookImage = Looks.WEB + "0";
 			c.lookDim = 1;
 			c.lookTitle = true;
+			c.lookMenus = true;
 			OemerConfig.save();
 			CapeManager.invalidate();
 			refresh();
@@ -1171,9 +1203,11 @@ public class OmerScreen extends Screen {
 				FilePicker.pickImage("Hintergrund wählen", Looks.folder(), name -> {
 					c.lookImage = name;
 					c.lookMode = true;
+					c.accent = OemerConfig.ACCENT_AUTO; // Menü-Farben passen sich deinem Bild an
+					CapeManager.invalidate();
 					OemerConfig.save();
 					refresh();
-				})).style(OmerWidgets.Style.PRIMARY).tip("Dein eigenes Bild, z. B. von Madison Beer"));
+				})).style(OmerWidgets.Style.PRIMARY).tip("Dein eigenes Bild – die Menü-Farbe passt sich automatisch an"));
 		addContent(new OmerWidgets.Toggle(cx0, belowPrev + ROW_H + 6, prevW, ROW_H, "Hintergrund an", () -> c.lookMode, v -> {
 			c.lookMode = v;
 			OemerConfig.save();
@@ -1236,7 +1270,7 @@ public class OmerScreen extends Screen {
 			acts[k] = () -> GraphicsPresets.apply(level);
 		}
 		buttonRow(names, acts, () -> c.graphicsLevel);
-		note("Low = max. FPS · Mid · High · Super High = alles schön (setzt Sichtweite, Partikel, Wolken, Schatten …)");
+		note("Turbo = schwacher PC, maximale FPS (+ FPS Boost) · Low = PvP · Mid · High · Super High = alles schön");
 
 		// ---- Menü-Design
 		heading("Menü");
@@ -1252,6 +1286,7 @@ public class OmerScreen extends Screen {
 		cycle("Transparenz", OemerConfig.OPACITY_NAMES, () -> c.menuOpacity, v -> c.menuOpacity = v);
 		cycle("Bild abdunkeln", OemerConfig.LOOK_DIM_NAMES, () -> c.lookDim, v -> c.lookDim = v);
 		toggle("Auch im Startscreen", () -> c.lookTitle, v -> c.lookTitle = v, "Hintergrund statt Panorama im Hauptmenü");
+		toggle("Auch in Minecraft-Menüs", () -> c.lookMenus, v -> c.lookMenus = v, "Optionen, Einzelspieler, Mehrspieler … mit deinem Bild");
 		toggle("Menü-Partikel", () -> c.menuParticles, v -> c.menuParticles = v, "");
 		button("Bilder-Ordner öffnen", () -> open(Looks.folder()), OmerWidgets.Style.GLASS);
 		endFlow();
@@ -1354,21 +1389,31 @@ public class OmerScreen extends Screen {
 
 	private void nowPlayingCard(int h) {
 		addContent(new OmerWidgets.Painter(cx0, cy, cw, h, (g, x, y, w, hh, mx, my) -> {
-			Draw.round(g, x, y, w, hh, 8, 0x50000000);
-			Draw.roundBorder(g, x, y, w, hh, 8, Theme.white(0x22));
 			Music.Now now = Music.now();
+			float time = MusicLook.seconds();
+			int tint = MusicLook.coverColor(now);
+			Draw.shadow(g, x, y, w, hh, 8, 80);
+			Draw.round(g, x, y, w, hh, 8, 0x70000000);
+			Textures.Tex tex = MusicLook.cover(now, "np_cover");
+			// Cover groß und abgedunkelt als Hintergrund der Karte (wie in der Spotify-App)
+			if (tex != null) {
+				g.enableScissor(x + 1, y + 1, x + w - 1, y + hh - 1);
+				Textures.drawCover(g, tex, x, y, w, hh);
+				g.disableScissor();
+				Draw.round(g, x, y, w, hh, 8, 0xC8080809);
+			}
+			Draw.hGradient(g, x + 2, y + 2, w / 2, hh - 4, Draw.alpha(tint, 0x40), Draw.alpha(tint, 0));
+			Draw.roundBorder(g, x, y, w, hh, 8, Draw.alpha(Draw.mix(0xFFFFFFFF, tint, 0.5f), 0x38));
 			int iw = (hh - 16) * 16 / 9;
 			if (!Music.youtube()) iw = hh - 16;
+			boolean playing = now != null && now.playing();
+			// Cover "atmet" im Takt, solange Musik läuft
+			float beat = playing ? 0.5f + 0.5f * (float) Math.sin(time * 3.2f) : 0f;
+			Draw.glow(g, x + 8 + iw / 2, y + hh / 2, Math.round(iw * (0.8f + 0.1f * beat)), tint, Math.round(0x40 * (playing ? 1 : 0.3f)));
 			Draw.round(g, x + 8, y + 8, iw, hh - 16, 5, Theme.white(0x12));
-			if (now != null) {
-				BufferedImage cover = Spotify.cover(now.imageUrl());
-				if (cover != null) {
-					Textures.Tex tex = Textures.image("np_cover", now.imageUrl(), cover);
-					if (tex != null) Textures.drawCover(g, tex, x + 8, y + 8, iw, hh - 16);
-				}
-			} else {
-				Draw.centered(g, "♪", x + 8 + iw / 2, y + hh / 2 - 4, Theme.TEXT_DIM);
-			}
+			if (tex != null) Textures.drawCover(g, tex, x + 8, y + 8, iw, hh - 16);
+			else Draw.centered(g, "♪", x + 8 + iw / 2, y + hh / 2 - 4, Theme.TEXT_DIM);
+			Draw.roundBorder(g, x + 8, y + 8, iw, hh - 16, 5, Theme.white(0x30));
 			int tx = x + iw + 18, tw = w - iw - 28;
 			if (now == null) {
 				Draw.text(g, "Gerade läuft nichts", tx, y + 12, Theme.TEXT);
@@ -1377,16 +1422,17 @@ public class OmerScreen extends Screen {
 			}
 			g.pose().pushMatrix();
 			g.pose().translate(tx, y + 10);
-			g.pose().scale(1.2f);
-			Draw.text(g, Draw.fit(now.title(), Math.round(tw / 1.2f)), 0, 0, Theme.TEXT);
+			g.pose().scale(1.25f);
+			MusicLook.marquee(g, now.title(), 0, 0, Math.round((tw - 24) / 1.25f), Theme.TEXT, time);
 			g.pose().popMatrix();
-			Draw.text(g, Draw.fit(now.artist() + " · " + now.service(), tw), tx, y + 24, Theme.TEXT_SOFT);
+			MusicLook.equalizer(g, x + w - 24, y + 10, 11, Draw.alpha(tint, 0xE8), playing, time);
+			Draw.text(g, Draw.fit(now.artist() + " · " + now.service(), tw), tx, y + 25, Theme.TEXT_SOFT);
 			int by = y + hh - 22;
 			float f = now.durationMs() <= 0 ? 0 : (float) now.progressMs() / now.durationMs();
-			Draw.round(g, tx, by, tw, 3, 1, Theme.white(0x22));
-			Draw.round(g, tx, by, Math.max(3, Math.round(tw * f)), 3, 1, Theme.accent());
-			Draw.text(g, Music.time(now.progressMs()) + " / " + Music.time(now.durationMs()) + (now.playing() ? "   ▶ läuft" : "   ❚❚ Pause"),
-					tx, by + 7, Theme.TEXT_DIM);
+			MusicLook.progress(g, tx, by, tw, f, tint);
+			Draw.text(g, Music.time(now.progressMs()), tx, by + 7, Theme.TEXT_DIM);
+			String end = (playing ? "" : "❚❚ Pause   ") + Music.time(now.durationMs());
+			Draw.text(g, end, tx + tw - Draw.width(end), by + 7, Theme.TEXT_DIM);
 		}, null));
 		cy += h + 6;
 		String[] labels = {"◀◀", "▶ ❚❚", "▶▶", "⇄", "−", "+"};
@@ -2553,6 +2599,17 @@ public class OmerScreen extends Screen {
 		Draw.glass(g, sideX, sideY, sideW, sideH, 8, Theme.panel(), Theme.white(0x2A));
 		Draw.glass(g, panelX, panelY, panelW, panelH, 8, Theme.panel(), Theme.white(0x2A));
 
+		// ---- Markierung, die zum gewählten Bereich gleitet (mit leichtem Nachfedern)
+		long ns = System.nanoTime();
+		float dt = navNs == 0 ? 1f : Math.min(0.1f, (ns - navNs) / 1e9f);
+		navNs = ns;
+		float target = navTop + section.ordinal() * navStep;
+		navY = navY < 0 || calm ? target : Draw.approach(navY, target, 16f, dt);
+		int py = Math.round(navY), pw = sideW - 10, ph = navStep - 4;
+		Draw.glow(g, sideX + 5 + pw / 2, py + ph / 2, pw * 2 / 3, Theme.accent(), 0x22);
+		Draw.shadow(g, sideX + 5, py, pw, ph, 6, 50);
+		Draw.round(g, sideX + 5, py, pw, ph, 6, 0xF5FFFFFF);
+
 		// ---- Suchleiste
 		int sx = panelX + 10, sy = panelY + 9, sw = search.getWidth() + 32;
 		boolean focus = search.isFocused();
@@ -2597,10 +2654,21 @@ public class OmerScreen extends Screen {
 		}
 		scaledNow = true;
 		OmerWidgets.tooltipScale = uiScale;
+		// Beim Öffnen: Menü zoomt ganz leicht auf seine Größe (zusammen mit dem Einblenden)
+		float open = fadeIn ? Draw.easeOut((System.currentTimeMillis() - openedAt) / 300f) : 1f;
+		boolean zoom = open < 1f && !com.oemer.client.feature.FpsBoost.lite() && !calm;
+		if (zoom) {
+			float s = 1f + 0.045f * (1f - open);
+			g.pose().pushMatrix();
+			g.pose().translate(this.width / 2f, this.height / 2f);
+			g.pose().scale(s);
+			g.pose().translate(-this.width / 2f, -this.height / 2f);
+		}
 		try {
 			super.extractRenderState(g, mouseX, mouseY, delta);
 			renderOverlay(g, mouseX, mouseY, delta);
 		} finally {
+			if (zoom) g.pose().popMatrix();
 			scaledNow = false;
 			OmerWidgets.tooltipScale = 1f;
 			if (uiScale != 1f) g.pose().popMatrix();
@@ -2620,14 +2688,26 @@ public class OmerScreen extends Screen {
 		}
 		boolean mouseIn = inView(mouseX, mouseY);
 		g.enableScissor(panelX + 4, viewTop, panelX + panelW - 4, viewBottom);
+		long nowMs = System.currentTimeMillis();
+		boolean wave = !com.oemer.client.feature.FpsBoost.lite() && !calm;
+		int shown = 0;
 		for (var w : content) {
 			if (!w.visible) continue;
+			// Einblend-Welle: jede Kachel gleitet kurz nach der vorigen von unten herein und federt nach
+			float e = wave ? Draw.easeOutBack((nowMs - pageAnimAt - Math.min(shown, 18) * 22) / 360f) : 1f;
+			shown++;
+			boolean moved = Math.abs(1f - e) > 0.002f;
+			if (moved) {
+				g.pose().pushMatrix();
+				g.pose().translate(0, (1f - e) * 14f);
+			}
 			if (w instanceof EditBox eb) {
 				boolean focus = eb.isFocused();
 				Draw.round(g, eb.getX() - 10, eb.getY() - 8, eb.getWidth() + 20, ROW_H, 5, Theme.white(focus ? 0x26 : 0x14));
 				Draw.roundBorder(g, eb.getX() - 10, eb.getY() - 8, eb.getWidth() + 20, ROW_H, 5, focus ? Theme.accent(0xC0) : Theme.white(0x30));
 			}
 			w.extractRenderState(g, mouseIn ? mouseX : -1000, mouseIn ? mouseY : -1000, delta);
+			if (moved) g.pose().popMatrix();
 		}
 		g.disableScissor();
 		if (max > 0) {
@@ -2705,14 +2785,13 @@ public class OmerScreen extends Screen {
 		@Override
 		protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
 			int x = getX(), y = getY(), w = width, h = height;
-			boolean sel = section == target;
-			if (sel) {
-				Draw.shadow(g, x, y, w, h, 6, 50);
-				Draw.round(g, x, y, w, h, 6, 0xF5FFFFFF);
-			} else if (hover > 0.01f) {
-				Draw.round(g, x, y, w, h, 6, Theme.white(Math.round(0x18 * hover)));
+			// Wie nah die gleitende Markierung gerade ist (0 = weit weg, 1 = genau hier)
+			float near = navY < 0 ? (section == target ? 1f : 0f) : Math.max(0f, 1f - Math.abs(navY - y) / h);
+			boolean sel = near > 0.5f;
+			if (hover > 0.01f && near < 0.5f) {
+				Draw.round(g, x, y, w, h, 6, Theme.white(Math.round(0x18 * hover * (1f - near * 2f))));
 			}
-			int col = sel ? 0xFF0B0B0F : Draw.mix(Theme.TEXT_SOFT, Theme.TEXT, hover);
+			int col = Draw.mix(Draw.mix(Theme.TEXT_SOFT, Theme.TEXT, hover), 0xFF0B0B0F, near);
 			int ty = y + (h - 8) / 2 + 1;
 			if (iconOnly) {
 				Draw.centered(g, target.icon, x + w / 2, ty, col);

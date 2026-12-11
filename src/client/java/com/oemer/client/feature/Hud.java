@@ -2,6 +2,7 @@ package com.oemer.client.feature;
 
 import com.oemer.client.OemerConfig;
 import com.oemer.client.gui.Draw;
+import com.oemer.client.gui.MusicLook;
 import com.oemer.client.gui.Theme;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -181,11 +182,35 @@ public final class Hud {
 
 	// ------------------------------------------------------------- Spotify
 
+	// Musik-HUD: gleitet bei jedem neuen Song herein, Farbe passt sich dem Cover an
+	private static String musicKey = "";
+	private static float musicIn;
+	private static float musicPlay;
+	private static long musicNs;
+
 	private static void renderSpotify(GuiGraphicsExtractor g, OemerConfig c) {
 		Music.Now t = Music.now();
-		if (t == null) return;
+		long nowNs = System.nanoTime();
+		float dt = musicNs == 0 ? 0f : Math.min(0.1f, (nowNs - musicNs) / 1e9f);
+		musicNs = nowNs;
+		if (t == null) {
+			musicIn = 0;
+			musicKey = "";
+			return;
+		}
+		String key = t.title() + "|" + t.artist();
+		if (!key.equals(musicKey)) {
+			musicKey = key;
+			musicIn = 0; // neuer Song → neu hereingleiten
+		}
+		musicIn = Math.min(1f, musicIn + dt / 0.45f);
+		musicPlay = Draw.approach(musicPlay, t.playing() ? 1f : 0f, 6f, dt);
+		float in = Draw.easeOutBack(musicIn);
+		float fade = Draw.easeOut(Math.min(1f, musicIn * 2f));
+		if (fade < 0.05f) return;
+
 		float scale = OemerConfig.HUD_SCALES[Math.floorMod(c.hudScale, OemerConfig.HUD_SCALES.length)];
-		int w = 150, h = 38, cs = 28;
+		int w = 168, h = 46, cs = 36;
 		int corner = c.spotifyHudCorner;
 		int sw = g.guiWidth(), sh = g.guiHeight(), m = 6;
 		float bx = (corner % 2 == 0) ? m : sw - m - w * scale;
@@ -194,24 +219,43 @@ public final class Hud {
 		if (c.kitHud && c.kitHudCorner == corner || c.materialList && c.materialListCorner == corner) {
 			by = corner < 2 ? by + lastHeight + 6 : by - lastHeight - 6;
 		}
+		// vom Rand hereingleiten
+		float slide = (1f - in) * (w * scale + m + 4) * (corner % 2 == 0 ? -1 : 1);
+		float time = MusicLook.seconds();
+		int tint = MusicLook.coverColor(t);
+
 		g.pose().pushMatrix();
-		g.pose().translate(bx, by);
+		g.pose().translate(bx + slide, by);
 		g.pose().scale(scale);
-		Draw.round(g, 0, 0, w, h, 6, 0xB00B0B0F);
-		Draw.roundBorder(g, 0, 0, w, h, 6, Theme.white(0x30));
-		java.awt.image.BufferedImage cover = Spotify.cover(t.imageUrl());
-		Draw.round(g, 5, 5, cs, cs, 3, Theme.white(0x18));
-		if (cover != null) {
-			Textures.Tex tex = Textures.image("music_cover", t.imageUrl(), cover);
-			if (tex != null) Textures.drawCover(g, tex, 5, 5, cs, cs);
-		}
-		int tx = 5 + cs + 7, tw = w - tx - 6;
-		Draw.text(g, Draw.fit(t.title(), tw), tx, 7, Theme.TEXT);
-		Draw.text(g, Draw.fit(t.artist(), tw), tx, 17, Theme.TEXT_DIM);
+		Draw.shadow(g, 0, 0, w, h, 8, Math.round(70 * fade));
+		Draw.round(g, 0, 0, w, h, 8, Draw.fade(0xD00B0B0F, fade));
+		// Farbschimmer vom Cover links, läuft nach rechts aus
+		Draw.hGradient(g, 4, 4, w / 2, h - 8, Draw.alpha(tint, Math.round(0x38 * fade)), Draw.alpha(tint, 0));
+		Draw.roundBorder(g, 0, 0, w, h, 8, Draw.alpha(Draw.mix(0xFFFFFFFF, tint, 0.5f), Math.round(0x40 * fade)));
+
+		// Cover mit kleinem Atmen, solange Musik läuft
+		int cx = 5, cy = 5;
+		Draw.glow(g, cx + cs / 2, cy + cs / 2, cs, tint, Math.round(0x30 * musicPlay * fade));
+		Draw.round(g, cx, cy, cs, cs, 4, Theme.white(Math.round(0x18 * fade)));
+		Textures.Tex tex = MusicLook.cover(t, "music_cover");
+		if (tex != null) Textures.drawCover(g, tex, cx, cy, cs, cs);
+		else Draw.centered(g, "♪", cx + cs / 2, cy + cs / 2 - 4, Draw.fade(Theme.TEXT_DIM, fade));
+		Draw.roundBorder(g, cx, cy, cs, cs, 4, Theme.white(Math.round(0x30 * fade)));
+
+		int tx = cx + cs + 8, tw = w - tx - 20;
+		MusicLook.marquee(g, t.title(), tx, 7, tw, Draw.fade(Theme.TEXT, fade), time);
+		Draw.text(g, Draw.fit(t.artist(), tw + 14), tx, 18, Draw.fade(Theme.TEXT_DIM, fade));
+		MusicLook.equalizer(g, w - 17, 6, 9, Draw.alpha(tint, Math.round(0xE0 * fade)), t.playing(), time);
+
 		float f = t.durationMs() <= 0 ? 0 : (float) t.progressMs() / t.durationMs();
-		Draw.round(g, tx, 29, tw, 2, 1, Theme.white(0x26));
-		Draw.round(g, tx, 29, Math.max(2, Math.round(tw * f)), 2, 1, Theme.accent());
-		if (!t.playing()) Draw.text(g, "❚❚", w - 14, 7, Theme.TEXT_DIM);
+		MusicLook.progress(g, tx, 31, w - tx - 8, f, tint);
+		g.pose().pushMatrix();
+		g.pose().translate(tx, 36);
+		g.pose().scale(0.75f);
+		Draw.text(g, Music.time(t.progressMs()), 0, 0, Draw.fade(Theme.TEXT_DIM, fade));
+		String end = t.playing() ? Music.time(t.durationMs()) : "❚❚ " + Music.time(t.durationMs());
+		Draw.text(g, end, Math.round((w - tx - 8) / 0.75f) - Draw.width(end), 0, Draw.fade(Theme.TEXT_DIM, fade));
+		g.pose().popMatrix();
 		g.pose().popMatrix();
 	}
 

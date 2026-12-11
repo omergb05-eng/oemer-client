@@ -88,6 +88,8 @@ public class OemerClient implements ClientModInitializer {
 		// AppleSkin + Note Block Tuner
 		HudElementRegistry.attachElementAfter(VanillaHudElements.FOOD_BAR, Identifier.fromNamespaceAndPath(MOD_ID, "appleskin"), ModHud::food);
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "notetuner"), ModHud::noteTuner);
+		// FPS-Anzeige (FPS Boost)
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "fps"), com.oemer.client.feature.FpsBoost::renderCounter);
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> ModHud.foodTooltip(stack, lines));
 		ClientTooltipComponentCallback.EVENT.register(data -> data instanceof ShulkerPreview.Data d ? new ShulkerPreview.Client(d) : null);
 
@@ -125,6 +127,13 @@ public class OemerClient implements ClientModInitializer {
 			} else if (screen instanceof PauseScreen) {
 				Screens.getWidgets(screen).add(new OmerWidgets.Flat(6, 6, 90, 20, "Ömer Client",
 						() -> client.gui.setScreen(new OmerScreen(screen))));
+			} else if (client.level == null && !(screen instanceof OmerScreen) && !(screen instanceof SpotifyScreen)) {
+				// Dein Hintergrundbild auch in Optionen, Einzelspieler, Mehrspieler … (statt Panorama)
+				ScreenEvents.afterBackground(screen).register((s, g, mx, my, d) -> {
+					if (OemerConfig.get().lookMenus && Minecraft.getInstance().level == null) {
+						Looks.drawFullscreen(g, s.width, s.height);
+					}
+				});
 			}
 		});
 

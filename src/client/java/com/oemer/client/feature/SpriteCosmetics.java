@@ -132,11 +132,7 @@ public final class SpriteCosmetics {
 
 	private static String stampOf(Item item) {
 		if (!item.id().startsWith("custom:")) return "";
-		try {
-			return "@" + Files.getLastModifiedTime(CustomCosmetics.folder().resolve(item.id().substring(7))).toMillis();
-		} catch (Exception e) {
-			return "";
-		}
+		return "@" + FileCache.modified(CustomCosmetics.folder().resolve(item.id().substring(7)));
 	}
 
 	/** Vorschaubild (Flügel als Paar). */

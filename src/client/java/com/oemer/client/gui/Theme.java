@@ -33,7 +33,9 @@ public final class Theme {
 	}
 
 	public static int accent() {
-		int idx = Math.floorMod(OemerConfig.get().accent, ACCENTS.length);
+		int idx = Math.floorMod(OemerConfig.get().accent, OemerConfig.ACCENT_NAMES.length);
+		// "Aus Bild": Farbe kommt aus deinem Hintergrundbild
+		if (idx == OemerConfig.ACCENT_AUTO) return com.oemer.client.feature.Looks.autoAccent();
 		// Im Galaxy-Design wird "Weiß" zu einem hellen Pink-Lila
 		if (galaxy() && idx == 0) return 0xFFF0A8FF;
 		return ACCENTS[idx];

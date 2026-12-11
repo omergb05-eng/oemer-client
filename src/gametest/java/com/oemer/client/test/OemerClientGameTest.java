@@ -568,6 +568,8 @@ public class OemerClientGameTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext ctx) {
+		// Menü-Animationen aus, damit die Screenshots den fertigen Zustand zeigen (eigener Test weiter unten)
+		OmerScreen.calm = true;
 		// ---------------------------------------------- Test-Dateien
 		ctx.runOnClient(mc -> {
 			try {
@@ -625,6 +627,18 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		check("menu-opens", ctx.computeOnClient(mc -> mc.gui.screen() instanceof OmerScreen), "");
 		ctx.waitTicks(10);
 		ctx.takeScreenshot("02-mods");
+		// 9.0: Einblend-Welle + gleitende Markierung mitten in der Animation
+		OmerScreen.calm = false;
+		click(ctx, "Settings");
+		ctx.takeScreenshot("02a-animation-welle");
+		ctx.waitTicks(30);
+		ctx.takeScreenshot("02a2-animation-fertig");
+		click(ctx, "Mods");
+		OmerScreen.calm = true;
+		ctx.waitTicks(5);
+		click(ctx, "FPS Boost");
+		ctx.takeScreenshot("02f-mod-fpsboost");
+		click(ctx, "‹ Alle Mods");
 		click(ctx, "Just Zoom");
 		ctx.takeScreenshot("02b-mod-zoom");
 		click(ctx, "‹ Alle Mods");
@@ -657,6 +671,30 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		ctx.runOnClient(mc -> mc.gui.screen().mouseScrolled(mc.gui.screen().width / 2.0, mc.gui.screen().height / 2.0, 0, -8));
 		ctx.waitTicks(10);
 		ctx.takeScreenshot("05b-design-gescrollt");
+		// 9.0: eigenes Bild → Menü-Farbe aus dem Bild + Bild auch in den Minecraft-Menüs
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.lookMode = true;
+			c.lookImage = "test-look.png";
+			c.accent = OemerConfig.ACCENT_AUTO;
+			c.lookMenus = true;
+		});
+		boolean autoColor = until(ctx, 200, () -> ctx.computeOnClient(mc -> com.oemer.client.gui.Theme.accent() != 0xFFFFFFFF));
+		int accentNow = ctx.computeOnClient(mc -> com.oemer.client.gui.Theme.accent());
+		check("accent-from-image", autoColor, Integer.toHexString(accentNow));
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("05c-design-farbe-aus-bild");
+		ctx.setScreen(() -> new net.minecraft.client.gui.screens.options.OptionsScreen(new TitleScreen(), Minecraft.getInstance().options));
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("05d-bild-in-optionen");
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.lookMode = false;
+			c.accent = 0;
+		});
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(5);
 		click(ctx, "Musik");
 		ctx.takeScreenshot("06-musik-youtube");
 		click(ctx, "Spotify");
@@ -1309,9 +1347,9 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			sp.getServer().runCommand("setblock " + x + " " + (y - 1) + " " + z + " grass_block");
 			sp.getServer().runCommand("effect give @a fire_resistance 30 1");
 			// Grafik-Stufen
-			ctx.runOnClient(mc -> GraphicsPresets.apply(0));
+			ctx.runOnClient(mc -> GraphicsPresets.apply(1));
 			check("graphics-low", ctx.computeOnClient(mc -> mc.options.renderDistance().get() == 6), "");
-			ctx.runOnClient(mc -> GraphicsPresets.apply(2));
+			ctx.runOnClient(mc -> GraphicsPresets.apply(3));
 			// Distant Horizons
 			check("distant-horizons-loaded", ctx.computeOnClient(mc -> DistantHorizonsBridge.installed()), "");
 			// Textur-Mods: Clear Glass, Dark GUI, NoBedrock
@@ -1916,6 +1954,51 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			OemerConfig.get().armorHud = false;
 			OemerConfig.get().armorHudGear = false;
 		});
+
+		// ------------------------------------------------ 9.0: Turbo-Grafik, FPS Boost, FPS-Anzeige, neues Musik-HUD
+		ctx.runOnClient(mc -> GraphicsPresets.apply(GraphicsPresets.TURBO));
+		check("turbo-preset", ctx.computeOnClient(mc -> mc.options.renderDistance().get() == 4 && OemerConfig.get().fpsBoost
+				&& !mc.options.enableVsync().get() && OemerConfig.get().graphicsLevel == GraphicsPresets.TURBO), "");
+		boolean[] cull = ctx.computeOnClient(mc -> {
+			double px = mc.player.getX(), py = mc.player.getY(), pz = mc.player.getZ();
+			var far = new net.minecraft.world.entity.item.ItemEntity(mc.level, px + 40, py, pz, new ItemStack(Items.DIAMOND));
+			var near = new net.minecraft.world.entity.item.ItemEntity(mc.level, px + 3, py, pz, new ItemStack(Items.DIAMOND));
+			var farChest = new net.minecraft.world.level.block.entity.ChestBlockEntity(BlockPos.containing(px + 100, py, pz),
+					net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+			var cam = new net.minecraft.world.phys.Vec3(px, py, pz);
+			return new boolean[]{
+					com.oemer.client.feature.FpsBoost.cullEntity(far, px, py, pz),
+					!com.oemer.client.feature.FpsBoost.cullEntity(near, px, py, pz),
+					!com.oemer.client.feature.FpsBoost.cullEntity(mc.player, px + 500, py, pz),
+					com.oemer.client.feature.FpsBoost.cullBlockEntity(farChest, cam)};
+		});
+		check("fpsboost-cull-far-item", cull[0], "");
+		check("fpsboost-keep-near-item", cull[1], "");
+		check("fpsboost-keep-players", cull[2], "");
+		check("fpsboost-cull-far-chest", cull[3], "");
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.fpsCounter = true;
+			c.fpsCounterCorner = 0;
+			c.musicService = 0;
+			c.spotifyHud = true;
+			c.spotifyHudCorner = 1;
+			YouTubeMusic.play(new YouTubeMusic.Track("jNQXAC9IVRw", "Me at the zoo – der allererste YouTube-Clip mit extra langem Titel", "jawed"));
+		});
+		ctx.waitTicks(2);
+		ctx.takeScreenshot("63a-musik-hud-gleitet-rein");
+		ctx.waitTicks(40);
+		check("music-hud-now", ctx.computeOnClient(mc -> com.oemer.client.feature.Music.now() != null), "");
+		ctx.takeScreenshot("63-turbo-fps-anzeige-musik-hud");
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.fpsCounter = false;
+			c.spotifyHud = false;
+			c.fpsBoost = false;
+			YouTubeMusic.clearQueue();
+			GraphicsPresets.apply(3);
+		});
+		ctx.waitTicks(5);
 
 		// Menü-Seite
 		OmerScreen.sectionForTest("MODS", "schematic");

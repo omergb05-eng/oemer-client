@@ -1,4 +1,4 @@
-# Ömer Client – Version 7.0
+# Ömer Client – Version 9.0
 
 Fabric-Mod für **Minecraft 26.3** (Branch `mc-26.3`; für 1.21.11 siehe Branch `main`) (braucht **Fabric API**).
 
@@ -11,18 +11,30 @@ Fabric-Mod für **Minecraft 26.3** (Branch `mc-26.3`; für 1.21.11 siehe Branch 
 |---|---|
 | Mods | Jede Mod als Kachel mit An/Aus-Schalter – Klick öffnet ihre Einstellungen und Tasten |
 | Settings | Wetter, HUD-Orte, Menü, alle Ömer-Tasten |
-| Design | Foto-Vorlagen, **Datei wählen**, ältere Designs, Grafik Low/Mid/High/Super High, Reset Settings |
+| Design | Foto-Vorlagen, **Datei wählen** (Menü-Farbe passt sich deinem Bild an, Bild auch in allen Minecraft-Menüs), ältere Designs, Grafik **Turbo**/Low/Mid/High/Super High, Reset Settings |
 | Musik | **YouTube** (kostenlos) oder **Spotify** – oben umschalten |
 | Skin | Cape · Totem · Cosmetics · Sounds |
 | Kits | Eigene Minecraft-Einstellungen + Tasten pro Kit, **Speichern**-Button |
 
+## Neu in 9.0 – Performance-Update
+- **FPS Boost** (Mod-Kachel): weit entfernte Mobs, Items, Kisten und Schilder werden nicht gezeichnet (Spieler immer), sparsame Menüs, **FPS-Anzeige**
+- **Turbo-Grafik** für schwache PCs: Sichtweite 4, keine Wolken/Schatten, Partikel minimal, kein FPS-Limit, VSync aus, Distant Horizons aus
+- **Flüssige Menüs**: bis 240 FPS statt 60 außerhalb einer Welt
+- Schneller: Bilder-Ordner und Dateien werden nicht mehr bei jedem Bild von der Festplatte gelesen, Lichteffekte als ein Bild statt hunderter Streifen
+- **Musik-HUD neu**: gleitet bei jedem Song herein, Farbe vom Cover, Equalizer, Lauftext für lange Titel, leuchtender Fortschritt
+- **Animationen**: Menü zoomt beim Öffnen, Inhalte gleiten als Welle herein, Markierung gleitet in der Seitenleiste
+- **Eigene Bilder**: Akzentfarbe „Aus Bild“ – das ganze Menü und HUD nimmt die Farbe deines Hintergrunds an
+
 ## Mods
-Fullbright, Free Cam, **Just Zoom** (Taste C, Mausrad), Custom Crosshair, Material List, Kit-HUD,
+**FPS Boost**, Fullbright, Free Cam, **Just Zoom** (Taste C, Mausrad), Custom Crosshair, Material List, Kit-HUD,
 **AppleSkin**, **Clear Glass**, **Dark GUI**, **Distant Horizons** (Original-Mod eingebaut, an/aus),
 **Low Fire**, **Low Shield**, **No Darkness**, **No Fog**, **No Pumpkin Blur**, **Wetter aus**,
 **Note Block Tuner**, **NoBedrock**, **Shulker Box Tooltip**, **Smaller Totem**, **TNT Timer**,
-**No Explosion Particles**, **Transparente Netherportale**, **Own Custom Name** (Farbe, Verlauf oder Rainbow – nur du siehst ihn: Tab-Liste, Chat, Namensschild in F5),
-Musik-HUD, Cosmetics, Custom Totem, Custom Cape, Custom Sounds.
+**No Explosion Particles**, **Transparente Netherportale**, **Own Custom Name** (Farbe, Verlauf oder Rainbow, mit Logo und Badge – Freunde mit Ömer Client sehen ihn auch),
+Musik-HUD, Cosmetics, Custom Totem, Custom Cape (auch animiert als GIF), Custom Sounds, **Chest Search**, **Schematic-Platzierung**, **Clipper**,
+**Armor HUD** (Prozent, Haltbarkeit oder beides, auch Schwert/Axt/Schild), **Shader (Iris + Sodium eingebaut)**.
+
+Eingebaut (Originale): **Sodium**, **Iris**, **Distant Horizons**.
 
 ## Kits
 Jedes Kit (Survival, CPVP, Sword, Axe, UHC, SMP, Mace) speichert deine **kompletten Minecraft-Einstellungen**
