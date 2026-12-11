@@ -1,0 +1,226 @@
+[17:49:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   first-screen-title  (net.minecraft.client.gui.screens.TitleScreen)
+[17:49:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   loading-overlay-drawn  (Bilder=82)
+[17:49:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   loading-overlay-screenshot
+[17:49:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   startscreen-button
+[17:49:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   menu-opens
+[17:49:32] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   background-download
+[17:49:34] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   accent-from-image  (ffeb71d9)
+[17:49:36] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   help-tabs  (4)
+[17:49:36] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   help-content  (76)
+[17:49:41] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-page  (21089 Zeichen)
+[17:49:41] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-state  ({"play":false,"seekSeq":0,"hasKey":false,"seekMs":0,"artist":"","playlists":[],")
+[17:49:41] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-oembed  (Me at the zoo)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-embeddable-yes
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-embeddable-info  (bad enough (VEVO)=true rickroll=true)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-alt-query  (Madison Beer - bad enough lyrics)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-alt-query-topic  (Madison Beer Bad Enough lyrics)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   lib-add
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   lib-remove
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   playlist-create  (Test Liste 3)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   playlist-unique-name  (Test Liste 2)
+[17:49:42] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   playlist-track-remove
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   playlist-open-menu
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   queue-add
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   queue-remove  (size=2)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   queue-remove-current
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   queue-clear
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-error-picked-stays  (index=3 „Song 3“ darf nicht eingebettet werden (der Besitzer hat es verboten) – such eine andere Version)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-blocked-link  (ok)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-next-index  (1)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-error-auto-skips  (index=2 „Song 1“ darf nicht eingebettet werden (der Besitzer hat es verboten) – such eine andere Version – übersprungen)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-error-skip-limit  (index=4)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   yt-error-stops  (index=4)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-state-mode  ({"play":true,"seekSeq":0,"hasKey":false,"seekMs":0,"artist":)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-status-accepted  (true 12001 200000)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-embedded-status-ignored  (12005)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-ad-message  (Werbung läuft – im YouTube-Tab „Überspringen“ klicken)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-ad-message-gone
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-ended-next  (3)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   bridge-extension-files  (/home/runner/work/oemer-client/oemer-client/build/run/clientGameTest/oemer-extension)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   web-unlib
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   web-unpl  (1)
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   web-delpl
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   lib-playlist-clear
+[17:49:47] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friends-nav
+[17:49:48] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-register  (Konto erstellt – willkommen, Omer!)
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-username-unique  (Dieser Username ist schon vergeben)
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-username-invalid  (Username: 3–16 Zeichen, nur Buchstaben, Zahlen und _)
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-saved-no-password
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-logout
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-wrong-password  (E-Mail oder Passwort stimmt nicht)
+[17:49:49] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   acc-login  (Angemeldet als Omer)
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-unknown  (Den Username gibt es nicht)
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-self  (Das bist du selbst)
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-request-sent
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-accepted
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-online
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   request-incoming  (1)
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   skins-upload
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   skins-stranger-denied
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-name-style  (Style[text=AnnaStar, mode=0, c1=9, c2=9, bold=true])
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-logo-texture
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   skins-friend-received
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   skins-cape-texture
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chat-sent
+[17:49:50] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chat-received  (2 Nachrichten, 1 ungelesen)
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-published
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-hidden-for-friend
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-visible-again
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-global-off
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-friend-visible
+[17:49:51] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-position-advances
+[17:49:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chat-marked-read
+[17:49:54] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-asks-first  (Anfrage an Anna geschickt – er muss das Mithören erst erlauben)
+[17:49:54] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-request-in-chat
+[17:49:54] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-blocked-without-permission
+[17:49:54] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-incoming-request
+[17:49:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-allow-saved
+[17:49:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-allow-state
+[17:49:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-revoked
+[17:49:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-along  (Du hörst jetzt mit: Fools (Lyrics))
+[17:49:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   listen-spotify-refused  (Dieser Song läuft über Spotify – Mitlauschen geht nur bei YouTube)
+[17:49:57] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   request-declined
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-look
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-cape
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-totem
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-cosmetic
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-crosshair
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-schematic
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   delete-safe-path
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-create-delete
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   spotify-pkce
+[17:49:59] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   spotify-status
+[17:50:00] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   totem-editor-saves  (Mein Totem 1.png)
+[17:50:01] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   crosshair-editor-saves  (Mein Crosshair 1.png)
+[17:50:01] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   cosmetic-editor-saves
+[17:50:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   editor-opens
+[17:50:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   editor-saves  (Mein Cape 1.png)
+[17:50:03] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   menu-closes
+[17:50:12] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   loading-level-drawn  (level=31 progress=0)
+[17:50:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   fullbright-key
+[17:50:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   freecam-on
+[17:50:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   freecam-moves  (cam z=3.70, wall z=4, start z=0.50)
+[17:50:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   freecam-collision  (cam z=3.70, wall z=4, start z=0.50)
+[17:50:18] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   player-stays  (player moved 0.00 / 0.00)
+[17:50:19] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   freecam-off
+[17:50:19] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   cape-from-editor  (oemerclient:cape/2)
+[17:50:20] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   cosmetic-wings-equipped
+[17:50:25] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   kit-count  (totems=3)
+[17:50:25] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   material-entries  (entries=8 )
+[17:50:25] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   material-done
+[17:50:27] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chest-mark  (hit=(0.5, -58.37999999523163, 2.0625))
+[17:50:28] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chest-search-known
+[17:50:28] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chest-search-hit
+[17:50:29] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   chest-count  (64 -> 128)
+[17:50:29] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-keys-shared  (key.keyboard.r|70|false)
+[17:50:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-own-settings-and-mods  (key.keyboard.r|100|true)
+[17:50:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-keys-per-folder  (key.keyboard.q)
+[17:50:31] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-fresh-like-new  (70|false|Frisch)
+[17:50:32] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   folder-back-to-first  (95|true)
+[17:50:33] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   zoom  (4.00)
+[17:50:37] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   weather-off
+[17:50:43] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   shulker-tooltip
+[17:50:45] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   graphics-low
+[17:50:45] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   distant-horizons-loaded
+[17:50:52] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   portal-texture-faded
+[17:50:52] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   dark-gui-textures
+[17:50:52] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   pack-tweaks-written
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   explosion-particles-normal
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   no-explosion-particles
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-display
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-one-color
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-gradient
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-rainbow
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-chat
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-tablist
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-chat-off
+[17:50:53] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-off-real
+[17:50:55] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   logo-own-texture
+[17:50:55] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   logo-own-png
+[17:50:55] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   logo-own-drawn  (drawn=15)
+[17:50:55] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-share-json  ({"t":"ÖmerKing","m":1,"a":8,"b":9,"f":true})
+[17:50:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   name-share-off
+[17:50:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   logo-needs-custom-name
+[17:51:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   looks-pack-active  (COMPATIBLE)
+[17:51:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   looks-pack-compatible  (COMPATIBLE)
+[17:51:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   sounds-json  ({
+[17:51:02] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   sounds-count
+[17:51:08] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   menu-key-ingame
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-self
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-stranger
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-tablist-prefix  ( Player0)
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-off
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-loaded  (haus.litematic 9x6x9 solid=292)
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-active
+[17:51:16] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-missing-counted  (Fehlt 292 · falsch 0 · passt 0)
+[17:51:17] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-has-blocks-layer0  (found=2)
+[17:51:17] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-correct-detected  (Fehlt 290 · falsch 1 · passt 1 | minecraft:stone_bricks)
+[17:51:17] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-wrong-detected  (Fehlt 290 · falsch 1 · passt 1)
+[17:51:19] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-rotate  (rot=1 9x9)
+[17:51:19] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-rotate-full
+[17:51:19] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-rotate-restores  (Fehlt 290 · falsch 1 · passt 1)
+[17:51:20] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layers  (layers=6)
+[17:51:21] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layer-key-up
+[17:51:22] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layer-key-down
+[17:51:22] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layer-clamp-top
+[17:51:22] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layer-clamp-bottom
+[17:51:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-layer-filter  (80 < 291)
+[17:51:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-move
+[17:51:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-position-saved
+[17:51:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-set-looking
+[17:51:24] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-big-loaded  (256x256x1)
+[17:51:24] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-range-unlimited
+[17:51:24] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-big-shown  (angezeigt=65024 Fehlt 65024 · falsch 512 · passt 0)
+[17:51:27] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-volume-key-up  (55)
+[17:51:27] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-volume-key-down  (45)
+[17:51:28] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   armor-hud-stacks  (3)
+[17:51:29] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   hunger-gold-ready
+[17:51:29] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   armor-hud-gear  (6)
+[17:51:29] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   armor-hud-text-both  (40 % · 40/100)
+[17:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   turbo-preset
+[17:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   fpsboost-cull-far-item
+[17:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   fpsboost-keep-near-item
+[17:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   fpsboost-keep-players
+[17:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   fpsboost-cull-far-chest
+[17:51:32] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   music-hud-now
+[17:51:34] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   mobhider-hides-chosen
+[17:51:34] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   mobhider-keeps-others
+[17:51:34] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   mobhider-keeps-players
+[17:51:34] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   mobhider-list
+[17:51:36] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   ultrafps-on
+[17:51:36] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   ultrafps-off-restores  (16 -> 16)
+[17:51:37] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   hud-editor-move-resize  (4.0,4.0 -> 124.0,64.0 w 75.0)
+[17:51:43] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   afk-presses-key
+[17:51:44] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   afk-off
+[17:51:44] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   armor-warn
+[17:51:45] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   armor-broke
+[17:51:52] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   dark-textures-written
+[17:51:52] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   dark-textures-keep-animation
+[17:51:56] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   schem-menu
+[17:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-frames  (123 Bilder, 7 s, 6057 KB)
+[17:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-frame-content  (854x480)
+[17:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-avi  (Clip_2026-12-11_17-52-04.avi 4793 KB)
+[17:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-avi-frame-decodes
+[17:52:04] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-ffprobe-avi
+[17:52:07] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-mp4  (Clip_2026-12-11_17-52-04.mp4 1038 KB, 3 s)
+[17:52:07] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-ffprobe-mp4
+[17:52:08] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-key-f9  (Gespeichert: Clip_2026-12-11_17-52-07.avi)
+[17:52:08] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   clipper-off-clears
+[17:52:09] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-cape-on-player
+[17:52:09] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-name-on-player
+[17:52:09] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-friend
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   badge-nametag-drawn  (drawn=366)
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   friend-logo-drawn  (drawn=20)
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   sodium-loaded
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   iris-loaded
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   cape-fps-frame
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   anim-frame-at
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   notify-top-right
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   online-cleanup
+[17:52:10] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   pause-button
+[17:52:21] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   scene-6
+[17:52:21] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   scene-7
+[17:52:22] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   scene-8
+[17:52:22] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   scene-9
+[17:52:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] OK   scene-10
+[17:52:23] [Test thread/INFO] (Minecraft) [STDOUT]: [OEMER-TEST] fertig, Fehler: 0
