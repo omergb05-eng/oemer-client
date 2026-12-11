@@ -77,11 +77,11 @@ public class HudEditorScreen extends Screen {
 			Draw.round(g, x, ly, lw, 11, 3, hot ? Theme.accent(0xE0) : 0xC00B0B0F);
 			Draw.text(g, label, x + 4, ly + 2, hot && (Theme.accent() & 0xFFFFFF) == 0xFFFFFF ? 0xFF0B0B0F : Theme.TEXT);
 		}
-		// Hilfe oben
+		// Hilfe unten über den Knöpfen (oben sitzt die AFK-Anzeige)
 		String help = "Ziehen = verschieben · Mausrad = Größe · Rechtsklick = zurücksetzen";
-		int hw = Draw.width(help) + 16;
-		Draw.round(g, this.width / 2 - hw / 2, 8, hw, 16, 8, 0xC00B0B0F);
-		Draw.centered(g, help, this.width / 2, 12, Theme.TEXT);
+		int hw = Draw.width(help) + 16, hy = this.height - 52;
+		Draw.round(g, this.width / 2 - hw / 2, hy, hw, 16, 8, 0xC00B0B0F);
+		Draw.centered(g, help, this.width / 2, hy + 4, Theme.TEXT);
 		super.extractRenderState(g, mouseX, mouseY, delta);
 	}
 

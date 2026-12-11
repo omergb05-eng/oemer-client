@@ -2140,7 +2140,17 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			com.oemer.client.feature.HudLayout.resetAll();
 		});
 
-		// Dark Textures
+		// Dark Textures: helle Blöcke bei Tag vor die Kamera
+		sp.getServer().runCommand("time set noon");
+		String[] bright = {"snow_block", "quartz_block", "white_wool", "glowstone", "sea_lantern", "white_concrete", "gold_block"};
+		for (int i = 0; i < bright.length; i++) {
+			sp.getServer().runCommand("fill " + (x - 3 + i) + " " + y + " " + (z + 5) + " " + (x - 3 + i) + " " + (y + 2) + " " + (z + 5) + " " + bright[i]);
+		}
+		ctx.runOnClient(mc -> {
+			mc.player.setYRot(0f);
+			mc.player.setXRot(10f);
+		});
+		ctx.waitTicks(20);
 		ctx.takeScreenshot("68a-texturen-normal");
 		ctx.runOnClient(mc -> {
 			OemerConfig.get().darkTextures = true;
@@ -2167,6 +2177,8 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		});
 		ctx.waitFor(mc -> mc.gui.overlay() == null, 2400);
 		ctx.waitTicks(10);
+		sp.getServer().runCommand("fill " + (x - 3) + " " + y + " " + (z + 5) + " " + (x + 3) + " " + (y + 2) + " " + (z + 5) + " air");
+		sp.getServer().runCommand("time set midnight");
 
 		// Menü-Seite
 		OmerScreen.sectionForTest("MODS", "schematic");
