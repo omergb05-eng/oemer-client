@@ -2089,7 +2089,7 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		});
 		ctx.setScreen(() -> new com.oemer.client.gui.HudEditorScreen(null));
 		ctx.waitTicks(10);
-		float[] before = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
+		float[] hudBefore = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
 		ctx.runOnClient(mc -> {
 			int sw = mc.getWindow().getGuiScaledWidth(), sh = mc.getWindow().getGuiScaledHeight();
 			com.oemer.client.feature.HudLayout.move("fps", 120, 60, sw, sh);
@@ -2097,10 +2097,10 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			com.oemer.client.feature.HudLayout.move("info", 0, 80, sw, sh);
 		});
 		ctx.waitTicks(5);
-		float[] after = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
-		check("hud-editor-move-resize", before != null && after != null && Math.abs(after[0] - before[0] - 120) < 2
-				&& Math.abs(after[1] - before[1] - 60) < 2 && Math.abs(after[2] - before[2] * 1.5f) < 2,
-				before == null || after == null ? "null" : before[0] + "," + before[1] + " -> " + after[0] + "," + after[1] + " w " + after[2]);
+		float[] hudAfter = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
+		check("hud-editor-move-resize", hudBefore != null && hudAfter != null && Math.abs(hudAfter[0] - hudBefore[0] - 120) < 2
+				&& Math.abs(hudAfter[1] - hudBefore[1] - 60) < 2 && Math.abs(hudAfter[2] - hudBefore[2] * 1.5f) < 2,
+				hudBefore == null || hudAfter == null ? "null" : hudBefore[0] + "," + hudBefore[1] + " -> " + hudAfter[0] + "," + hudAfter[1] + " w " + hudAfter[2]);
 		ctx.takeScreenshot("65-hud-editor");
 		ctx.setScreen(() -> null);
 		ctx.waitTicks(5);
