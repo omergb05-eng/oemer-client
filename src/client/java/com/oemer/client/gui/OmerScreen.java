@@ -1400,7 +1400,7 @@ public class OmerScreen extends Screen {
 				g.enableScissor(x + 1, y + 1, x + w - 1, y + hh - 1);
 				Textures.drawCover(g, tex, x, y, w, hh);
 				g.disableScissor();
-				Draw.round(g, x, y, w, hh, 8, 0xC8080809);
+				Draw.round(g, x, y, w, hh, 8, 0xDC080809);
 			}
 			Draw.hGradient(g, x + 2, y + 2, w / 2, hh - 4, Draw.alpha(tint, 0x40), Draw.alpha(tint, 0));
 			Draw.roundBorder(g, x, y, w, hh, 8, Draw.alpha(Draw.mix(0xFFFFFFFF, tint, 0.5f), 0x38));
