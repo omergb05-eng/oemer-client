@@ -2508,13 +2508,18 @@ public class OmerScreen extends Screen {
 			return true;
 		}
 		if (!inView(event.x(), event.y())) {
-			boolean[] was = new boolean[content.size()];
-			for (int i = 0; i < content.size(); i++) {
-				was[i] = content.get(i).visible;
-				content.get(i).visible = false;
+			// Inhalt außerhalb der Ansicht darf den Klick nicht abfangen → kurz unsichtbar machen.
+			// Der Klick kann die Seite neu aufbauen (Tab-Wechsel → refresh → init leert "content"),
+			// darum die alten Widgets selbst merken statt nach Index wiederherzustellen.
+			List<AbstractWidget> hidden = new ArrayList<>();
+			for (AbstractWidget w : content) {
+				if (w.visible) {
+					w.visible = false;
+					hidden.add(w);
+				}
 			}
 			boolean r = super.mouseClicked(event, doubleClick);
-			for (int i = 0; i < content.size(); i++) content.get(i).visible = was[i];
+			for (AbstractWidget w : hidden) w.visible = true;
 			return r;
 		}
 		return super.mouseClicked(event, doubleClick);
