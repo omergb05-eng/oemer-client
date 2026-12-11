@@ -678,7 +678,7 @@ public class OmerScreen extends Screen {
 				}, OmerWidgets.Style.GLASS);
 				endFlow();
 				info(() -> "Spieler werden nie ausgeblendet. Items und XP nur bis 20 Blöcke. Beacons bleiben sichtbar.");
-				info(() -> "Am meisten bringt: Turbo-Grafik + Shader aus + Distant Horizons aus. Sodium ist schon eingebaut.");
+				info(() -> "Am meisten bringt: Turbo + Shader aus + Distant Horizons aus (Sodium ist eingebaut).");
 			}
 			case "zoom" -> {
 				cycle("Stärke", OemerConfig.ZOOM_NAMES, () -> c.zoomLevel, v -> c.zoomLevel = v);

@@ -1982,7 +1982,7 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			c.fpsCounterCorner = 0;
 			c.musicService = 0;
 			c.spotifyHud = true;
-			c.spotifyHudCorner = 1;
+			c.spotifyHudCorner = 3;
 			YouTubeMusic.play(new YouTubeMusic.Track("jNQXAC9IVRw", "Me at the zoo – der allererste YouTube-Clip mit extra langem Titel", "jawed"));
 		});
 		ctx.waitTicks(2);
@@ -1990,6 +1990,11 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		ctx.waitTicks(40);
 		check("music-hud-now", ctx.computeOnClient(mc -> com.oemer.client.feature.Music.now() != null), "");
 		ctx.takeScreenshot("63-turbo-fps-anzeige-musik-hud");
+		OmerScreen.sectionForTest("MUSIK", null);
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(20);
+		ctx.takeScreenshot("63b-musik-karte-spielt");
+		ctx.setScreen(() -> null);
 		ctx.runOnClient(mc -> {
 			OemerConfig c = OemerConfig.get();
 			c.fpsCounter = false;
