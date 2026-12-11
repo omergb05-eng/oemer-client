@@ -267,7 +267,7 @@ public class OemerConfig {
 	public static final float[] ARMOR_WARN = {0.1f, 0.2f, 0.3f};
 	public static final String[] AFK_INTERVAL_NAMES = {"Alle 5 s", "Alle 10 s", "Alle 30 s", "Alle 60 s"};
 	public static final int[] AFK_INTERVALS = {5, 10, 30, 60};
-	public static final String[] AFK_ACTIONS = {"Springen", "Umschauen", "Schleichen", "Arm schwingen"};
+	public static final String[] AFK_ACTIONS = {"Springen", "Umschauen", "Schleichen", "Kurz zur Seite laufen"};
 	public static final String[] DARK_TEX_NAMES = {"Sanft", "Mittel", "Stark"};
 	/** Abspielgeschwindigkeit von animierten Capes (GIF). */
 	public static final String[] CAPE_FPS_NAMES = {"15 FPS", "20 FPS", "24 FPS", "25 FPS", "30 FPS"};

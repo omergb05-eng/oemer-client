@@ -26,7 +26,7 @@ Fabric-Mod für **Minecraft 26.3** (Branch `mc-26.3`; für 1.21.11 siehe Branch 
 - **HUD anpassen**: Info-HUD, Musik, Rüstung, FPS, Material List und AFK mit der Maus ziehen, Mausrad = Größe
 - **Armor HUD mit Sounds**: Warnton bei wenig Haltbarkeit, Kaputt-Sound + Wackeln wenn Rüstung bricht, rotes Blinken
 - **Low Fire neu**: 5 Stufen, „Feuer am Bildschirm ganz aus“, Feuer auf Mobs/Spielern aus
-- **AFK**: drückt alle 5–60 s eine Taste (springen, umschauen, schleichen, Arm). Auf eigene Gefahr!
+- **AFK**: drückt alle 5–60 s eine Taste (springen, umschauen, schleichen, kurz laufen). Auf eigene Gefahr!
 - **Dark Textures**: grelle Block-, Item-, Mob- und Partikel-Texturen angenehmer (Sanft/Mittel/Stark)
 - Doppeltes entfernt: Info-HUD (früher Kit-HUD) zeigt keine FPS mehr, Settings ohne doppelte Mod-Schalter
 

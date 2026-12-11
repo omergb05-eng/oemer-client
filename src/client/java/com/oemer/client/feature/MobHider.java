@@ -38,7 +38,7 @@ public final class MobHider {
 			Set<String> extra = Set.of(EXTRA);
 			for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
 				Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(t);
-				if (id == null || t == EntityType.PLAYER) continue;
+				if (id == null || id.getPath().equals("player")) continue;
 				boolean mob = t.getCategory() != MobCategory.MISC;
 				if (!mob && !(id.getNamespace().equals("minecraft") && extra.contains(id.getPath()))) continue;
 				list.add(new Kind(t, id.toString(), t.getDescription().getString(), t.getCategory() == MobCategory.MONSTER));

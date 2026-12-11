@@ -18,6 +18,7 @@ public final class AntiAfk {
 	private static int ticks;
 	private static int release;
 	private static float turned;
+	private static boolean strafeLeft;
 	/** Wie oft AFK schon gedrückt hat (für Tests). */
 	public static int presses;
 
@@ -56,7 +57,11 @@ public final class AntiAfk {
 				mc.options.keyShift.setDown(true);
 				release = 6;
 			}
-			case 3 -> mc.player.swing(InteractionHand.MAIN_HAND);
+			case 3 -> { // kurz zur Seite laufen, abwechselnd links/rechts
+				strafeLeft = !strafeLeft;
+				(strafeLeft ? mc.options.keyLeft : mc.options.keyRight).setDown(true);
+				release = 4;
+			}
 			default -> {
 				mc.options.keyJump.setDown(true);
 				release = 3;
@@ -68,6 +73,8 @@ public final class AntiAfk {
 		release = 0;
 		mc.options.keyJump.setDown(false);
 		mc.options.keyShift.setDown(false);
+		mc.options.keyLeft.setDown(false);
+		mc.options.keyRight.setDown(false);
 	}
 
 	/** Sekunden bis zum nächsten Tastendruck. */
