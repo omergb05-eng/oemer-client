@@ -108,6 +108,17 @@ public final class PackTweaks {
 				Files.createDirectories(target.getParent());
 				Files.write(target, ImageTools.toPng(e.getValue()));
 				list.append("assets/minecraft/").append(e.getKey()).append('\n');
+				// Animation / 9-Slice gehört zur Textur im selben Paket – sonst wird z. B. die Seelaterne zum Streifen
+				Path meta = packDir.resolve("assets/minecraft").resolve(e.getKey() + ".mcmeta");
+				if (!Files.exists(meta)) {
+					IoSupplier<InputStream> ms = vanilla.fullResources().getResource(PackType.CLIENT_RESOURCES, Identifier.withDefaultNamespace(e.getKey() + ".mcmeta"));
+					if (ms != null) {
+						try (InputStream in = ms.get()) {
+							Files.write(meta, in.readAllBytes());
+							list.append("assets/minecraft/").append(e.getKey()).append(".mcmeta\n");
+						}
+					}
+				}
 			}
 			if (!out.isEmpty()) Files.writeString(marker, list.toString());
 			// .mcmeta-Dateien (Animation, 9-Slice) bleiben aus dem Original gültig, weil Größen gleich bleiben
@@ -182,9 +193,9 @@ public final class PackTweaks {
 
 	/** Ordner, die Dark Textures sanfter macht. */
 	private static final String[] SOFT_FOLDERS = {"textures/block", "textures/item", "textures/particle", "textures/entity", "textures/environment"};
-	private static final float[] SOFT_FROM = {0.62f, 0.55f, 0.48f};
-	private static final float[] SOFT_KEEP = {0.7f, 0.52f, 0.38f};
-	private static final float[] SOFT_SAT = {0.08f, 0.15f, 0.22f};
+	private static final float[] SOFT_FROM = {0.58f, 0.48f, 0.4f};
+	private static final float[] SOFT_KEEP = {0.6f, 0.42f, 0.28f};
+	private static final float[] SOFT_SAT = {0.1f, 0.18f, 0.26f};
 
 	/** Helle Stellen zusammendrücken und knallige Farben etwas beruhigen – dunkle Stellen bleiben, wie sie sind. */
 	static BufferedImage soften(BufferedImage src, int level) {

@@ -2170,6 +2170,8 @@ public class OemerClientGameTest implements FabricClientGameTest {
 				return false;
 			}
 		}), "");
+		check("dark-textures-keep-animation", ctx.computeOnClient(mc -> Files.isRegularFile(mc.getResourcePackDirectory().resolve(LooksPack.FOLDER)
+				.resolve("assets/minecraft/textures/block/sea_lantern.png.mcmeta"))), "");
 		ctx.takeScreenshot("68-dark-textures");
 		ctx.runOnClient(mc -> {
 			OemerConfig.get().darkTextures = false;
