@@ -12,7 +12,7 @@ import com.oemer.client.feature.DistantHorizonsBridge;
 import com.oemer.client.feature.FilePicker;
 import com.oemer.client.feature.GraphicsPresets;
 import com.oemer.client.feature.ImageTools;
-import com.oemer.client.feature.KitProfiles;
+import com.oemer.client.feature.Folders;
 import com.oemer.client.feature.Looks;
 import com.oemer.client.feature.LooksPack;
 import com.oemer.client.feature.Clipper;
@@ -60,7 +60,7 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 /**
- * Das Ömer-Client-Menü: links die Bereiche (Mods, Settings, Design, Musik, Skin, Kits), oben die Suche,
+ * Das Ömer-Client-Menü: links die Bereiche (Mods, Settings, Design, Musik, Skin, Freunde, Ordner), oben die Suche,
  * rechts die Inhalte. Jede Mod ist eine Kachel mit Schalter – Klick öffnet ihre Einstellungen.
  */
 public class OmerScreen extends Screen {
@@ -72,7 +72,7 @@ public class OmerScreen extends Screen {
 		MUSIK("Musik", "♪", "YouTube-Musik und Spotify"),
 		SKIN("Skin", "☺", "Cape, Totem, Cosmetics, Sounds"),
 		FREUNDE("Freunde", "☻", "Freunde, Chat und gemeinsam Musik hören"),
-		KITS("Kits", "⚔", "Eigene Einstellungen und Tasten für jedes Kit");
+		KITS("Ordner", "▤", "Eigene Einstellungen, Tasten und Mods pro Ordner");
 
 		final String title, icon, subtitle;
 
@@ -271,7 +271,7 @@ public class OmerScreen extends Screen {
 			case MUSIK -> buildMusic();
 			case SKIN -> buildSkin();
 			case FREUNDE -> buildFriends();
-			case KITS -> buildKits();
+			case KITS -> buildFolders();
 		}
 		endFlow();
 
@@ -531,7 +531,22 @@ public class OmerScreen extends Screen {
 	private List<ModInfo> mods() {
 		OemerConfig c = OemerConfig.get();
 		List<ModInfo> l = new ArrayList<>();
-		l.add(new ModInfo("fpsboost", "⚡", "FPS Boost", "Mehr FPS: Turbo-Grafik, Weit-Weg-Sachen aus, FPS-Anzeige", () -> c.fpsBoost, v -> c.fpsBoost = v, null));
+		l.add(new ModInfo("fpsboost", "⚡", "FPS Boost", "Mehr FPS in Kategorien: Mobs, Kisten, Items, Menüs", () -> c.fpsBoost, v -> c.fpsBoost = v, null));
+		l.add(new ModInfo("ultrafps", "⚡", "Ultra FPS", "Wirklich alles auf minimal – aus = alles wie vorher", () -> c.ultraFps, v -> {
+			com.oemer.client.feature.UltraFps.set(v);
+		}, null));
+		l.add(new ModInfo("mobhider", "☠", "Mob-Ausblender", "Bestimmte Mobs unsichtbar machen (mehr FPS)", () -> c.mobHider, v -> {
+			c.mobHider = v;
+			com.oemer.client.feature.MobHider.changed();
+		}, null));
+		l.add(new ModInfo("hudeditor", "✥", "HUD anpassen", "Alle Anzeigen mit der Maus ziehen und größer/kleiner machen", null, null, null));
+		l.add(new ModInfo("afk", "☕", "AFK", "Drückt automatisch eine Taste (auf eigene Gefahr)", () -> c.afkOn, v -> {
+			if (v != c.afkOn) com.oemer.client.feature.AntiAfk.toggle();
+		}, null));
+		l.add(new ModInfo("darktextures", "◐", "Dark Textures", "Grelle Texturen angenehmer für die Augen", () -> c.darkTextures, v -> {
+			c.darkTextures = v;
+			looksChanged = true;
+		}, null));
 		l.add(new ModInfo("fullbright", "☀", "Fullbright", "Alles hell, auch nachts", () -> c.fullbright, v -> c.fullbright = v, null));
 		l.add(new ModInfo("freecam", "✈", "Free Cam", "Frei fliegen, nicht durch Blöcke", () -> c.freecam,
 				v -> c.freecam = v && this.minecraft.level != null, null));
@@ -547,7 +562,7 @@ public class OmerScreen extends Screen {
 		l.add(new ModInfo("loading", "◔", "Ömer-Ladescreen", "Eigener Ladebildschirm beim Start und in Welten", () -> c.customLoading, v -> c.customLoading = v, null));
 		l.add(new ModInfo("nameicon", "☾", "Ömer-Symbol", "Kleines Symbol über deinem Namen und bei Freunden", () -> c.nameIcon, v -> c.nameIcon = v, null));
 		l.add(new ModInfo("armorhud", "⛨", "Armor HUD", "Zeigt deine Rüstung mit Haltbarkeit", () -> c.armorHud, v -> c.armorHud = v, null));
-		l.add(new ModInfo("kithud", "⚔", "Kit-HUD", "Zeigt deine Kit-Items im Spiel", () -> c.kitHud, v -> c.kitHud = v, null));
+		l.add(new ModInfo("kithud", "⚔", "Info-HUD", "Koordinaten oder deine PvP-Items im Spiel", () -> c.kitHud, v -> c.kitHud = v, null));
 		l.add(new ModInfo("appleskin", "🍏", "AppleSkin", "Sättigung + Essens-Vorschau", () -> c.appleSkin, v -> c.appleSkin = v, null));
 		l.add(new ModInfo("clearglass", "◻", "Clear Glass", "Klares Glas ohne Streifen", () -> c.clearGlass, v -> {
 			c.clearGlass = v;
@@ -563,7 +578,7 @@ public class OmerScreen extends Screen {
 		}, null));
 		l.add(new ModInfo("shaders", "✧", "Shader (Iris + Sodium)", "Eingebaut: Shader Packs und schnelle Grafik", () -> com.oemer.client.feature.ShaderBridge.iris(), v -> {
 		}, null));
-		l.add(new ModInfo("lowfire", "🔥", "Low Fire", "Feuer am Bildschirm tiefer", () -> c.lowFire, v -> c.lowFire = v, null));
+		l.add(new ModInfo("lowfire", "🔥", "Low Fire", "Feuer stufenweise kleiner oder ganz aus", () -> c.lowFire, v -> c.lowFire = v, null));
 		l.add(new ModInfo("lowshield", "⛨", "Low Shield", "Schild in der Hand tiefer", () -> c.lowShield, v -> c.lowShield = v, null));
 		l.add(new ModInfo("nodarkness", "☾", "No Darkness", "Kein Dunkelheits-Effekt", () -> c.noDarkness, v -> c.noDarkness = v, null));
 		l.add(new ModInfo("nofog", "☁", "No Fog", "Kein Nebel an Land", () -> c.noFog, v -> c.noFog = v, null));
@@ -667,18 +682,66 @@ public class OmerScreen extends Screen {
 					GraphicsPresets.apply(GraphicsPresets.TURBO);
 					refresh();
 				}, OmerWidgets.Style.PRIMARY, "Sichtweite 4, keine Wolken/Schatten, Partikel minimal, kein FPS-Limit, VSync aus");
+				button("Noch mehr: Ultra FPS", () -> openModPage("ultrafps"), OmerWidgets.Style.GLASS);
+				heading("Welt");
+				toggle("Weit entfernte Mobs aus", () -> c.fpsCullEntities, v -> c.fpsCullEntities = v, "Mobs weiter weg werden nicht gezeichnet (Spieler immer)");
+				cycle("Mobs zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsEntityRange, v -> c.fpsEntityRange = v);
+				toggle("Weit entfernte Kisten/Schilder aus", () -> c.fpsCullBlocks, v -> c.fpsCullBlocks = v, "Kisten, Schilder, Banner, Köpfe weiter weg nicht zeichnen");
+				cycle("Kisten/Schilder zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsBlockRange, v -> c.fpsBlockRange = v);
+				toggle("Items + XP nur in der Nähe", () -> c.fpsCullSmall, v -> c.fpsCullSmall = v, "Herumliegende Items und XP-Kugeln nur bis 20 Blöcke");
+				button("Bestimmte Mobs ausblenden", () -> openModPage("mobhider"), OmerWidgets.Style.GLASS);
+				heading("Menüs");
+				toggle("Sparsame Menü-Effekte", () -> c.fpsLiteMenus, v -> c.fpsLiteMenus = v, "Keine Lichtflecken/Schatten, weniger Partikel, keine Animationen");
+				toggle("Flüssige Menüs (bis 240 FPS)", () -> c.smoothMenus, v -> c.smoothMenus = v, "Minecraft bremst Menüs sonst auf 60 FPS");
+				heading("Anzeige");
 				toggle("FPS-Anzeige", () -> c.fpsCounter, v -> c.fpsCounter = v, "Zeigt deine FPS im Spiel (grün ab 120)");
 				cycle("FPS-Anzeige Ort", OemerConfig.CORNERS, () -> c.fpsCounterCorner, v -> c.fpsCounterCorner = v);
-				cycle("Mobs/Items zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsEntityRange, v -> c.fpsEntityRange = v);
-				cycle("Kisten/Schilder zeichnen bis", com.oemer.client.feature.FpsBoost.RANGE_NAMES, () -> c.fpsBlockRange, v -> c.fpsBlockRange = v);
-				toggle("Flüssige Menüs (bis 240 FPS)", () -> c.smoothMenus, v -> c.smoothMenus = v, "Minecraft bremst Menüs sonst auf 60 FPS");
+				endFlow();
+				info(() -> "Jede Kategorie wirkt nur, wenn oben „Aktiv“ an ist. Spieler, Bosse und dein Reittier bleiben immer sichtbar.");
+				info(() -> "Sodium-Einstellungen findest du bei „Shader (Iris + Sodium)“.");
+			}
+			case "ultrafps" -> {
+				note("Ultra FPS stellt alles auf minimal. Ausschalten holt deine vorherigen Einstellungen genau so zurück.");
 				button("Sodium-Einstellungen", () -> {
 					Screen s = com.oemer.client.feature.ShaderBridge.sodiumScreen(this);
 					if (s != null) this.minecraft.gui.setScreen(s);
 				}, OmerWidgets.Style.GLASS);
+				toggle("FPS-Anzeige", () -> c.fpsCounter, v -> c.fpsCounter = v, "Zeigt deine FPS im Spiel (grün ab 120)");
 				endFlow();
-				info(() -> "Spieler werden nie ausgeblendet. Items und XP nur bis 20 Blöcke. Beacons bleiben sichtbar.");
-				info(() -> "Am meisten bringt: Turbo + Shader aus + Distant Horizons aus (Sodium ist eingebaut).");
+				info(() -> "Sichtweite 2, keine Schatten/Wolken/Mipmaps, Partikel minimal, Mobs nur bis 16 Blöcke, keine Menü-Effekte.");
+				info(() -> "Bei AFK oder minimiertem Fenster bremst Minecraft selbst – so läuft CPU und Lüfter nicht unnötig voll.");
+			}
+			case "mobhider" -> buildMobHider();
+			case "hudeditor" -> {
+				button("HUD jetzt anpassen", this::openHudEditor, OmerWidgets.Style.PRIMARY);
+				button("Alles zurücksetzen", () -> {
+					com.oemer.client.feature.HudLayout.resetAll();
+					OemerConfig.save();
+				}, OmerWidgets.Style.GLASS);
+				endFlow();
+				keyRow(OemerKeys.hudEditor, "Taste: HUD anpassen", "");
+				endFlow();
+				info(() -> "Ziehen = verschieben · Mausrad = größer/kleiner · Rechtsklick = zurück an den Standard-Platz.");
+				info(() -> this.minecraft.level == null ? "Geht nur in einer Welt – dort siehst du dein HUD."
+						: "Gilt für Info-HUD, Material List, Musik-HUD, Armor HUD, FPS-Anzeige und AFK-Anzeige.");
+			}
+			case "afk" -> {
+				cycle("Wie oft", OemerConfig.AFK_INTERVAL_NAMES, () -> c.afkInterval, v -> c.afkInterval = v);
+				cycle("Was gedrückt wird", OemerConfig.AFK_ACTIONS, () -> c.afkAction, v -> c.afkAction = v);
+				endFlow();
+				keyRow(OemerKeys.afkToggle, "Taste: AFK an/aus", "");
+				endFlow();
+				info(() -> "⚠ Auf eigene Gefahr: Auf manchen Servern ist Anti-AFK verboten und du kannst gebannt werden.");
+				info(() -> "AFK geht nach jedem Neustart automatisch aus. Oben im Bild siehst du, wann die nächste Taste kommt.");
+			}
+			case "darktextures" -> {
+				cycle("Stärke", OemerConfig.DARK_TEX_NAMES, () -> c.darkTexLevel, v -> {
+					c.darkTexLevel = v;
+					looksChanged = true;
+				});
+				endFlow();
+				info(() -> "Macht alle Block-, Item-, Mob- und Partikel-Texturen weicher: grelles Weiß und knallige Farben werden gedämpft.");
+				info(() -> "Wird beim Schließen vom Menü geladen (dauert ein paar Sekunden). Für Kisten/Inventare: „Dark GUI“.");
 			}
 			case "zoom" -> {
 				cycle("Stärke", OemerConfig.ZOOM_NAMES, () -> c.zoomLevel, v -> c.zoomLevel = v);
@@ -695,8 +758,11 @@ public class OmerScreen extends Screen {
 				cycle("Anzeige", OemerConfig.ARMOR_VALUE, () -> c.armorHudValue, v -> c.armorHudValue = v);
 				toggle("Hände mitzeigen", () -> c.armorHudHands, v -> c.armorHudHands = v, "Zeigt auch Item in der Haupt- und Zweithand");
 				toggle("Schwert, Axt, Schild", () -> c.armorHudGear, v -> c.armorHudGear = v, "Zeigt die Haltbarkeit von Schwert, Axt und Schild aus der Hotbar");
+				toggle("Sounds", () -> c.armorSounds, v -> c.armorSounds = v, "Warnton, wenn etwas fast kaputt ist, und Kaputt-Sound, wenn Rüstung bricht");
+				cycle("Warnen", OemerConfig.ARMOR_WARN_NAMES, () -> c.armorWarnAt, v -> c.armorWarnAt = v);
+				button("Position & Größe (ziehen)", this::openHudEditor, OmerWidgets.Style.GLASS);
 				endFlow();
-				info(() -> "Helm, Brustplatte, Hose und Schuhe mit Haltbarkeit (grün = heil, rot = fast kaputt). Größe: Settings → HUD-Größe.");
+				info(() -> "Fast kaputte Teile blinken rot. Geht Rüstung kaputt, wackelt die Anzeige und zeigt „kaputt!“.");
 			}
 			case "shaders" -> {
 				button("Shader Packs wählen", () -> {
@@ -727,10 +793,15 @@ public class OmerScreen extends Screen {
 			case "nameicon" -> info(() -> "Das Symbol steht direkt vor dem Namen – bei dir (in F5 / Free Cam), bei Freunden mit Ömer Client und in der Tab-Liste.");
 			case "clipper" -> buildClipper();
 			case "kithud" -> {
+				cycle("Zeigt", () -> {
+					String[] n = OemerConfig.KITS.clone();
+					n[0] = "Koordinaten";
+					return n;
+				}, () -> c.infoHudType, v -> c.infoHudType = v);
 				cycle("Ort", OemerConfig.CORNERS, () -> c.kitHudCorner, v -> c.kitHudCorner = v);
-				cycle("HUD-Größe", OemerConfig.HUD_SCALE_NAMES, () -> c.hudScale, v -> c.hudScale = v);
-				button("Kits & Tasten öffnen", () -> go(Section.KITS), OmerWidgets.Style.PRIMARY);
-				info(() -> "Aktives Kit: " + KitProfiles.name(KitProfiles.active()) + " · " + com.oemer.client.feature.Hud.kitDescription(c.kit));
+				button("Position & Größe (ziehen)", this::openHudEditor, OmerWidgets.Style.GLASS);
+				endFlow();
+				info(() -> com.oemer.client.feature.Hud.kitDescription(c.infoHudType) + " Deine FPS zeigt die FPS-Anzeige bei FPS Boost.");
 			}
 			case "appleskin" -> info(() -> "Goldener Rahmen = Sättigung · Blinkende Keulen = so viel bringt dein Essen.");
 			case "clearglass", "darkgui", "nobedrock" -> info(() -> "Wird beim Schließen vom Menü geladen (dauert kurz).");
@@ -755,8 +826,27 @@ public class OmerScreen extends Screen {
 			}
 			case "customname" -> buildCustomName();
 			case "lowfire" -> {
-				cycle("Feuer am Bildschirm", OemerConfig.LOW_FIRE_NAMES, () -> c.lowFireLevel, v -> c.lowFireLevel = v);
-				info(() -> "Wenn du brennst, wird das Feuer kleiner und tiefer. „Fast unsichtbar“ zeichnet es gar nicht – du siehst Boden und Umgebung frei.");
+				cycle("Stufe", OemerConfig.LOW_FIRE_NAMES, () -> c.lowFireLevel, v -> c.lowFireLevel = v);
+				toggle("Feuer am Bildschirm ganz aus", () -> c.lowFireHide, v -> c.lowFireHide = v, "Wenn du brennst, siehst du gar kein Feuer mehr – nur noch die Umgebung");
+				toggle("Feuer auf Mobs/Spielern aus", () -> c.lowFireOthers, v -> c.lowFireOthers = v, "Brennende Mobs und Spieler ohne Flammen");
+				endFlow();
+				addContent(new OmerWidgets.Painter(cx0, cy, cw, 46, (g, x, y, w, h, mx, my) -> {
+					// kleine Vorschau: wie hoch das Feuer am Bildschirm reicht
+					Draw.round(g, x, y, w, h, 6, Theme.white(0x0E));
+					int n = OemerConfig.LOW_FIRE_NAMES.length;
+					int bw = (w - 12 - (n - 1) * 6) / n;
+					for (int i = 0; i < n; i++) {
+						int bx = x + 6 + i * (bw + 6);
+						boolean sel = i == c.lowFireLevel;
+						float s = c.lowFireHide ? 0f : OemerConfig.LOW_FIRE_SCALES[i];
+						int fh = Math.round((h - 18) * s);
+						Draw.round(g, bx, y + 4, bw, h - 8, 4, sel ? Theme.accent(0x30) : Theme.white(0x08));
+						if (fh > 0) Draw.vGradient(g, bx + 3, y + h - 14 - fh, bw - 6, fh, 0x00FF9A3C, sel ? 0xE0FF6A1C : 0x70FF6A1C);
+						Draw.centered(g, String.valueOf(i + 1), bx + bw / 2, y + h - 13, sel ? Theme.TEXT : Theme.TEXT_DIM);
+					}
+				}, null));
+				cy += 46 + GAP;
+				info(() -> "Stufe 1 = etwas kleiner · Stufe 5 = winzig und ganz unten. „Ganz aus“ zeichnet gar kein Feuer.");
 			}
 			case "lowshield" -> cycle("Wie tief", OemerConfig.LOW_NAMES, () -> c.lowShieldLevel, v -> c.lowShieldLevel = v);
 			case "smalltotem" -> cycle("Größe", OemerConfig.SMALL_NAMES, () -> c.smallerTotemLevel, v -> c.smallerTotemLevel = v);
@@ -768,6 +858,7 @@ public class OmerScreen extends Screen {
 			case "tnttimer" -> info(() -> "Über jedem gezündeten TNT stehen die Sekunden (grün → gelb → rot).");
 			case "musichud" -> {
 				cycle("Ort", OemerConfig.CORNERS, () -> c.spotifyHudCorner, v -> c.spotifyHudCorner = v);
+				button("Position & Größe (ziehen)", this::openHudEditor, OmerWidgets.Style.GLASS);
 				button("Musik öffnen", () -> go(Section.MUSIK), OmerWidgets.Style.PRIMARY);
 			}
 			case "cosmetics" -> {
@@ -1126,21 +1217,22 @@ public class OmerScreen extends Screen {
 	private void buildSettings() {
 		OemerConfig c = OemerConfig.get();
 		heading("Allgemein");
-		cycle("Aktives Kit", OemerConfig.KITS, () -> c.kit, v -> KitProfiles.switchTo(v));
-		toggle("Wetter aus", () -> c.noWeather, v -> c.noWeather = v, "Kein Regen und kein Gewitter (nur bei dir)");
-		toggle("Fullbright", () -> c.fullbright, v -> c.fullbright = v, "Alles hell");
-		cycle("Free Cam Tempo", OemerConfig.FREECAM_SPEED_NAMES, () -> c.freecamSpeed, v -> c.freecamSpeed = v);
+		cycle("Aktiver Ordner", () -> {
+			String[] n = new String[Folders.count()];
+			for (int i = 0; i < n.length; i++) n[i] = Folders.name(i);
+			return n;
+		}, Folders::active, v -> {
+			Folders.switchTo(v);
+			refresh();
+		});
+		button("Minecraft-Optionen", () -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options)), OmerWidgets.Style.GLASS);
 		heading("HUD");
 		cycle("HUD-Größe", OemerConfig.HUD_SCALE_NAMES, () -> c.hudScale, v -> c.hudScale = v);
-		cycle("Kit-HUD Ort", OemerConfig.CORNERS, () -> c.kitHudCorner, v -> c.kitHudCorner = v);
-		cycle("Material List Ort", OemerConfig.CORNERS, () -> c.materialListCorner, v -> c.materialListCorner = v);
-		cycle("Musik-HUD Ort", OemerConfig.CORNERS, () -> c.spotifyHudCorner, v -> c.spotifyHudCorner = v);
+		button("HUD anpassen (ziehen)", this::openHudEditor, OmerWidgets.Style.PRIMARY, "Alle Anzeigen mit der Maus verschieben und größer/kleiner machen");
 		heading("Menü");
 		toggle("Menü-Blur im Spiel", () -> c.menuBlur, v -> c.menuBlur = v, "Welt hinter dem Menü verschwommen");
 		toggle("Version anzeigen", () -> c.showVersion, v -> c.showVersion = v, "");
 		toggle("Menü-Partikel", () -> c.menuParticles, v -> c.menuParticles = v, "Funkelnde Punkte im Hintergrund");
-		toggle("Flüssige Menüs (bis 240 FPS)", () -> c.smoothMenus, v -> c.smoothMenus = v, "Minecraft bremst Menüs sonst auf 60 FPS");
-		button("Minecraft-Optionen", () -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options)), OmerWidgets.Style.GLASS);
 		heading("Minecraft-Tasten");
 		note("Hier änderst du auch F5, Springen, Inventar … Klick auf eine Taste, dann die neue drücken.");
 		keySharingRows();
@@ -1148,11 +1240,11 @@ public class OmerScreen extends Screen {
 		heading("Tasten vom Ömer Client");
 		note("Klick auf eine Taste, dann die neue Taste drücken. ESC löscht sie. Rot = doppelt belegt.");
 		for (OemerKeys.Entry e : OemerKeys.ALL) {
-			if (e.group().equals("Kits")) continue;
+			if (e.group().equals("Ordner")) continue;
 			keyRow(e.key(), e.label(), e.group());
 		}
 		endFlow();
-		info(() -> "Die Tasten zum Kit-Wechseln findest du unter Kits.");
+		info(() -> "Fullbright, Wetter, Free Cam & Co. stellst du direkt bei der Mod ein. Ordner-Tasten findest du unter Ordner.");
 	}
 
 	// ================================================================== Design
@@ -2347,90 +2439,151 @@ public class OmerScreen extends Screen {
 		});
 	}
 
-	// ==================================================================== Kits
+	// ============================================================== HUD-Editor
 
-	private void buildKits() {
+	private void openHudEditor() {
+		if (this.minecraft.level == null) {
+			com.oemer.client.online.Notify.push("HUD anpassen geht nur in einer Welt");
+			return;
+		}
+		this.minecraft.gui.setScreen(new HudEditorScreen(this));
+	}
+
+	// ================================================================== Ordner
+
+	private static int renaming = -1;
+
+	private void buildFolders() {
 		OemerConfig c = OemerConfig.get();
-		int active = KitProfiles.active();
-		// Kit-Reiter
-		String[] names = new String[OemerConfig.KITS.length];
-		Runnable[] acts = new Runnable[names.length];
-		for (int i = 0; i < names.length; i++) {
-			final int idx = i;
-			names[i] = OemerConfig.KITS[i];
-			acts[i] = () -> {
-				KitProfiles.switchTo(idx);
-				refresh();
-			};
-		}
-		if (cw >= 520) {
-			buttonRow(names, acts, KitProfiles::active);
-		} else {
-			flow(cw >= 300 ? 4 : 2, ROW_H);
-			for (int i = 0; i < names.length; i++) {
-				final int idx = i;
-				int[] p = flowSlot();
-				addContent(new OmerWidgets.Flat(p[0], p[1], p[2], p[3], names[i], acts[i], () -> KitProfiles.active() == idx));
-			}
-			endFlow();
-		}
-		// Aktionen
-		addContent(new OmerWidgets.Painter(cx0, cy, cw, 30, (g, x, y, w, h, mx, my) -> {
+		int active = Folders.active();
+		// Kopf: aktiver Ordner
+		addContent(new OmerWidgets.Painter(cx0, cy, cw, 34, (g, x, y, w, h, mx, my) -> {
 			Draw.round(g, x, y, w, h, 6, Theme.accent(0x22));
 			Draw.roundBorder(g, x, y, w, h, 6, Theme.accent(0x80));
-			Draw.text(g, "Aktiv: §l" + KitProfiles.name(KitProfiles.active()), x + 10, y + 6, Theme.TEXT);
-			Draw.text(g, KitProfiles.hasSaved(KitProfiles.active()) ? "gespeichert ✔" : "noch nicht gespeichert", x + 10, y + 17, Theme.TEXT_DIM);
+			Draw.text(g, "▤  Aktiver Ordner: §l" + Folders.activeName(), x + 10, y + 7, Theme.TEXT);
+			Draw.text(g, "Eigene Minecraft-Einstellungen, Tasten und Mods. Wechseln lädt alles sofort.", x + 10, y + 20, Theme.TEXT_DIM);
 		}, null));
-		cy += 30 + GAP;
-		flow(cw >= 440 ? 3 : 1, ROW_H);
-		int[] p = flowSlot();
-		addContent(new OmerWidgets.Flat(p[0], p[1], p[2], p[3], "💾 Speichern", () -> {
-			KitProfiles.save(KitProfiles.active());
+		cy += 34 + GAP;
+
+		heading("Deine Ordner (" + Folders.count() + ")");
+		for (int i = 0; i < Folders.count(); i++) {
+			final int idx = i;
+			endFlow();
+			boolean on = idx == active;
+			if (renaming == idx) {
+				focusName = "rename";
+				EditBox b = fbox("rename", "Neuer Name …", 24, cw - 128, false, () -> finishRename(idx));
+				if (b.getValue().isEmpty()) b.setValue(Folders.name(idx));
+				addContent(new OmerWidgets.Flat(cx0 + cw - 120, cy, 120, ROW_H, "✔ Speichern", () -> finishRename(idx)).style(OmerWidgets.Style.PRIMARY));
+				cy += ROW_H + GAP;
+				continue;
+			}
+			int bw = 92, n = on ? 1 : 3;
+			int nameW = cw - n * (bw + 6);
+			addContent(new OmerWidgets.Flat(cx0, cy, nameW, ROW_H, (on ? "● " : "○ ") + Folders.name(idx) + (on ? "  · aktiv" : ""), () -> {
+				Folders.switchTo(idx);
+				refresh();
+			}, () -> Folders.active() == idx).tip(on ? "Das ist dein aktiver Ordner" : "Klick = zu diesem Ordner wechseln"));
+			int bx = cx0 + nameW + 6;
+			addContent(new OmerWidgets.Flat(bx, cy, bw, ROW_H, "✎ Umbenennen", () -> {
+				renaming = idx;
+				DRAFTS.put("rename", Folders.name(idx));
+				refresh();
+			}).style(OmerWidgets.Style.GLASS));
+			if (!on) {
+				bx += bw + 6;
+				addContent(new OmerWidgets.Flat(bx, cy, bw, ROW_H, "⇢ Übertragen", () -> confirmDelete(
+						"Deine jetzigen Einstellungen in „" + Folders.name(idx) + "“ übertragen? Was dort gespeichert ist, wird ersetzt.",
+						() -> Folders.copyCurrentTo(idx))).style(OmerWidgets.Style.GLASS).tip("Kopiert deine jetzigen Einstellungen in diesen Ordner"));
+				bx += bw + 6;
+				addContent(new OmerWidgets.Flat(bx, cy, bw, ROW_H, "✕ Löschen", () -> confirmDelete(
+						"Ordner „" + Folders.name(idx) + "“ mit allen Einstellungen löschen?", () -> Folders.delete(idx))).style(OmerWidgets.Style.GLASS));
+			}
+			cy += ROW_H + GAP;
+		}
+
+		heading("Neuer Ordner");
+		button("＋ Neu (wie frisches Minecraft)", () -> {
+			Folders.create("Ordner " + (Folders.count() + 1), true);
 			refresh();
-		}).style(OmerWidgets.Style.PRIMARY).tip("Alle deine Minecraft-Einstellungen (Tasten, FOV, Maus …) in diesem Kit speichern"));
-		p = flowSlot();
-		addContent(new OmerWidgets.Flat(p[0], p[1], p[2], p[3], "Von Survival übernehmen", () -> {
-			KitProfiles.copyFrom(0, KitProfiles.active());
+		}, OmerWidgets.Style.PRIMARY, "Alles auf Anfang: Minecraft-Einstellungen, Tasten und Mods wie bei einer neuen Installation");
+		button("＋ Neu mit meinen Einstellungen", () -> {
+			Folders.create("Ordner " + (Folders.count() + 1), false);
 			refresh();
-		}).tip("Setzt dieses Kit auf die Einstellungen von Survival"));
-		p = flowSlot();
-		addContent(new OmerWidgets.Flat(p[0], p[1], p[2], p[3], "Minecraft-Optionen", () ->
-				this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options))).tip("FOV, Maus, Grafik … – danach hier speichern"));
-		p = flowSlot();
-		addContent(new OmerWidgets.Flat(p[0], p[1], p[2], p[3], "✕ Gespeichertes löschen", () ->
-				confirmDelete("Die gespeicherten Einstellungen von Kit „" + KitProfiles.name(KitProfiles.active()) + "“ löschen?",
-						() -> KitProfiles.delete(KitProfiles.active()))).tip("Löscht nur die Kit-Datei – deine aktuellen Einstellungen bleiben"));
-		endFlow();
-		toggle("Beim Wechseln automatisch speichern", () -> c.kitAutoSave, v -> c.kitAutoSave = v,
-				"Speichert das alte Kit, bevor das neue geladen wird");
-		cycle("Kit-HUD", new String[]{"Aus", "An"}, () -> c.kitHud ? 1 : 0, v -> c.kitHud = v == 1);
+		}, OmerWidgets.Style.GLASS, "Kopie von deinem jetzigen Ordner");
 		endFlow();
 
-		heading(c.sharedKeys ? "Minecraft-Tasten (für alle Kits)" : "Tasten für " + KitProfiles.name(active));
+		heading(c.sharedKeys ? "Minecraft-Tasten (gleich in allen Ordnern)" : "Tasten für " + Folders.activeName());
 		note("Klick auf eine Taste, dann die neue drücken (auch Maustasten). ESC löscht sie.");
 		keySharingRows();
 		gameKeyRows();
 		endFlow();
-		heading("Kit wechseln");
-		keyRow(OemerKeys.kitNext, "Nächstes Kit", "");
-		for (int i = 0; i < OemerKeys.KIT.length; i++) keyRow(OemerKeys.KIT[i], "Direkt zu: " + OemerConfig.KITS[i], "");
+		heading("Ordner wechseln");
+		keyRow(OemerKeys.kitNext, "Nächster Ordner", "");
+		for (int i = 0; i < OemerKeys.KIT.length; i++) {
+			String label = i < Folders.count() ? "Direkt zu: " + Folders.name(i) : "Ordner " + (i + 1) + " (noch nicht da)";
+			keyRow(OemerKeys.KIT[i], label, "");
+		}
 		endFlow();
-		info(() -> "Jedes Kit merkt sich deine kompletten Minecraft-Einstellungen. Wechseln lädt sie sofort.");
+		info(() -> "Musik, Freunde-Chat und markierte Kisten bleiben in allen Ordnern gleich.");
 	}
 
-	
-	/** Umschalter + Knopf: gelten die Minecraft-Tasten für alle Kits? */
+	private void finishRename(int idx) {
+		Folders.rename(idx, DRAFTS.getOrDefault("rename", ""));
+		DRAFTS.remove("rename");
+		renaming = -1;
+		focusName = "";
+		refresh();
+	}
+
+	// ============================================================ Mob-Ausblender
+
+	private void buildMobHider() {
+		var all = com.oemer.client.feature.MobHider.kinds();
+		long hidden = all.stream().filter(k -> com.oemer.client.feature.MobHider.isHidden(k.id())).count();
+		button("Alle Monster aus", () -> {
+			com.oemer.client.feature.MobHider.setGroup(true, true);
+			OemerConfig.save();
+			refresh();
+		}, OmerWidgets.Style.GLASS);
+		button("Alle Tiere & Sonstiges aus", () -> {
+			com.oemer.client.feature.MobHider.setGroup(false, true);
+			OemerConfig.save();
+			refresh();
+		}, OmerWidgets.Style.GLASS);
+		button("Alle wieder zeigen", () -> {
+			com.oemer.client.feature.MobHider.clear();
+			OemerConfig.save();
+			refresh();
+		}, OmerWidgets.Style.GLASS);
+		endFlow();
+		heading("Monster");
+		for (var k : all) if (k.monster()) mobToggle(k);
+		heading("Tiere & Sonstiges");
+		for (var k : all) if (!k.monster()) mobToggle(k);
+		endFlow();
+		info(() -> hidden + " von " + all.size() + " ausgeblendet · Suchfeld oben findet Mobs nach Name. Spieler bleiben immer sichtbar.");
+		info(() -> "Ausgeblendete Mobs sind trotzdem da (sie können dich angreifen) – du siehst sie nur nicht.");
+	}
+
+	private void mobToggle(com.oemer.client.feature.MobHider.Kind k) {
+		toggle(k.name() + " ausblenden", () -> com.oemer.client.feature.MobHider.isHidden(k.id()),
+				v -> com.oemer.client.feature.MobHider.set(k.id(), v), "");
+	}
+
+
+	/** Umschalter + Knopf: gelten die Minecraft-Tasten für alle Ordner? */
 	private void keySharingRows() {
 		OemerConfig c = OemerConfig.get();
 		endFlow();
-		toggle("Tasten für alle Kits gleich", () -> c.sharedKeys, v -> c.sharedKeys = v,
-				"An: eine Belegung für alle Kits (z. B. F5 → R überall). Aus: jedes Kit hat seine eigene");
-		button("Meine Tasten in alle Kits kopieren", KitProfiles::copyKeysToAll, OmerWidgets.Style.GLASS,
-				"Schreibt die jetzige Belegung in jedes gespeicherte Kit");
+		toggle("Tasten in allen Ordnern gleich", () -> c.sharedKeys, v -> c.sharedKeys = v,
+				"An: eine Belegung für alle Ordner (z. B. F5 → R überall). Aus: jeder Ordner hat seine eigenen Tasten");
+		button("Meine Tasten in alle Ordner kopieren", Folders::copyKeysToAll, OmerWidgets.Style.GLASS,
+				"Schreibt die jetzige Belegung in jeden Ordner");
 		endFlow();
 	}
 
-	/** Die wichtigsten Minecraft-Tasten (Settings und Kits benutzen dieselbe Liste). */
+	/** Die wichtigsten Minecraft-Tasten (Settings und Ordner benutzen dieselbe Liste). */
 	private void gameKeyRows() {
 		var o = this.minecraft.options;
 		keyRow(o.keyAttack, "Angreifen / Abbauen", "");
@@ -2593,7 +2746,7 @@ public class OmerScreen extends Screen {
 		Draw.text(g, "§lÖMER", 0, 0, Theme.TEXT);
 		Draw.text(g, "CLIENT", Draw.width("§lÖMER") + 4, 0, Theme.TEXT_DIM);
 		g.pose().popMatrix();
-		Draw.text(g, "Aktives Kit: " + KitProfiles.name(KitProfiles.active()), lx + 30, ly + 15, Theme.TEXT_FAINT);
+		Draw.text(g, "Ordner: " + Folders.activeName(), lx + 30, ly + 15, Theme.TEXT_FAINT);
 
 		// ---- Seitenleiste + Inhalt (Glas)
 		Draw.glass(g, sideX, sideY, sideW, sideH, 8, Theme.panel(), Theme.white(0x2A));

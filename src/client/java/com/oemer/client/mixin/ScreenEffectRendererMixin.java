@@ -27,8 +27,8 @@ public class ScreenEffectRendererMixin {
 		OemerConfig c = OemerConfig.get();
 		oemer$fireShift = 0f;
 		oemer$fireScale = 1f;
-		if (c.lowFire && OemerConfig.LOW_FIRE_SCALES[c.lowFireLevel] <= 0f) {
-			ci.cancel(); // "Fast unsichtbar": gar kein Feuer am Bildschirm
+		if (c.lowFire && c.lowFireHide) {
+			ci.cancel(); // "Feuer am Bildschirm aus": gar kein Feuer, du siehst alles frei
 			return;
 		}
 		oemer$fireShift = c.lowFire ? OemerConfig.LOW_FIRE_SHIFT[c.lowFireLevel] : 0f;

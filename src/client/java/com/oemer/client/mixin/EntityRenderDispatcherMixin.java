@@ -15,7 +15,8 @@ public class EntityRenderDispatcherMixin {
 	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
 	private void oemer$hideCamera(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partial, CallbackInfoReturnable<Boolean> cir) {
 		// FPS Boost: weit entfernte Entities nicht zeichnen
-		if (entity instanceof FreeCamera || com.oemer.client.feature.FpsBoost.cullEntity(entity, camX, camY, camZ)) {
+		if (entity instanceof FreeCamera || com.oemer.client.feature.MobHider.hide(entity)
+				|| com.oemer.client.feature.FpsBoost.cullEntity(entity, camX, camY, camZ)) {
 			cir.setReturnValue(false);
 		}
 	}

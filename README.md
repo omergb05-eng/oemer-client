@@ -1,20 +1,34 @@
-# Ömer Client – Version 9.0
+# Ömer Client – Version 10.0
 
 Fabric-Mod für **Minecraft 26.3** (Branch `mc-26.3`; für 1.21.11 siehe Branch `main`) (braucht **Fabric API**).
 
 ## Menü
 - Button **„Ömer Client“** im Startscreen direkt unter Multiplayer, im ESC-Menü oben links
   und im Spiel mit **Rechte Shift**
-- Links die Leiste **Mods · Settings · Design · Musik · Skin · Kits**, oben eine **Suche**
+- Links die Leiste **Mods · Settings · Design · Musik · Skin · Freunde · Ordner**, oben eine **Suche**
 
 | Bereich | Inhalt |
 |---|---|
 | Mods | Jede Mod als Kachel mit An/Aus-Schalter – Klick öffnet ihre Einstellungen und Tasten |
-| Settings | Wetter, HUD-Orte, Menü, alle Ömer-Tasten |
+| Settings | Aktiver Ordner, HUD-Größe, **HUD anpassen (ziehen)**, Menü, alle Tasten |
 | Design | Foto-Vorlagen, **Datei wählen** (Menü-Farbe passt sich deinem Bild an, Bild auch in allen Minecraft-Menüs), ältere Designs, Grafik **Turbo**/Low/Mid/High/Super High, Reset Settings |
 | Musik | **YouTube** (kostenlos) oder **Spotify** – oben umschalten |
 | Skin | Cape · Totem · Cosmetics · Sounds |
-| Kits | Eigene Minecraft-Einstellungen + Tasten pro Kit, **Speichern**-Button |
+| Ordner | Beliebig viele Ordner mit eigenen Minecraft-Einstellungen, Tasten und Mods – umbenennen, neu, wechseln per Taste |
+
+## Neu in 10.0
+- **Ordner statt Kits**: jeder Ordner hat eigene Minecraft-Einstellungen, Tasten **und** Mods. Neuer Ordner = wie frisches Minecraft
+  oder mit deinen jetzigen Einstellungen. Umbenennen, löschen, Einstellungen übertragen, wechseln mit K oder eigener Taste pro Ordner.
+  Deine alten Kits werden beim ersten Start automatisch zu Ordnern.
+- **Mob-Ausblender**: bestimmte Mobs (oder alle Monster/Tiere) unsichtbar machen – mehr FPS
+- **Ultra FPS**: wirklich alles auf minimal (Sichtweite 2, keine Schatten/Mipmaps/Effekte). Aus = alles genau wie vorher
+- **FPS Boost in Kategorien**: Mobs, Kisten/Schilder, Items/XP, Menü-Effekte – jede einzeln an/aus
+- **HUD anpassen**: Info-HUD, Musik, Rüstung, FPS, Material List und AFK mit der Maus ziehen, Mausrad = Größe
+- **Armor HUD mit Sounds**: Warnton bei wenig Haltbarkeit, Kaputt-Sound + Wackeln wenn Rüstung bricht, rotes Blinken
+- **Low Fire neu**: 5 Stufen, „Feuer am Bildschirm ganz aus“, Feuer auf Mobs/Spielern aus
+- **AFK**: drückt alle 5–60 s eine Taste (springen, umschauen, schleichen, Arm). Auf eigene Gefahr!
+- **Dark Textures**: grelle Block-, Item-, Mob- und Partikel-Texturen angenehmer (Sanft/Mittel/Stark)
+- Doppeltes entfernt: Info-HUD (früher Kit-HUD) zeigt keine FPS mehr, Settings ohne doppelte Mod-Schalter
 
 ## Neu in 9.0 – Performance-Update
 - **FPS Boost** (Mod-Kachel): weit entfernte Mobs, Items, Kisten und Schilder werden nicht gezeichnet (Spieler immer), sparsame Menüs, **FPS-Anzeige**
@@ -26,20 +40,21 @@ Fabric-Mod für **Minecraft 26.3** (Branch `mc-26.3`; für 1.21.11 siehe Branch 
 - **Eigene Bilder**: Akzentfarbe „Aus Bild“ – das ganze Menü und HUD nimmt die Farbe deines Hintergrunds an
 
 ## Mods
-**FPS Boost**, Fullbright, Free Cam, **Just Zoom** (Taste C, Mausrad), Custom Crosshair, Material List, Kit-HUD,
+**FPS Boost**, **Ultra FPS**, **Mob-Ausblender**, **HUD anpassen**, **AFK**, **Dark Textures**, Fullbright, Free Cam, **Just Zoom** (Taste C, Mausrad), Custom Crosshair, Material List, Info-HUD,
 **AppleSkin**, **Clear Glass**, **Dark GUI**, **Distant Horizons** (Original-Mod eingebaut, an/aus),
 **Low Fire**, **Low Shield**, **No Darkness**, **No Fog**, **No Pumpkin Blur**, **Wetter aus**,
 **Note Block Tuner**, **NoBedrock**, **Shulker Box Tooltip**, **Smaller Totem**, **TNT Timer**,
 **No Explosion Particles**, **Transparente Netherportale**, **Own Custom Name** (Farbe, Verlauf oder Rainbow, mit Logo und Badge – Freunde mit Ömer Client sehen ihn auch),
 Musik-HUD, Cosmetics, Custom Totem, Custom Cape (auch animiert als GIF), Custom Sounds, **Chest Search**, **Schematic-Platzierung**, **Clipper**,
-**Armor HUD** (Prozent, Haltbarkeit oder beides, auch Schwert/Axt/Schild), **Shader (Iris + Sodium eingebaut)**.
+**Armor HUD** (Prozent, Haltbarkeit oder beides, auch Schwert/Axt/Schild, mit Warn- und Kaputt-Sounds), **Shader (Iris + Sodium eingebaut)**.
 
 Eingebaut (Originale): **Sodium**, **Iris**, **Distant Horizons**.
 
-## Kits
-Jedes Kit (Survival, CPVP, Sword, Axe, UHC, SMP, Mace) speichert deine **kompletten Minecraft-Einstellungen**
-(Tasten, FOV, Maus, Grafik …). Beispiel: im Kit CPVP ist Hotbar 5 = Q, in Survival ist Q = Fallen lassen.
-Kit anklicken = wechseln, **Speichern** merkt sich die aktuellen Einstellungen. Tasten: K = nächstes Kit, eigene Taste pro Kit.
+## Ordner
+Jeder Ordner speichert deine **kompletten Minecraft-Einstellungen** (Tasten, FOV, Maus, Grafik …) und **welche Mods an sind**.
+Beispiel: Ordner „PvP“ mit Zoom, Low Fire und FPS-Anzeige, Ordner „Bauen“ mit Material List und Schematic.
+Ordner anklicken = wechseln. **Neu (wie frisches Minecraft)** oder **Neu mit meinen Einstellungen**. Tasten: K = nächster Ordner, eigene Taste pro Ordner.
+Musik-Bibliothek, Freunde-Chat und markierte Kisten gelten in allen Ordnern.
 
 ## Musik
 - **YouTube**: Link oder Playlist-Link einfügen (mit kostenlosem YouTube-API-Schlüssel auch suchen),

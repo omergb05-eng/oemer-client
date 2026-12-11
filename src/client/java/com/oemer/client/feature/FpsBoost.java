@@ -29,12 +29,13 @@ public final class FpsBoost {
 	private static final int SMALL_RANGE = 20;
 
 	public static boolean on() {
-		return OemerConfig.get().fpsBoost;
+		return OemerConfig.get().fpsBoost || OemerConfig.get().ultraFps;
 	}
 
 	/** Sparsame Menüs: keine Lichtflecken, keine Schatten, weniger Partikel. */
 	public static boolean lite() {
-		return on();
+		OemerConfig c = OemerConfig.get();
+		return c.ultraFps || c.fpsBoost && c.fpsLiteMenus;
 	}
 
 	private static int range(int idx) {
@@ -46,15 +47,26 @@ public final class FpsBoost {
 		if (!on() || e instanceof Player || e instanceof EnderDragon || e instanceof WitherBoss) return false;
 		Minecraft mc = Minecraft.getInstance();
 		if (e == mc.getCameraEntity() || mc.player != null && mc.player.getVehicle() == e) return false;
-		int r = range(OemerConfig.get().fpsEntityRange);
-		if (e instanceof ItemEntity || e instanceof ExperienceOrb) r = Math.min(r, SMALL_RANGE);
+		OemerConfig c = OemerConfig.get();
+		boolean ultra = c.ultraFps;
+		boolean small = e instanceof ItemEntity || e instanceof ExperienceOrb;
+		int r;
+		if (small) {
+			if (!ultra && !c.fpsCullSmall) return false;
+			r = ultra ? 12 : SMALL_RANGE;
+		} else {
+			if (!ultra && !c.fpsCullEntities) return false;
+			r = ultra ? 16 : range(c.fpsEntityRange);
+		}
 		return e.distanceToSqr(camX, camY, camZ) > (double) r * r;
 	}
 
 	/** true = diese Block-Entity (Kiste, Schild, Kopf …) nicht zeichnen. */
 	public static boolean cullBlockEntity(BlockEntity be, Vec3 cam) {
 		if (!on() || cam == null) return false;
-		int r = range(OemerConfig.get().fpsBlockRange);
+		OemerConfig c = OemerConfig.get();
+		if (!c.ultraFps && !c.fpsCullBlocks) return false;
+		int r = c.ultraFps ? 16 : range(c.fpsBlockRange);
 		var p = be.getBlockPos();
 		return cam.distanceToSqr(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) > (double) r * r;
 	}
@@ -68,7 +80,7 @@ public final class FpsBoost {
 	public static void renderCounter(GuiGraphicsExtractor g, DeltaTracker tracker) {
 		OemerConfig c = OemerConfig.get();
 		Minecraft mc = Minecraft.getInstance();
-		if (!c.fpsCounter || mc.player == null || mc.gui.hud.isHidden()) return;
+		if (!(c.fpsCounter || HudLayout.editing) || mc.player == null || mc.gui.hud.isHidden()) return;
 		long now = System.nanoTime();
 		float dt = lastNs == 0 ? 0f : Math.min(0.1f, (now - lastNs) / 1e9f);
 		lastNs = now;
@@ -86,10 +98,13 @@ public final class FpsBoost {
 		int sw = g.guiWidth(), sh = g.guiHeight(), m = 4;
 		int x = corner % 2 == 0 ? m : sw - m - w;
 		int y = corner < 2 ? m : sh - m - h;
+		HudLayout.begin(g, "fps");
+		HudLayout.report(x, y, w, h);
 		Draw.round(g, x, y, w, h, 7, 0xA00B0B0F);
 		Draw.roundBorder(g, x, y, w, h, 7, Draw.alpha(col, 0x70));
 		Draw.round(g, x + 5, y + 5, 4, 4, 2, col);
 		Draw.text(g, num, x + 12, y + 3, Theme.TEXT);
 		Draw.text(g, label, x + 12 + Draw.width(num), y + 3, Theme.TEXT_DIM);
+		HudLayout.end(g);
 	}
 }

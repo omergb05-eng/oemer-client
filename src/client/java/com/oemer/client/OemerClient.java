@@ -111,6 +111,8 @@ public class OemerClient implements ClientModInitializer {
 			com.oemer.client.feature.SchematicPlacer.tick(mc);
 			com.oemer.client.feature.Clipper.tick(mc);
 			com.oemer.client.gui.OmerLoading.tick(mc);
+			com.oemer.client.feature.ArmorAlerts.tick(mc);
+			com.oemer.client.feature.AntiAfk.tick(mc);
 		});
 
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {

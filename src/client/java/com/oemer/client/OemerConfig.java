@@ -141,6 +141,29 @@ public class OemerConfig {
 	public boolean fpsCounter = false;   // FPS-Anzeige im Spiel
 	public int fpsCounterCorner = 0;     // Index in CORNERS
 	public boolean smoothMenus = true;   // Menüs ohne Welt nicht auf 60 FPS bremsen
+	public boolean fpsCullEntities = true; // Kategorie: weit entfernte Mobs nicht zeichnen
+	public boolean fpsCullBlocks = true;   // Kategorie: weit entfernte Kisten/Schilder nicht zeichnen
+	public boolean fpsCullSmall = true;    // Kategorie: Items + XP nur in der Nähe
+	public boolean fpsLiteMenus = true;    // Kategorie: sparsame Menü-Effekte
+	public boolean ultraFps = false;       // Ultra FPS: wirklich alles auf minimal
+	public java.util.Map<String, String> ultraBackup = new java.util.HashMap<>(); // Minecraft-Einstellungen vor Ultra FPS
+
+	// ---- 10.0 ----
+	public int infoHudType = 0;            // Index in KITS: was das Info-HUD zählt
+	public boolean folderV10 = false;      // einmalig: Kits → Ordner
+	public boolean lowFireV10 = false;     // einmalig: neue Low-Fire-Stufen
+	public boolean lowFireHide = false;    // Feuer am Bildschirm ganz aus
+	public boolean lowFireOthers = false;  // brennende Mobs/Spieler ohne Flammen
+	public boolean mobHider = false;       // bestimmte Mobs nicht zeichnen
+	public java.util.List<String> hiddenMobs = new java.util.ArrayList<>(); // z. B. minecraft:zombie
+	public java.util.Map<String, float[]> hudLayout = new java.util.HashMap<>(); // HUD-Teil → {x, y (Anteil vom Bildschirm), Größe}
+	public boolean armorSounds = true;     // Warn- und Kaputt-Sounds beim Armor HUD
+	public int armorWarnAt = 1;            // Index in ARMOR_WARN
+	public boolean afkOn = false;          // AFK-Mod (wird beim Start immer aus)
+	public int afkInterval = 1;            // Index in AFK_INTERVALS
+	public int afkAction = 0;              // Index in AFK_ACTIONS
+	public boolean darkTextures = false;   // grelle Texturen angenehmer machen
+	public int darkTexLevel = 1;           // Index in DARK_TEX_NAMES
 
 	// ---- Freunde (online) ----
 	public boolean shareMusic = true;     // meine Musik für Freunde sichtbar
@@ -180,7 +203,7 @@ public class OemerConfig {
 	public int armorHudValue = 0;           // Index in ARMOR_VALUE
 	public boolean armorHudHands = false;   // Hände mitzeigen
 	public boolean armorHudGear = false;    // Schwert, Axt, Schild aus der Hotbar mitzeigen
-	public boolean sharedKeys = true;      // Minecraft-Tasten gelten für alle Kits
+	public boolean sharedKeys = true;      // Minecraft-Tasten gelten für alle Ordner
 	public boolean customLoading = true;
 	public boolean nameIcon = true;
 
@@ -236,10 +259,16 @@ public class OemerConfig {
 	public static final String[] PORTAL_NAMES = {"Leicht", "Stark", "Fast unsichtbar"};
 	public static final float[] PORTAL_ALPHA = {0.6f, 0.35f, 0.14f};
 	public static final float[] LOW_AMOUNTS = {0.12f, 0.25f, 0.4f};
-	/** Low Fire: 0 = kleiner und tiefer, 1 = winzig, 2 = Feuer am Bildschirm wird gar nicht gezeichnet. */
-	public static final String[] LOW_FIRE_NAMES = {"Kleiner", "Winzig", "Fast unsichtbar"};
-	public static final float[] LOW_FIRE_SCALES = {0.6f, 0.3f, 0f};
-	public static final float[] LOW_FIRE_SHIFT = {0.2f, 0.35f, 0f};
+	/** Low Fire in 5 Stufen: je höher, desto kleiner und tiefer. Ganz aus = lowFireHide. */
+	public static final String[] LOW_FIRE_NAMES = {"Stufe 1 (etwas)", "Stufe 2", "Stufe 3", "Stufe 4", "Stufe 5 (winzig)"};
+	public static final float[] LOW_FIRE_SCALES = {0.8f, 0.65f, 0.5f, 0.35f, 0.2f};
+	public static final float[] LOW_FIRE_SHIFT = {0.08f, 0.16f, 0.24f, 0.32f, 0.4f};
+	public static final String[] ARMOR_WARN_NAMES = {"Bei 10 %", "Bei 20 %", "Bei 30 %"};
+	public static final float[] ARMOR_WARN = {0.1f, 0.2f, 0.3f};
+	public static final String[] AFK_INTERVAL_NAMES = {"Alle 5 s", "Alle 10 s", "Alle 30 s", "Alle 60 s"};
+	public static final int[] AFK_INTERVALS = {5, 10, 30, 60};
+	public static final String[] AFK_ACTIONS = {"Springen", "Umschauen", "Schleichen", "Arm schwingen"};
+	public static final String[] DARK_TEX_NAMES = {"Sanft", "Mittel", "Stark"};
 	/** Abspielgeschwindigkeit von animierten Capes (GIF). */
 	public static final String[] CAPE_FPS_NAMES = {"15 FPS", "20 FPS", "24 FPS", "25 FPS", "30 FPS"};
 	public static final int[] CAPE_FPS = {15, 20, 24, 25, 30};
@@ -286,6 +315,46 @@ public class OemerConfig {
 		}
 		instance.clamp();
 		instance.freecam = false;
+		instance.afkOn = false;
+	}
+
+	public static Path file() {
+		return FILE;
+	}
+
+	/** Liest eine gespeicherte Einstellungs-Datei (z. B. aus einem Ordner). null = gibt es nicht / kaputt. */
+	public static OemerConfig read(Path p) {
+		if (!Files.isRegularFile(p)) return null;
+		try (Reader reader = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+			return GSON.fromJson(reader, OemerConfig.class);
+		} catch (Exception e) {
+			OemerClient.LOGGER.warn("Einstellungen {} kaputt", p, e);
+			return null;
+		}
+	}
+
+	/** Übernimmt alle Einstellungen aus src in die laufende Instanz – außer den Feldern in skip. */
+	public static void adopt(OemerConfig src, java.util.Set<String> skip) {
+		if (src == null) return;
+		for (java.lang.reflect.Field f : OemerConfig.class.getDeclaredFields()) {
+			int mod = f.getModifiers();
+			if (java.lang.reflect.Modifier.isStatic(mod) || java.lang.reflect.Modifier.isTransient(mod) || skip.contains(f.getName())) continue;
+			try {
+				f.set(instance, f.get(src));
+			} catch (Exception e) {
+				OemerClient.LOGGER.debug("Feld {} übersprungen", f.getName());
+			}
+		}
+		instance.clamp();
+		instance.freecam = false;
+		instance.afkOn = false;
+		save();
+	}
+
+	/** Alles, was im Ömer-Ressourcenpaket landet – ändert sich das, muss das Paket neu gebaut werden. */
+	public String packSignature() {
+		return customTotem + "|" + totemSelection + "|" + totemMode + "|" + totemFit + "|" + totemPreset + "|" + customSounds + "|" + soundSelection
+				+ "|" + clearGlass + "|" + darkGui + "|" + noBedrock + "|" + clearPortal + "|" + portalLevel + "|" + darkTextures + "|" + darkTexLevel;
 	}
 
 	public double freecamSpeedValue() {
@@ -350,7 +419,25 @@ public class OemerConfig {
 		clipQuality = Math.floorMod(clipQuality, CLIP_WIDTHS.length);
 		clipFormat = Math.floorMod(clipFormat, 2);
 		zoomLevel = Math.floorMod(zoomLevel, ZOOM_NAMES.length);
+		if (!lowFireV10) {
+			lowFireV10 = true; // alte Stufen: 0 Kleiner, 1 Winzig, 2 Fast unsichtbar
+			if (lowFireLevel == 2) lowFireHide = true;
+			lowFireLevel = lowFireLevel == 0 ? 1 : 3;
+		}
 		lowFireLevel = Math.floorMod(lowFireLevel, LOW_FIRE_NAMES.length);
+		if (!folderV10) {
+			folderV10 = true;
+			infoHudType = kit;
+		}
+		infoHudType = Math.floorMod(infoHudType, KITS.length);
+		if (hiddenMobs == null) hiddenMobs = new java.util.ArrayList<>();
+		if (ultraBackup == null) ultraBackup = new java.util.HashMap<>();
+		if (hudLayout == null) hudLayout = new java.util.HashMap<>();
+		hudLayout.values().removeIf(v -> v == null || v.length < 3);
+		armorWarnAt = Math.floorMod(armorWarnAt, ARMOR_WARN.length);
+		afkInterval = Math.floorMod(afkInterval, AFK_INTERVALS.length);
+		afkAction = Math.floorMod(afkAction, AFK_ACTIONS.length);
+		darkTexLevel = Math.floorMod(darkTexLevel, DARK_TEX_NAMES.length);
 		capeFpsLevel = Math.floorMod(capeFpsLevel, CAPE_FPS.length);
 		if (searchItems == null) searchItems = new java.util.ArrayList<>();
 		if (!graphicsV9) {

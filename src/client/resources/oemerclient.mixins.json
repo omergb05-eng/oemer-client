@@ -16,6 +16,7 @@
 		"ClientPacketListenerMixin",
 		"EntityMixin",
 		"EntityRenderDispatcherMixin",
+		"EntityRendererMixin",
 		"FogRendererMixin",
 		"FramerateLimitTrackerMixin",
 		"GameRendererMixin",

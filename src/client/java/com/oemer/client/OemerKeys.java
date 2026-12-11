@@ -2,7 +2,8 @@ package com.oemer.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.oemer.client.feature.Clipper;
-import com.oemer.client.feature.KitProfiles;
+import com.oemer.client.feature.AntiAfk;
+import com.oemer.client.feature.Folders;
 import com.oemer.client.feature.Music;
 import com.oemer.client.feature.Spotify;
 import com.oemer.client.feature.SchematicPlacer;
@@ -17,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Alle Tasten vom Ömer Client – frei belegbar im Menü unter Kits → Tasten oder Settings → Tasten. */
+/** Alle Tasten vom Ömer Client – frei belegbar im Menü unter Ordner → Tasten oder Settings → Tasten. */
 public final class OemerKeys {
 	private OemerKeys() {
 	}
@@ -27,6 +28,7 @@ public final class OemerKeys {
 
 	public static final List<Entry> ALL = new ArrayList<>();
 
+	public static KeyMapping afkToggle, hudEditor;
 	public static KeyMapping menu, freecam, fullbright, zoom, kitNext, materialToggle, materialOpen,
 			cosmeticsToggle, crosshairToggle, weatherToggle, musicPlay, musicNext, musicPrev, musicOpen,
 			placeToggle, placeLayerUp, placeLayerDown, placeHere, clipSave, clipToggle, musicVolUp, musicVolDown, chestSearch;
@@ -53,10 +55,12 @@ public final class OemerKeys {
 		cosmeticsToggle = key("cosmetics", none, "Cosmetics an/aus", "Mods");
 		materialToggle = key("material_toggle", none, "Material List an/aus", "Material List");
 		materialOpen = key("material_open", none, "Material List öffnen", "Material List");
-		kitNext = key("kit_next", InputConstants.KEY_K, "Nächstes Kit", "Kits");
+		kitNext = key("kit_next", InputConstants.KEY_K, "Nächster Ordner", "Ordner");
 		for (int i = 0; i < KIT.length; i++) {
-			KIT[i] = key("kit_" + (i + 1), none, "Kit: " + OemerConfig.KITS[i], "Kits");
+			KIT[i] = key("kit_" + (i + 1), none, "Ordner " + (i + 1), "Ordner");
 		}
+		afkToggle = key("afk_toggle", none, "AFK an/aus", "Mods");
+		hudEditor = key("hud_editor", none, "HUD anpassen (ziehen)", "Allgemein");
 		musicPlay = key("music_play", none, "Musik Play/Pause", "Musik");
 		musicNext = key("music_next", none, "Nächster Song", "Musik");
 		musicPrev = key("music_prev", none, "Vorheriger Song", "Musik");
@@ -157,9 +161,15 @@ public final class OemerKeys {
 				else say(mc, "Chest Search", false);
 			}
 		}
-		while (kitNext.consumeClick()) KitProfiles.next();
+		while (kitNext.consumeClick()) Folders.next();
+		while (afkToggle.consumeClick()) AntiAfk.toggle();
+		while (hudEditor.consumeClick()) {
+			if (mc.level != null) mc.gui.setScreen(new com.oemer.client.gui.HudEditorScreen(mc.gui.screen()));
+		}
 		for (int i = 0; i < KIT.length; i++) {
-			while (KIT[i].consumeClick()) KitProfiles.switchTo(i);
+			while (KIT[i].consumeClick()) {
+				if (i < Folders.count()) Folders.switchTo(i);
+			}
 		}
 		while (musicPlay.consumeClick()) Music.playPause();
 		while (musicNext.consumeClick()) Music.next();

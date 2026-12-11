@@ -29,7 +29,7 @@ import com.oemer.client.feature.Spotify;
 import com.oemer.client.feature.ChestMarker;
 import com.oemer.client.feature.DistantHorizonsBridge;
 import com.oemer.client.feature.GraphicsPresets;
-import com.oemer.client.feature.KitProfiles;
+import com.oemer.client.feature.Folders;
 import com.oemer.client.feature.PackTweaks;
 import com.oemer.client.feature.PresetArt;
 import com.oemer.client.feature.ShulkerPreview;
@@ -661,8 +661,8 @@ public class OemerClientGameTest implements FabricClientGameTest {
 		ctx.runOnClient(mc -> mc.gui.screen().mouseScrolled(mc.gui.screen().width / 2.0, mc.gui.screen().height / 2.0, 0, -10));
 		ctx.waitTicks(3);
 		ctx.takeScreenshot("03b-settings-tasten");
-		click(ctx, "Kits");
-		ctx.takeScreenshot("04-kits");
+		click(ctx, "Ordner");
+		ctx.takeScreenshot("04-ordner");
 		click(ctx, "Design");
 		ctx.waitFor(mc -> Looks.photoReady(0) && Looks.photoReady(3), 600);
 		ctx.waitTicks(40);
@@ -932,11 +932,16 @@ public class OemerClientGameTest implements FabricClientGameTest {
 	ctx.runOnClient(mc -> OwnFiles.schematic("zz_del.litematic"));
 	check("delete-schematic", ctx.computeOnClient(mc -> !Files.exists(MaterialList.folder().resolve("zz_del.litematic"))), "");
 	check("delete-safe-path", ctx.computeOnClient(mc -> !OwnFiles.remove(Looks.folder(), "../oemerclient.json") && !OwnFiles.remove(Looks.folder(), "a/b.png")), "");
-	check("delete-kit", ctx.computeOnClient(mc -> {
-		KitProfiles.save(4);
-		boolean saved = KitProfiles.hasSaved(4);
-		KitProfiles.delete(4);
-		return saved && !KitProfiles.hasSaved(4);
+	check("folder-create-delete", ctx.computeOnClient(mc -> {
+		int n = Folders.count();
+		Folders.create("Testordner", false);
+		boolean made = Folders.count() == n + 1 && Folders.active() == n && Folders.activeName().equals("Testordner");
+		Folders.rename(n, "Umbenannt");
+		boolean renamed = Folders.name(n).equals("Umbenannt");
+		boolean keepActive = !Folders.delete(n); // aktiven Ordner darf man nicht löschen
+		Folders.switchTo(0);
+		boolean del = Folders.delete(n);
+		return made && renamed && keepActive && del && Folders.count() == n && Folders.active() == 0;
 	}), "");
 
 	// ---------------------------------------------- Spotify (ohne Konto: nur prüfen, was offline geht)
@@ -1161,7 +1166,7 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			ctx.waitTicks(10);
 			ctx.runOnClient(mc -> {
 				OemerConfig c = OemerConfig.get();
-				c.kit = 1;
+				c.infoHudType = 1;
 				c.kitHud = true;
 				c.kitHudCorner = 0;
 				c.schematic = "haus.litematic";
@@ -1236,49 +1241,65 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			ctx.waitTicks(3);
 			sp.getServer().runCommand("setblock " + chest.getX() + " " + chest.getY() + " " + chest.getZ() + " air");
 
-			// ------------------------------------------ Kits: Tasten gelten fuer alle Kits (Standard), Rest pro Kit
+			// ------------------------------------------ Ordner: Tasten gelten fuer alle Ordner (Standard), Rest + Mods pro Ordner
 			ctx.runOnClient(mc -> {
-				OemerConfig.get().kitAutoSave = true;
-				OemerConfig.get().kit = 0;
 				OemerConfig.get().sharedKeys = true;
+				Folders.switchTo(0);
+				if (Folders.count() < 2) Folders.create("Ordner 2", false);
+				Folders.switchTo(0);
 				mc.options.fov().set(70);
-				KitProfiles.save(0);
-				KitProfiles.switchTo(1);
+				OemerConfig.get().noFog = false;
+				Folders.switchTo(1);
 				mc.options.fov().set(100);
-				// "Taste in den normalen Einstellungen aendern" -> muss in jedem Kit gelten
+				OemerConfig.get().noFog = true; // Mods sind pro Ordner
+				// "Taste in den normalen Einstellungen aendern" -> muss in jedem Ordner gelten
 				mc.options.keyDrop.setKey(InputConstants.getKey("key.keyboard.r"));
 				net.minecraft.client.KeyMapping.resetMapping();
-				KitProfiles.save(1);
-				KitProfiles.switchTo(0);
+				Folders.switchTo(0);
 			});
 			ctx.waitTicks(3);
-			String survival = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString() + "|" + mc.options.fov().get());
-			check("kit-keys-shared", survival.equals("key.keyboard.r|70"), survival);
-			ctx.runOnClient(mc -> KitProfiles.switchTo(1));
+			String first = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString() + "|" + mc.options.fov().get() + "|" + OemerConfig.get().noFog);
+			check("folder-keys-shared", first.equals("key.keyboard.r|70|false"), first);
+			ctx.runOnClient(mc -> Folders.switchTo(1));
 			ctx.waitTicks(3);
-			String cpvp = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString() + "|" + mc.options.fov().get());
-			check("kit-cpvp-fov-own", cpvp.equals("key.keyboard.r|100"), cpvp);
-			// Alte Variante: Tasten pro Kit
+			String second = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString() + "|" + mc.options.fov().get() + "|" + OemerConfig.get().noFog);
+			check("folder-own-settings-and-mods", second.equals("key.keyboard.r|100|true"), second);
+			// Tasten pro Ordner
 			ctx.runOnClient(mc -> {
 				OemerConfig.get().sharedKeys = false;
 				mc.options.keyDrop.setKey(InputConstants.getKey("key.keyboard.q"));
 				net.minecraft.client.KeyMapping.resetMapping();
-				KitProfiles.save(1);
-				KitProfiles.switchTo(0);
+				Folders.switchTo(0);
 				mc.options.keyDrop.setKey(InputConstants.getKey("key.keyboard.g"));
 				net.minecraft.client.KeyMapping.resetMapping();
-				KitProfiles.save(0);
-				KitProfiles.switchTo(1);
+				Folders.switchTo(1);
 			});
 			ctx.waitTicks(3);
-			String perKit = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString());
-			check("kit-keys-per-kit", perKit.equals("key.keyboard.q"), perKit);
+			String perFolder = ctx.computeOnClient(mc -> mc.options.keyDrop.saveString());
+			check("folder-keys-per-folder", perFolder.equals("key.keyboard.q"), perFolder);
+			// Neuer Ordner "wie frisches Minecraft"
 			ctx.runOnClient(mc -> {
 				OemerConfig.get().sharedKeys = true;
-				KitProfiles.switchTo(0);
+				Folders.switchTo(0);
+				mc.options.fov().set(95);
+				OemerConfig.get().noFog = true;
+				Folders.create("Frisch", true);
+			});
+			ctx.waitTicks(5);
+			String fresh = ctx.computeOnClient(mc -> mc.options.fov().get() + "|" + OemerConfig.get().noFog + "|" + Folders.activeName());
+			check("folder-fresh-like-new", fresh.equals("70|false|Frisch"), fresh);
+			ctx.takeScreenshot("29a-ordner-frisch");
+			ctx.runOnClient(mc -> Folders.switchTo(0));
+			ctx.waitTicks(5);
+			String back = ctx.computeOnClient(mc -> mc.options.fov().get() + "|" + OemerConfig.get().noFog);
+			check("folder-back-to-first", back.equals("95|true"), back);
+			ctx.runOnClient(mc -> {
+				Folders.delete(Folders.count() - 1);
 				mc.options.keyDrop.setKey(InputConstants.getKey("key.keyboard.q"));
 				net.minecraft.client.KeyMapping.resetMapping();
-				KitProfiles.save(0);
+				mc.options.fov().set(70);
+				OemerConfig.get().noFog = false;
+				Folders.saveActive();
 			});
 			ctx.waitTicks(3);
 
@@ -1343,6 +1364,10 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			ctx.runOnClient(mc -> OemerConfig.get().lowFire = true);
 			ctx.waitTicks(3);
 			ctx.takeScreenshot("44-low-fire");
+			ctx.runOnClient(mc -> OemerConfig.get().lowFireHide = true);
+			ctx.waitTicks(3);
+			ctx.takeScreenshot("44b-low-fire-ganz-aus");
+			ctx.runOnClient(mc -> OemerConfig.get().lowFireHide = false);
 			sp.getServer().runCommand("setblock " + x + " " + y + " " + z + " air");
 			sp.getServer().runCommand("setblock " + x + " " + (y - 1) + " " + z + " grass_block");
 			sp.getServer().runCommand("effect give @a fire_resistance 30 1");
@@ -1581,9 +1606,9 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			click(ctx, "Cosmetics");
 			ctx.waitTicks(10);
 			ctx.takeScreenshot("32-menu-ingame-cosmetics-vorschau");
-			click(ctx, "Kits");
+			click(ctx, "Ordner");
 			ctx.waitTicks(3);
-			ctx.takeScreenshot("32c-menu-ingame-kits");
+			ctx.takeScreenshot("32c-menu-ingame-ordner");
 			ctx.runOnClient(mc -> {
 				mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
 				OemerConfig.get().customName = false;
@@ -2004,6 +2029,144 @@ public class OemerClientGameTest implements FabricClientGameTest {
 			GraphicsPresets.apply(3);
 		});
 		ctx.waitTicks(5);
+
+		// ------------------------------------------------ 10.0: Mob-Ausblender, Ultra FPS, HUD-Editor, AFK, Armor-Sounds, Dark Textures
+		boolean[] mobs = ctx.computeOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.mobHider = true;
+			c.hiddenMobs.clear();
+			c.hiddenMobs.add("minecraft:item");
+			com.oemer.client.feature.MobHider.changed();
+			var item = new net.minecraft.world.entity.item.ItemEntity(mc.level, mc.player.getX() + 2, mc.player.getY(), mc.player.getZ(), new ItemStack(Items.DIAMOND));
+			var orb = new net.minecraft.world.entity.ExperienceOrb(mc.level, mc.player.getX() + 2, mc.player.getY(), mc.player.getZ(), 3);
+			boolean zombieMonster = com.oemer.client.feature.MobHider.kinds().stream().anyMatch(k -> k.id().equals("minecraft:zombie") && k.monster());
+			boolean pigAnimal = com.oemer.client.feature.MobHider.kinds().stream().anyMatch(k -> k.id().equals("minecraft:pig") && !k.monster());
+			boolean r0 = com.oemer.client.feature.MobHider.hide(item);
+			boolean r1 = !com.oemer.client.feature.MobHider.hide(orb);
+			boolean r2 = !com.oemer.client.feature.MobHider.hide(mc.player);
+			c.mobHider = false;
+			c.hiddenMobs.clear();
+			return new boolean[]{r0, r1, r2, zombieMonster && pigAnimal};
+		});
+		check("mobhider-hides-chosen", mobs[0], "");
+		check("mobhider-keeps-others", mobs[1], "");
+		check("mobhider-keeps-players", mobs[2], "");
+		check("mobhider-list", mobs[3], "");
+		OmerScreen.sectionForTest("MODS", "mobhider");
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("64a-mod-mob-ausblender");
+		OmerScreen.sectionForTest("MODS", "lowfire");
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("64b-mod-low-fire-stufen");
+		OmerScreen.sectionForTest("MODS", "fpsboost");
+		ctx.setScreen(() -> new OmerScreen(null));
+		ctx.waitTicks(10);
+		ctx.takeScreenshot("64c-mod-fpsboost-kategorien");
+		ctx.setScreen(() -> null);
+
+		// Ultra FPS: an = alles minimal, aus = genau wie vorher
+		int rdBefore = ctx.computeOnClient(mc -> mc.options.renderDistance().get());
+		ctx.runOnClient(mc -> com.oemer.client.feature.UltraFps.set(true));
+		ctx.waitTicks(5);
+		check("ultrafps-on", ctx.computeOnClient(mc -> mc.options.renderDistance().get() == 2 && OemerConfig.get().ultraFps
+				&& !mc.options.entityShadows().get() && com.oemer.client.feature.FpsBoost.lite()), "");
+		ctx.runOnClient(mc -> com.oemer.client.feature.UltraFps.set(false));
+		ctx.waitTicks(5);
+		int rdAfter = ctx.computeOnClient(mc -> mc.options.renderDistance().get());
+		check("ultrafps-off-restores", rdAfter == rdBefore && !ctx.computeOnClient(mc -> OemerConfig.get().ultraFps), rdBefore + " -> " + rdAfter);
+
+		// HUD-Editor: FPS-Anzeige verschieben + größer machen
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.fpsCounter = true;
+			c.fpsCounterCorner = 0;
+			c.kitHud = true;
+			c.infoHudType = 0;
+			c.armorHud = true;
+			com.oemer.client.feature.HudLayout.resetAll();
+		});
+		ctx.setScreen(() -> new com.oemer.client.gui.HudEditorScreen(null));
+		ctx.waitTicks(10);
+		float[] before = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
+		ctx.runOnClient(mc -> {
+			int sw = mc.getWindow().getGuiScaledWidth(), sh = mc.getWindow().getGuiScaledHeight();
+			com.oemer.client.feature.HudLayout.move("fps", 120, 60, sw, sh);
+			com.oemer.client.feature.HudLayout.resize("fps", 1.5f);
+			com.oemer.client.feature.HudLayout.move("info", 0, 80, sw, sh);
+		});
+		ctx.waitTicks(5);
+		float[] after = ctx.computeOnClient(mc -> com.oemer.client.feature.HudLayout.screenBox("fps", mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()));
+		check("hud-editor-move-resize", before != null && after != null && Math.abs(after[0] - before[0] - 120) < 2
+				&& Math.abs(after[1] - before[1] - 60) < 2 && Math.abs(after[2] - before[2] * 1.5f) < 2,
+				before == null || after == null ? "null" : before[0] + "," + before[1] + " -> " + after[0] + "," + after[1] + " w " + after[2]);
+		ctx.takeScreenshot("65-hud-editor");
+		ctx.setScreen(() -> null);
+		ctx.waitTicks(5);
+		ctx.takeScreenshot("65b-hud-verschoben");
+
+		// AFK: alle 5 s springen
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.afkInterval = 0;
+			c.afkAction = 0;
+			com.oemer.client.feature.AntiAfk.presses = 0;
+			com.oemer.client.feature.AntiAfk.toggle();
+		});
+		ctx.waitTicks(110);
+		check("afk-presses-key", ctx.computeOnClient(mc -> com.oemer.client.feature.AntiAfk.presses) >= 1, "");
+		ctx.takeScreenshot("66-afk-anzeige");
+		ctx.runOnClient(mc -> com.oemer.client.feature.AntiAfk.toggle());
+		check("afk-off", !ctx.computeOnClient(mc -> OemerConfig.get().afkOn), "");
+
+		// Armor HUD: Warnung bei wenig Haltbarkeit, Kaputt-Meldung wenn der Helm bricht
+		sp.getServer().runCommand("item replace entity @a armor.head with minecraft:diamond_helmet[damage=100]");
+		ctx.waitTicks(5);
+		sp.getServer().runCommand("item replace entity @a armor.head with minecraft:diamond_helmet[damage=320]");
+		ctx.waitTicks(5);
+		check("armor-warn", ctx.computeOnClient(mc -> com.oemer.client.feature.ArmorAlerts.warned()) > 0, "");
+		sp.getServer().runCommand("item replace entity @a armor.head with minecraft:diamond_helmet[damage=362]");
+		ctx.waitTicks(5);
+		sp.getServer().runCommand("item replace entity @a armor.head with air");
+		ctx.waitTicks(4);
+		check("armor-broke", ctx.computeOnClient(mc -> com.oemer.client.feature.ArmorAlerts.broken()) > 0, "");
+		ctx.takeScreenshot("67-armor-kaputt");
+		ctx.runOnClient(mc -> {
+			OemerConfig c = OemerConfig.get();
+			c.armorHud = false;
+			c.kitHud = false;
+			c.fpsCounter = false;
+			com.oemer.client.feature.HudLayout.resetAll();
+		});
+
+		// Dark Textures
+		ctx.takeScreenshot("68a-texturen-normal");
+		ctx.runOnClient(mc -> {
+			OemerConfig.get().darkTextures = true;
+			OemerConfig.get().darkTexLevel = 1;
+			LooksPack.apply(mc);
+		});
+		ctx.waitFor(mc -> mc.gui.overlay() == null, 2400);
+		ctx.waitTicks(20);
+		check("dark-textures-written", ctx.computeOnClient(mc -> {
+			try {
+				var img = javax.imageio.ImageIO.read(mc.getResourcePackDirectory().resolve(LooksPack.FOLDER)
+						.resolve("assets/minecraft/textures/block/snow.png").toFile());
+				int max = 0;
+				for (int yy = 0; yy < img.getHeight(); yy++) for (int xx = 0; xx < img.getWidth(); xx++) max = Math.max(max, img.getRGB(xx, yy) & 0xFF);
+				return max < 240;
+			} catch (Exception e) {
+				return false;
+			}
+		}), "");
+		ctx.takeScreenshot("68-dark-textures");
+		ctx.runOnClient(mc -> {
+			OemerConfig.get().darkTextures = false;
+			LooksPack.apply(mc);
+		});
+		ctx.waitFor(mc -> mc.gui.overlay() == null, 2400);
+		ctx.waitTicks(10);
 
 		// Menü-Seite
 		OmerScreen.sectionForTest("MODS", "schematic");

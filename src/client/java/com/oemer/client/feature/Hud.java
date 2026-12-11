@@ -51,7 +51,7 @@ public final class Hud {
 	/** Kurzbeschreibung fürs Menü. */
 	public static String kitDescription(int kit) {
 		return switch (Math.floorMod(kit, KIT_ITEMS.length)) {
-			case 0 -> "Zeigt Koordinaten, Richtung und FPS.";
+			case 0 -> "Zeigt Koordinaten, Richtung und Biom.";
 			case 1 -> "Zählt Totems, Kristalle, Obsidian, Anker, XP …";
 			case 2 -> "Zählt Totems, Äpfel, Perlen, Tränke, XP.";
 			case 3 -> "Zählt Totems, Schilde, Äpfel, Perlen, Netze.";
@@ -65,10 +65,28 @@ public final class Hud {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.gui.hud.isHidden()) return;
 		OemerConfig c = OemerConfig.get();
-		if (c.kitHud) renderKit(g, mc, c);
-		if (c.materialList) renderMaterials(g, mc, c);
-		if (c.spotifyHud) renderSpotify(g, c);
-		if (c.armorHud) renderArmor(g, mc, c);
+		boolean all = HudLayout.editing; // im HUD-Editor alles zeigen, damit man es platzieren kann
+		if (c.kitHud || all) {
+			HudLayout.begin(g, "info");
+			renderKit(g, mc, c);
+			HudLayout.end(g);
+		}
+		if (c.materialList || all) {
+			HudLayout.begin(g, "material");
+			renderMaterials(g, mc, c);
+			HudLayout.end(g);
+		}
+		if (c.spotifyHud || all) {
+			HudLayout.begin(g, "music");
+			renderSpotify(g, c);
+			HudLayout.end(g);
+		}
+		if (c.armorHud || all) {
+			HudLayout.begin(g, "armor");
+			renderArmor(g, mc, c);
+			HudLayout.end(g);
+		}
+		AntiAfk.render(g);
 		com.oemer.client.online.Notify.render(g, g.guiWidth());
 	}
 
@@ -124,7 +142,18 @@ public final class Hud {
 		List<ItemStack> stacks = armorStacks(mc.player, c.armorHudHands, c.armorHudGear);
 		List<ItemStack> shown = new ArrayList<>();
 		for (ItemStack s : stacks) if (!s.isEmpty()) shown.add(s);
+		if (shown.isEmpty() && HudLayout.editing) {
+			ItemStack helm = new ItemStack(Items.DIAMOND_HELMET), chest = new ItemStack(Items.DIAMOND_CHESTPLATE);
+			chest.setDamageValue(chest.getMaxDamage() * 4 / 5);
+			shown.add(helm);
+			shown.add(chest);
+			shown.add(new ItemStack(Items.DIAMOND_LEGGINGS));
+			shown.add(new ItemStack(Items.DIAMOND_BOOTS));
+		}
 		if (shown.isEmpty()) return;
+		float warnAt = OemerConfig.ARMOR_WARN[Math.floorMod(c.armorWarnAt, OemerConfig.ARMOR_WARN.length)];
+		float broken = ArmorAlerts.broken();
+		float blink = 0.5f + 0.5f * (float) Math.sin(System.nanoTime() / 1.4e8);
 		float scale = OemerConfig.HUD_SCALES[Math.floorMod(c.hudScale, OemerConfig.HUD_SCALES.length)];
 		int rowH = 20;
 		int w = c.armorHudValue == 3 ? 128 : c.armorHudValue == 1 ? 86 : c.armorHudValue == 0 ? 60 : 30;
@@ -149,13 +178,20 @@ public final class Hud {
 				by = sh / 2f - h * scale / 2f;
 			}
 		}
+		HudLayout.report(bx, by, w * scale, h * scale);
 		g.pose().pushMatrix();
-		g.pose().translate(bx, by);
+		// kaputt: kurz wackeln
+		float shake = broken > 0 ? (float) Math.sin(System.nanoTime() / 2.2e7) * 3f * broken : 0f;
+		g.pose().translate(bx + shake, by);
 		g.pose().scale(scale);
 		Draw.round(g, 0, 0, w, h, 6, 0xA00B0B0F);
-		Draw.roundBorder(g, 0, 0, w, h, 6, Theme.white(0x28));
+		Draw.roundBorder(g, 0, 0, w, h, 6, broken > 0 ? Draw.alpha(Theme.BAD, Math.round(0xF0 * broken)) : Theme.white(0x28));
 		int y = 3;
 		for (ItemStack s : shown) {
+			if (s.isDamageableItem() && s.getMaxDamage() > 0 && (s.getMaxDamage() - s.getDamageValue()) / (float) s.getMaxDamage() <= warnAt) {
+				// fast kaputt: Zeile blinkt rot
+				Draw.round(g, 2, y, w - 4, rowH - 1, 4, Draw.alpha(Theme.BAD, Math.round(0x18 + 0x40 * blink)));
+			}
 			g.item(s, 4, y + 1);
 			if (c.armorHudValue != 2 && s.isDamageableItem()) {
 				int max = s.getMaxDamage(), left = max - s.getDamageValue();
@@ -176,6 +212,12 @@ public final class Hud {
 			}
 			y += rowH;
 		}
+		if (broken > 0) {
+			String t = "✕ " + ArmorAlerts.brokenText();
+			int tw = Draw.width(t) + 10;
+			Draw.round(g, w / 2 - tw / 2, -15, tw, 13, 4, Draw.alpha(Theme.BAD, Math.round(0xE0 * Math.min(1f, broken * 2f))));
+			Draw.centered(g, t, w / 2, -12, Draw.fade(0xFFFFFFFF, Math.min(1f, broken * 2f)));
+		}
 		g.pose().popMatrix();
 	}
 
@@ -190,6 +232,7 @@ public final class Hud {
 
 	private static void renderSpotify(GuiGraphicsExtractor g, OemerConfig c) {
 		Music.Now t = Music.now();
+		if (t == null && HudLayout.editing) t = new Music.Now("Dein Song", "Künstler", "", 42_000, 180_000, true, "youtube");
 		long nowNs = System.nanoTime();
 		float dt = musicNs == 0 ? 0f : Math.min(0.1f, (nowNs - musicNs) / 1e9f);
 		musicNs = nowNs;
@@ -219,6 +262,7 @@ public final class Hud {
 		if (c.kitHud && c.kitHudCorner == corner || c.materialList && c.materialListCorner == corner) {
 			by = corner < 2 ? by + lastHeight + 6 : by - lastHeight - 6;
 		}
+		HudLayout.report(bx, by, w * scale, h * scale);
 		// vom Rand hereingleiten
 		float slide = (1f - in) * (w * scale + m + 4) * (corner % 2 == 0 ? -1 : 1);
 		float time = MusicLook.seconds();
@@ -266,17 +310,18 @@ public final class Hud {
 		List<ItemStack> icons = new ArrayList<>();
 		List<Integer> colors = new ArrayList<>();
 
-		if (Math.floorMod(c.kit, KIT_ITEMS.length) == 0) {
+		int type = Math.floorMod(c.infoHudType, KIT_ITEMS.length);
+		if (type == 0) {
 			var p = mc.player;
 			lines.add(String.format("X %d  Y %d  Z %d", (int) Math.floor(p.getX()), (int) Math.floor(p.getY()), (int) Math.floor(p.getZ())));
 			lines.add("Richtung " + p.getDirection().getName());
-			lines.add(mc.getFps() + " FPS");
+			lines.add(biome(mc));
 			for (int i = 0; i < lines.size(); i++) {
 				icons.add(ItemStack.EMPTY);
 				colors.add(Theme.TEXT);
 			}
 		} else {
-			for (Item item : kitItems(c.kit)) {
+			for (Item item : kitItems(type)) {
 				int n = MaterialList.have(item);
 				icons.add(new ItemStack(item));
 				lines.add(String.valueOf(n));
@@ -284,8 +329,20 @@ public final class Hud {
 			}
 		}
 
-		String title = OemerConfig.KITS[Math.floorMod(c.kit, OemerConfig.KITS.length)];
+		String title = type == 0 ? "Info" : OemerConfig.KITS[type];
 		box(g, c.kitHudCorner, c, title, lines, icons, colors, 0);
+	}
+
+	/** Name vom Biom, in dem du stehst (z. B. „Plains“). */
+	private static String biome(Minecraft mc) {
+		try {
+			var key = mc.level.getBiome(mc.player.blockPosition()).unwrapKey();
+			if (key.isEmpty()) return "Biom ?";
+			String path = key.get().identifier().getPath().replace('_', ' ');
+			return "Biom " + Character.toUpperCase(path.charAt(0)) + path.substring(1);
+		} catch (Exception e) {
+			return "Biom ?";
+		}
 	}
 
 	// ------------------------------------------------------- Material List
@@ -357,6 +414,8 @@ public final class Hud {
 		int w = textW + pad * 2;
 		int h = pad + 11 + lines.size() * rowH + pad - 2;
 		lastHeight = Math.round(h * scale);
+		HudLayout.report((corner % 2 == 0) ? 6 : g.guiWidth() - 6 - w * scale,
+				(corner < 2) ? 6 + offset : g.guiHeight() - 6 - h * scale - offset, w * scale, h * scale);
 
 		int sw = g.guiWidth(), sh = g.guiHeight();
 		int margin = 6;

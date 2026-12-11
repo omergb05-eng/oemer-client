@@ -80,6 +80,28 @@ public final class PackTweaks {
 					if (img != null) out.put(single, darken(img));
 				}
 			}
+			if (c.darkTextures) {
+				// Dark Textures: grelle Stellen (Schnee, Quarz, Glowstone, Wolle, Sonne …) sanfter machen
+				int lv = Math.floorMod(c.darkTexLevel, OemerConfig.DARK_TEX_NAMES.length);
+				Path assets = packDir.resolve("assets/minecraft");
+				for (String folder : SOFT_FOLDERS) {
+					vanilla.fullResources().listResources(PackType.CLIENT_RESOURCES, "minecraft", folder, (id, supplier) -> {
+						String path = id.getPath();
+						if (!path.endsWith(".png") || Files.exists(assets.resolve(path))) return; // eigenes Totem usw. nicht anfassen
+						try {
+							BufferedImage base = out.get(path);
+							if (base == null) {
+								try (InputStream in = supplier.get()) {
+									base = ImageIO.read(in);
+								}
+							}
+							if (base != null) out.put(path, soften(base, lv));
+						} catch (Exception e) {
+							OemerClient.LOGGER.debug("Dark Textures: {} übersprungen", id);
+						}
+					});
+				}
+			}
 			StringBuilder list = new StringBuilder();
 			for (var e : out.entrySet()) {
 				Path target = packDir.resolve("assets/minecraft").resolve(e.getKey());
@@ -156,6 +178,41 @@ public final class PackTweaks {
 			}
 		}
 		return out;
+	}
+
+	/** Ordner, die Dark Textures sanfter macht. */
+	private static final String[] SOFT_FOLDERS = {"textures/block", "textures/item", "textures/particle", "textures/entity", "textures/environment"};
+	private static final float[] SOFT_FROM = {0.62f, 0.55f, 0.48f};
+	private static final float[] SOFT_KEEP = {0.7f, 0.52f, 0.38f};
+	private static final float[] SOFT_SAT = {0.08f, 0.15f, 0.22f};
+
+	/** Helle Stellen zusammendrücken und knallige Farben etwas beruhigen – dunkle Stellen bleiben, wie sie sind. */
+	static BufferedImage soften(BufferedImage src, int level) {
+		BufferedImage img = argb(src);
+		float from = SOFT_FROM[level], keep = SOFT_KEEP[level], sat = SOFT_SAT[level];
+		for (int y = 0; y < img.getHeight(); y++) {
+			for (int x = 0; x < img.getWidth(); x++) {
+				int p = img.getRGB(x, y);
+				int a = p >>> 24;
+				if (a == 0) continue;
+				float r = ((p >> 16) & 0xFF) / 255f, g = ((p >> 8) & 0xFF) / 255f, b = (p & 0xFF) / 255f;
+				float l = 0.299f * r + 0.587f * g + 0.114f * b;
+				if (l > from && l > 0) {
+					float f = (from + (l - from) * keep) / l;
+					r *= f;
+					g *= f;
+					b *= f;
+					l = from + (l - from) * keep;
+				}
+				float s = sat * Math.max(r, Math.max(g, b));
+				r += (l - r) * s;
+				g += (l - g) * s;
+				b += (l - b) * s;
+				int ri = Math.max(0, Math.min(255, Math.round(r * 255))), gi = Math.max(0, Math.min(255, Math.round(g * 255))), bi = Math.max(0, Math.min(255, Math.round(b * 255)));
+				img.setRGB(x, y, (a << 24) | (ri << 16) | (gi << 8) | bi);
+			}
+		}
+		return img;
 	}
 
 	/** Grau → dunkelgrau (helle Flächen werden dunkel, Farben bleiben). */
