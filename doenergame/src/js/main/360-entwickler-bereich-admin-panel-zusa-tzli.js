@@ -806,11 +806,12 @@
       jailStats.escapes++;
       summary={icon:'🏃', title:'Ausbruch geschafft!', text:'Du bist durch die Lüftung entkommen. Nichts wurde beschlagnahmt – aber pass beim nächsten Mal besser auf.', buttons:[{label:'Weiter'}]};
     } else {
-      const lostMoney=money, lostCars=garage.length, lostAssets=Object.keys(holdings).length;
-      money=0; tickets=0; holdings={}; garage=[];
+      const v2Jail=(typeof DG!=='undefined'&&DG.jailKeep&&DG.S)?DG.jailKeep(money):null;   // v2 (D-015): 25% of Cash + 1 day idle, no Rebirth loss
+      const lostMoney=v2Jail?v2Jail.lost:money, lostCars=garage.length, lostAssets=Object.keys(holdings).length;
+      money=v2Jail?v2Jail.keep:0; tickets=0; holdings={}; garage=[];
       dwInventory=[]; dwListings=[]; dwInbox=[]; dwOrders=[];
       taxItems=[];
-      const hadLevel=rebirthLevel>0;
+      const hadLevel=rebirthLevel>0 && !v2Jail;
       if(hadLevel) rebirthLevel--;
       if(lostMoney>0) logTx(-lostMoney, 'Beschlagnahmt (Knast)');
       el('garageIcon').classList.add('hidden');

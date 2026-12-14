@@ -909,7 +909,7 @@
       if(r.earn>0) logTx(r.earn, 'Musikvideo-Views: '+r.title);
     }
     musFans+=r.fans; musStats.earned=musR2(musStats.earned+r.earn);
-    if(r.earn>0){ money=musR2(money+r.earn); updateHud(); }
+    if(r.earn>0){ money=musR2(money+r.earn); logTx(r.earn, 'Musik: Session'); updateHud(); }
     const ups=carGainXp(musP, r.xp);
     musAct=null; musBusy=false;
     if(a.kind==='gig') musStageDone(a, ups); else musStudioDone(a, ups);

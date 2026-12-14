@@ -138,6 +138,7 @@
       for (const x of mains) { r -= x[1]; if (r <= 0) { main = x; break; } }
       if (main) lines.push(main[0]);
       m.mix.lines.forEach(([d, p]) => { if (d.cat === 'wrap' || d.cat === 'plate') return; let q = p * (arch.id === 'family' ? 1.6 : 1) * (ev.drinks && d.station === 'drinks' ? ev.drinks : 1); if (Math.random() < q) lines.push(d); });
+      if (DG.shopX) DG.shopX.decorate(lines, m);
       if (!lines.length) return;
       const pat = K.BASE_PATIENCE * (arch.patience / 26) * (1 + (E.patience || 0)) * (DG.ctx && DG.ctx.rush ? K.RUSH_PATIENCE : 1) * (ev.patience || 1) * 1.6;
       const c = {
@@ -145,6 +146,7 @@
         lines: lines.map(d => ({ d, w: X.dishPrep(S, E, d), p: 0, done: false })), at: Date.now(), until: Date.now() + pat * 1000, pat: pat * 1000,
         spendF: (arch.spend / (L.avgSpend || 1)) * (ev.spend || 1), x: 100 + Math.random() * 10,
       };
+      if (DG.shopX) DG.shopX.tag(c);
       L.cust.push(c);
       S.codex.cust[arch.id] = 1;
       if (arch.o.vip) { DG.audio.play('bell'); ui.toast('🕴️ ' + DG.t('A VIP walked in!', 'Ein VIP ist da!'), 'gold'); }
@@ -153,7 +155,7 @@
       const S = DG.S, E = DG.E;
       c.gone = true; c.goneAt = Date.now(); c.served = true;
       let val = c.lines.reduce((a, l) => a + X.dishPrice(S, E, l.d, L.m ? L.m.q : undefined), 0) * L.payMult * c.spendF;
-      let mult = 1;
+      let mult = DG.shopX ? DG.shopX.payMult(c) : 1;
       if (hands) {
         if (quality >= 1) { L.combo++; L.comboT = Date.now() + 7000; } else if (quality <= 0) L.combo = 0;
         mult *= 1 + 0.08 * Math.min(10, L.combo) + (E.handsOn || 0);
@@ -306,7 +308,7 @@
       const tk = live.filter(c => !c.gone).slice(0, 8);
       rail.innerHTML = tk.length ? tk.map(c => {
         const done = c.lines.filter(l => l.done).length;
-        return '<button class="dg-ticket' + (c.arch.o.vip ? ' vip' : '') + '" data-act="ticket" data-arg="' + c.id + '"><div class="dg-tk-top"><span>' + c.arch.icon + '</span><small>#' + c.id + '</small></div><div class="dg-tk-lines">' +
+        return '<button class="dg-ticket' + (c.arch.o.vip ? ' vip' : '') + '" data-act="ticket" data-arg="' + c.id + '"><div class="dg-tk-top"><span>' + c.arch.icon + (c.meal ? '<em class="dg-tk-tag">🍱</em>' : '') + (c.trend ? '<em class="dg-tk-tag">🔥</em>' : '') + '</span><small>#' + c.id + '</small></div><div class="dg-tk-lines">' +
           c.lines.map(l => '<span class="' + (l.done ? 'ok' : '') + '" title="' + DG.esc(DG.L(l.d.n)) + '">' + l.d.icon + '<i style="width:' + Math.min(100, l.p / l.w * 100) + '%"></i></span>').join('') + '</div><div class="dg-tk-cta">👆 ' + DG.t('Hands-On', 'Hands-On') + '</div><b class="dg-tk-n">' + done + '/' + c.lines.length + '</b></button>';
       }).join('') : '<div class="dg-rail-empty">' + (S.shop.staff.length ? DG.t('Waiting for customers…', 'Warte auf Kundschaft…') : DG.t('Tap a ticket to cook — hire your first cook in Staff!', 'Tippe ein Ticket zum Kochen – stell im Staff-Menü deinen ersten Koch ein!')) + '</div>';
       // overdrive & rating & event
@@ -325,7 +327,7 @@
       if (!info || !DG.S) return;
       const S = DG.S, m = L.m || DG.m; if (!m) return;
       const inc = m.activePerSec;
-      info.innerHTML = '<span title="Income">💶 ' + DG.fmt(inc) + '/s</span><span title="Idle">🌙 ' + DG.fmt(m.idlePerSec) + '/s</span><span title="Customers">👥 ' + (m.cpm).toFixed(0) + '/min</span><span title="Clean" class="' + (S.shop.clean < 40 ? 'bad' : '') + '">🧽 ' + Math.round(S.shop.clean) + '%</span>' +
+      info.innerHTML = '<span title="Income">💶 ' + DG.fmt(inc) + '/s</span><span title="Idle">🌙 ' + DG.fmt(m.idlePerSec) + '/s</span><span title="Customers">👥 ' + (m.cpm).toFixed(0) + '/min</span><span title="Clean" class="' + (S.shop.clean < 40 ? 'bad' : '') + '">🧽 ' + Math.round(S.shop.clean) + '%</span>' + (DG.shopX ? DG.shopX.infoHtml() : '') +
         (S.shop.clean < 60 ? '<button class="dg-mini" data-act="clean">🧽 ' + DG.t('Clean', 'Putzen') + '</button>' : '');
       const dot = root.querySelector('#dgUpgDot'); if (dot) dot.classList.toggle('on', DG.panels && DG.panels.canBuyAny && DG.panels.canBuyAny());
       const sd = root.querySelector('#dgStaffDot'); if (sd) sd.classList.toggle('on', S.shop.staff.length === 0);

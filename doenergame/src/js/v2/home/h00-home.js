@@ -122,8 +122,8 @@
       ui.modal({ icon: '🆕', title: DG.t('DönerGame 2.0 · Empire', 'DönerGame 2.0 · Empire'), cls: 'gold',
         html: (v ? '<p><b>' + DG.t('Welcome back, veteran!', 'Willkommen zurück, Veteran!') + '</b> ' + DG.t('Your progress moved over: you start in Chapter ' + v.ch + '. Your money, cars, stocks and businesses are untouched.', 'Dein Fortschritt ist umgezogen: Du startest in Kapitel ' + v.ch + '. Geld, Autos, Aktien und Firmen bleiben unverändert.') + '</p>' : '') +
           '<ul class="dg-list"><li>🥙 ' + DG.t('Shop 2.0: tickets, Hands-On, staff, 54 upgrades, 36 dishes', 'Shop 2.0: Tickets, Hands-On, Staff, 54 Upgrades, 36 Gerichte') + '</li><li>📖 ' + DG.t('Campaign: 10 chapters, bosses, story', 'Kampagne: 10 Kapitel, Bosse, Story') + '</li><li>⭐ ' + DG.t('Rebirth with Stars & Mastery Tree', 'Rebirth mit Stars & Mastery Tree') + '</li><li>📋 Quests · 🏆 ' + DG.t('Trophies', 'Trophäen') + ' · 📊 Stats</li><li>🏦 Bank · 🛵 Delivery · 🧪 Lab</li><li>💘 Amora & 🏡 Family</li></ul>' +
-          (v ? '<p class="dg-muted">🎁 ' + DG.t('Veteran gift: ', 'Veteranen-Geschenk: ') + v.gift.knowhow + ' Know-How</p>' : ''),
-        actions: [{ t: DG.t("Let's go!", 'Los geht’s!'), primary: true, fn: () => { if (v && !v.claimed) { v.claimed = true; S.cur.knowhow += v.gift.knowhow; } } }] });
+          (v ? '<p class="dg-muted">🎁 ' + DG.t('Veteran gift: ', 'Veteranen-Geschenk: ') + v.gift.knowhow + ' Know-How' + (v.gift.kebux ? ' · ' + v.gift.kebux + ' Kebux' : '') + (v.gift.stars ? ' · ⭐ ' + v.gift.stars + ' Stars' : '') + ' · 🎖️ ' + DG.t('Title "Founding Member"', 'Titel „Founding Member“') + '</p>' : ''),
+        actions: [{ t: DG.t("Let's go!", 'Los geht’s!'), primary: true, fn: () => { if (v && !v.claimed) { v.claimed = true; S.cur.knowhow += v.gift.knowhow; if (v.gift.kebux && DG.addKebux) DG.addKebux(v.gift.kebux); DG.save(); } } }] });
     }
     function welcome() {
       const w = DG.welcome; if (!w || !(w.cash > 0)) return; DG.welcome = null;

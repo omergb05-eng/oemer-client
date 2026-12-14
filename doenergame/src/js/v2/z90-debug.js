@@ -18,6 +18,24 @@
       return { ok: !errs.length, errs, mods: DG.mods.map(m => ({ name: m.name, ok: m.ok, err: m.err })) };
     };
     dbg.state = () => DG.S;
+    dbg.legacyRebirth = () => rebirthLevel;
+    dbg.data = D;
+    // Economy Bridge check: a huge Vinted sale is capped, the rest is escrowed and paid on the next game day.
+    dbg.bridgeTest = () => {
+      const B = DG.bridge, S = DG.S, big = 1e7, m0 = money, cap = B.cap('vinted');
+      money = Math.round((money + big) * 100) / 100; logTx(big, 'Vinted-Verkauf: Test');
+      const kept = money - m0, esc0 = B.escrowTotal();
+      gameDay++; DG.emit('day', null); const paid = money - m0 - kept;
+      return { cap, kept: Math.round(kept), escrowed: Math.round(esc0), paidNextDay: Math.round(paid), escrowLeft: Math.round(B.escrowTotal()), lossless: Math.abs((kept + esc0) - big) < 1 };
+    };
+    // Simulates loading a pre-v2 save of this account (no "v2" key) and reports the migration.
+    dbg.migrateTest = async (cash, rb) => {
+      const s = collectState(); delete s.v2; s.money = cash || 12345; s.rebirthLevel = rb || 3;
+      applyState(s);
+      await new Promise(r => setTimeout(r, 300));
+      const bak = await svTx('readonly', (st, set) => { const q = st.get(svK('pre2', currentAccountId)); q.onsuccess = () => set(q.result); });
+      return { ch: DG.S.prog.ch, veteran: !!DG.S.prog.veteran, money, rebirthLevel, backup: !!(bak && bak.raw) };
+    };
     dbg.give = (n) => { DG.W.add(+n || 1e6, 'debug'); updateHud(); };
     dbg.skipTo = (ch) => {
       const S = DG.S; ch = Math.max(1, Math.min(10, ch | 0));

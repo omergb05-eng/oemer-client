@@ -101,7 +101,11 @@
       A.stMax(S, 'maxTier', S.shop.tier);
       S.cur.knowhow = 10 * rb;
       S.stats.served = orders; S.stats.upgrades = 3; S.stats.rushes = ch >= 2 ? 1 : 0; S.stats.questsDone = ch >= 3 ? 1 : 0;
-      S.prog.veteran = { at: now(), rb, orders, cash: Math.floor(cash), ch, gift: { knowhow: 25 + 10 * rb, starter: 1 } };
+      // Veteran Bonus (master prompt 4.x): Stars = 3 × rebirthLevel², Founding Member title, Kebux gift
+      const vStars = 3 * rb * rb;
+      S.prestige.stars = (S.prestige.stars | 0) + vStars; S.prestige.starsEver = (S.prestige.starsEver | 0) + vStars;
+      S.profile.title = 'founder';
+      S.prog.veteran = { at: now(), rb, orders, cash: Math.floor(cash), ch, gift: { knowhow: 25 + 10 * rb, kebux: 50 + 25 * rb, stars: vStars, starter: 1 } };
       S.prog.tut.done = true; S.prog.whatsNew = true;
       S.shop.upg = { k_knife: 3 + rb * 2, s_tip: 2 + rb, m_flyers: 2 + rb };
       return S;
@@ -193,7 +197,7 @@
       S._now = t; S.lastSeenAt = t;
       DG.E = X.effects(S);
       const h = gameHour | 0;
-      const ctx = { E: DG.E, tod: X.timeOfDay(h), rush: DG.rushOn(h), eventMult: DG.eventMult(), buffMult: DG.buffMult() };
+      const ctx = { E: DG.E, tod: X.timeOfDay(h), rush: DG.rushOn(h), eventMult: DG.eventMult(), buffMult: DG.buffMult(), trafficMod: DG.trafficMod ? DG.trafficMod() : 1 };
       const m = X.model(S, ctx); DG.m = m; DG.ctx = ctx;
       // Shop screen open → the live shop simulation pays per served customer (see shop module).
       // Anywhere else → aggregate idle income.

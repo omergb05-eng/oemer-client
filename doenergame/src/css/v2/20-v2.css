@@ -198,3 +198,4 @@
   .dg-msg{ align-self:flex-start; max-width:80%; background:var(--dg-surface2); padding:8px 12px; border-radius:16px 16px 16px 4px; font-size:13.5px; animation:dgPop .25s; } .dg-msg.me{ align-self:flex-end; background:#c22d6a; border-radius:16px 16px 4px 16px; }
   .dg-replies{ display:flex; flex-direction:column; gap:6px; } .dg-replies button{ border:1px solid #ff6fa566; background:#2a1220; color:var(--dg-text); border-radius:14px; padding:9px 12px; text-align:left; font:600 13px var(--dg-font); }
   @media (max-width:360px){ .dg-grid3{ grid-template-columns:1fr 1fr; } .dg-stations{ gap:4px; } .dg-ticket{ flex-basis:88px; } }
+  .dg-tk-tag{ font-style:normal; font-size:12px; margin-left:2px; }

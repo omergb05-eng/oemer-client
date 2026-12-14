@@ -134,6 +134,7 @@
           h += '<div class="dg-card dg-next"><b>' + DG.t('Renovate to', 'Renovieren zu') + ': ' + DG.esc(DG.L(N.n)) + '</b><small>' + DG.t('More customers, higher prices (×', 'Mehr Kundschaft, höhere Preise (×') + N.pm + '), ' + N.slots + ' ' + DG.t('staff slots', 'Staff-Plätze') + (N.t === 2 ? ', Prep Table' : N.t === 3 ? ', ' + DG.t('Dessert station', 'Dessert-Station') : '') + '</small>' +
             (lock ? '<p class="dg-muted">🔒 ' + DG.t('Chapter ', 'Kapitel ') + N.ch + '</p>' : ui.btn('🏗️ ' + DG.fmt(N.cost) + ' €', 'data-act="tier" ' + (cash >= N.cost ? '' : 'disabled'))) + '</div>';
         }
+        if (DG.shopX) h += DG.shopX.businessHtml();
         h += '<h4>' + DG.t('Locations', 'Locations') + ' (' + S.locs.length + '/8)</h4><p class="dg-muted small">' + DG.t('Locations earn on their own once they have a Manager.', 'Locations verdienen von selbst, sobald sie einen Manager haben.') + '</p>';
         const m = DG.m;
         h += D.LOCATIONS.map(Lc => {
@@ -148,6 +149,7 @@
         sh.body.innerHTML = h;
       },
       acts: {
+        mkt: (id) => { if (DG.shopX) DG.shopX.runCampaign(id); },
         tier: () => { const r = A.buyTier(DG.S, DG.W); if (!r.ok) { DG.audio.play('error'); return; } DG.audio.play('fanfare'); DG.fx.confetti(); ui.toast('🏗️ ' + DG.L(D.SHOP_TIERS[r.tier - 1].n) + '!', 'gold'); DG.emit('tier', r.tier); DG.E = X.effects(DG.S); if (DG.renderShop) DG.renderShop(); ui.refreshSheets(); DG.save(); },
         loc: (id) => { const r = A.buyLocation(DG.S, DG.W, DG.E, id); if (!r.ok) { DG.audio.play('error'); return; } DG.audio.play('fanfare'); DG.fx.confetti(40); DG.emit('location', id); ui.refreshSheets(); DG.save(); },
         mgr: (id) => { const r = A.upgradeManager(DG.S, DG.W, id); if (!r.ok) { DG.audio.play('error'); return; } DG.audio.play('upgrade'); DG.emit('manager', id); ui.refreshSheets(); DG.save(); },

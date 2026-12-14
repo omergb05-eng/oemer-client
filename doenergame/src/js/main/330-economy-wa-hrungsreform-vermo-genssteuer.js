@@ -34,7 +34,8 @@
     const now = Date.now(); if(!econ.lastTax){ econ.lastTax = now; return; }
     const dt = Math.min(now - econ.lastTax, 30 * 60 * 1000); if(dt < ECON_TICK) return;
     econ.lastTax = now;
-    const t = Math.round(econTaxPerHour(money) * dt / 3600000 * 100) / 100;
+    let free = 0; try{ if(typeof DG !== 'undefined' && DG.taxFree) free = DG.taxFree(); }catch(e){}   // v2 (D-016): only hoarded Cash is taxed
+    const t = Math.round(econTaxPerHour(Math.max(0, money - free)) * dt / 3600000 * 100) / 100;
     if(!(t >= 1)) return;
     money = Math.round((money - t) * 100) / 100;
     try{ logTx(-t, '🏛️ Vermögenssteuer (' + econPct(econRate(money)) + '/Std.) → Stadtkasse'); }catch(e){}
