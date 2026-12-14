@@ -54,7 +54,8 @@ function v2Js() {
     return `  // ---- v2/${f} ----\n${code}`;
   });
   const flags = `  const DG_BUILD = ${JSON.stringify({ dev, time: process.env.SOURCE_DATE_EPOCH ? +process.env.SOURCE_DATE_EPOCH * 1000 : Date.now() })};`;
-  return [flags, ...parts].join('\n') + '\n';
+  // The whole v2 block is isolated: if it throws, the legacy game still boots.
+  return ['  try {', flags, ...parts, "  } catch (e) { console.error('[DG] v2 failed to load', e); }"].join('\n') + '\n';
 }
 
 function buildMain() {

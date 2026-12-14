@@ -64,7 +64,7 @@
   // Online-Funktionen nur auf der offiziellen Seite (eine heruntergeladene, veränderte Datei kommt nicht in Rangliste/Senden/Grundbuch)
   const ONLINE_HOSTS=['donergame.nekoweb.org'];
   function hostOk(){ try{ return ONLINE_HOSTS.includes(location.hostname); }catch(e){ return false; } }
-  function isAppUnlocked(id){ return MODDED || evActive('norebirth') || (APP_UNLOCKS[id]||0) <= rebirthLevel; }
+  function isAppUnlocked(id){ return MODDED || evActive('norebirth') || (APP_UNLOCKS[id]||0) <= rebirthLevel || (typeof DG!=='undefined'&&DG.gateOpen?DG.gateOpen(id):false); }
 
   // ------- Echtzeit-Events: alle 30 echten Minuten (xx:00 und xx:30) -------
   const EV_INTERVAL = 30*60*1000;

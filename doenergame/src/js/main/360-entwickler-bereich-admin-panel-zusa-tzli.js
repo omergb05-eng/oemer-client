@@ -1440,7 +1440,7 @@
   });
 
   // ------- Start / Retry -------
-  function resetGame(){ econ={v:ECON_VER, fresh:Date.now()}; skins={};
+  function resetGame(){ econ={v:ECON_VER, fresh:Date.now()}; skins={}; try{ if(typeof DG!=='undefined'&&DG.reset) DG.reset(); }catch(e){ console.warn('v2 reset', e); }
     money=0; lives=3; ordersDone=0; upgrades={knife:0,patience:0,tip:0};
     cleanliness=100; employees={cleaner:false,cashier:false,grillmaster:false};
     holdings={};

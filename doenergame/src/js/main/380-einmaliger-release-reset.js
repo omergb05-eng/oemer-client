@@ -61,6 +61,7 @@
       musFans, musGenre, musTrend, musSongs, musStats, musP, adminGifts, p2pLog, flagged:saveFlagged, mp:mpState, tr, fbMode, re, ag, gx:gxState, cod,
       tipHistory, tipStats, tipActive, driveBest, driveStats, fb,
       market: (assets&&assets.length)?tradeStateForSave():tradeSavedState,
-      gameDay, gameHour, daysSinceLastCoupon, shippingCoupon, econ, skins, season:S3_SEASON, om:omState
+      gameDay, gameHour, daysSinceLastCoupon, shippingCoupon, econ, skins, season:S3_SEASON, om:omState,
+      v2:(typeof DG!=='undefined'&&DG.collect)?DG.collect():undefined
     };
   }

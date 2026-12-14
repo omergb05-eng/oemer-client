@@ -1,0 +1,14 @@
+  /* ================= DönerGame v2 design tokens ================= */
+  :root{
+    --dg-bg:#0d0d0f; --dg-surface:#17171b; --dg-surface2:#202027; --dg-line:#2c2c34;
+    --dg-text:#FBF1E1; --dg-muted:#a8a29a; --dg-dim:#6f6a64;
+    --dg-flame:#E85D3D; --dg-mustard:#F4A93B; --dg-gold:#FFD24C; --dg-basil:#6B8E4E; --dg-good:#5fd38a; --dg-bad:#ff6a5a; --dg-blue:#5CA8FF; --dg-purple:#9B7BFF;
+    --dg-r1:8px; --dg-r2:12px; --dg-r3:18px; --dg-r4:26px;
+    --dg-s1:4px; --dg-s2:8px; --dg-s3:12px; --dg-s4:16px; --dg-s5:24px;
+    --dg-fs-xs:11px; --dg-fs-s:12.5px; --dg-fs-m:14px; --dg-fs-l:17px; --dg-fs-xl:24px;
+    --dg-shadow:0 8px 24px rgba(0,0,0,.45); --dg-ease:cubic-bezier(.2,.8,.2,1); --dg-t:.18s;
+    --dg-font:-apple-system,'SF Pro Rounded','Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  }
+  body.dg-big .dg-screen, body.dg-big .dg-sheet, body.dg-big .dg-modal{ font-size:110%; }
+  body.dg-rm *, body.dg-rm *::before, body.dg-rm *::after{ animation-duration:.001s !important; transition-duration:.001s !important; }
+  @media (prefers-reduced-motion: reduce){ .dg-screen *, .dg-sheet *, #dgFx *{ animation-duration:.001s !important; transition-duration:.001s !important; } }

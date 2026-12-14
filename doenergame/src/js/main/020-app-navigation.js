@@ -3,7 +3,8 @@
   const appEl = id=>document.getElementById('screen-'+id);
   const KEEP_APPS=new Set(['home','settings','doener','paypal','knast','darkweb','vinted','import','weg','business','trading','asset-chart','mobile','garage','car-detail','drive','admin']);
   function openApp(id){
-    if(!KEEP_APPS.has(id)) return;
+    if(typeof DG!=='undefined'&&DG.redirect){ try{ id=DG.redirect(id)||id; }catch(e){} }
+    if(!KEEP_APPS.has(id) && !(typeof DG!=='undefined'&&DG.isApp&&DG.isApp(id))) return;
     if(!isAppUnlocked(id)) return;
     if(appOff(id)){ if(!appOffBypass()){ showToast('⛔ '+appOffName(id)+' ist gerade vom Admin deaktiviert'); sfxError(); return; } showToast('👑 '+appOffName(id)+' ist für Spieler deaktiviert'); }
     if(id!=='casino') casSfxStop();
@@ -18,6 +19,9 @@
     el('careerFolder').classList.add('hidden');
     if(id==='karriere'){ if(currentApp!=='home') openApp('home'); el('careerFolder').classList.remove('hidden'); sfxOpen(); return; }
     if(id!=='doener' && currentApp==='doener'){ pauseGameTimer(); }
+    if(typeof DG!=='undefined'&&DG.onLeave){ try{ DG.onLeave(currentApp, id); }catch(e){ console.warn('v2 leave', e); } }
+    if(typeof DG!=='undefined'&&DG.prep){ try{ DG.prep(id); }catch(e){ console.warn('v2 prep', e); } }
+    if(!appEl(id)) return;
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     appEl(id).classList.add('active');
     currentApp=id;
@@ -50,11 +54,12 @@
     if(id==='admin'){ adminOpen(); try{ evTick(); }catch(e){} }
     if(id==='rangliste'){ CL.rankAt=0; rkRender(); }
     if(id==='chat') chatOpen();
+    if(typeof DG!=='undefined'&&DG.onOpen){ try{ DG.onOpen(id); }catch(e){ console.warn('v2 open', e); } }
   }
   document.querySelectorAll('[data-app]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id=btn.dataset.app;
-      if(!isAppUnlocked(id)){ showToast('🔒 Ab Rebirth '+APP_UNLOCKS[id]+' (PayPal → Rebirth)'); sfxError(); return; }
+      if(!isAppUnlocked(id)){ showToast((typeof DG!=='undefined'&&DG.lockMsg&&DG.lockMsg(id))||('🔒 Ab Rebirth '+APP_UNLOCKS[id]+' (PayPal → Rebirth)')); sfxError(); return; }
       openApp(id);
     });
   });

@@ -327,7 +327,7 @@
       if(locked && !badge){ badge=document.createElement('span'); badge.className='lockBadge'; badge.textContent='🔒'; glyph.appendChild(badge); }
       if(!locked && badge) badge.remove();
       const lbl=btn.querySelector('.lbl');
-      if(lbl){ if(!lbl.dataset.orig) lbl.dataset.orig=lbl.textContent; lbl.textContent = locked ? 'Rebirth '+need : off ? 'Deaktiviert' : lbl.dataset.orig; }
+      if(lbl){ if(!lbl.dataset.orig) lbl.dataset.orig=lbl.textContent; lbl.textContent = locked ? ((typeof DG!=='undefined'&&DG.lockLabel&&DG.lockLabel(btn.dataset.app))||('Rebirth '+need)) : off ? 'Deaktiviert' : lbl.dataset.orig; }
     });
   }
   const EMPLOYEES = [

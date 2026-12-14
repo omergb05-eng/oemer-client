@@ -86,6 +86,7 @@
     cart=[]; activeCategory='alle'; activeVCategory='alle'; activeCarCategory='alle'; listingDraftItem=null;
     bizEventQueue=[]; el('bizEventScreen').classList.add('hidden');
     selectedAgent=AGENTS[0]; couponApplied=false;
+    try{ if(typeof DG!=='undefined'&&DG.apply) DG.apply(s); }catch(e){ console.warn('v2 apply', e); }
   }
   function saveCurrentAccount(){ try{ svSaveNow(); }catch(e){ console.warn('save', e); } }
   function startSystemsAfterLoad(){
@@ -110,6 +111,7 @@
     try{ clActivate(); }catch(e){}
     try{ skAfterLoad(); }catch(e){}
     try{ econAfterLoad(); }catch(e){}
+    try{ if(typeof DG!=='undefined'&&DG.afterLoad) DG.afterLoad(); }catch(e){ console.warn('v2 afterLoad', e); }
   }
 
   function createAccount(name){
