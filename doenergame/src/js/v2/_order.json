@@ -1,0 +1,7 @@
+[
+  "pure/p00-head.js",
+  "pure/p10-data.js",
+  "pure/p11-meta.js",
+  "pure/p20-econ.js",
+  "pure/p30-actions.js"
+]
