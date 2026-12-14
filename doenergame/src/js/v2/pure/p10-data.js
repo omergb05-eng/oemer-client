@@ -284,12 +284,12 @@
       { id: 2, act: 1, n: ['First Rush', 'Erste Rush Hour'], nw: 5e3, goals: [{ k: 'rushes', v: 1 }, { k: 'rating', v: 3.5 }, { k: 'tier', v: 2 }], reward: { cash: 900, kebux: 25 } },
       { id: 3, act: 1, n: ['Inspection Day', 'Tag der Inspektion'], nw: 2.5e4, goals: [{ k: 'staff', v: 3 }, { k: 'dailies', v: 1 }, { k: 'boss', v: 'inspector' }], reward: { cash: 4000, kebux: 40, knowhow: 10 } },
       { id: 4, act: 2, n: ['The Restaurant', 'Das Restaurant'], nw: 4e4, goals: [{ k: 'tier', v: 3 }, { k: 'staff', v: 6 }, { k: 'networth', v: 4e4 }, { k: 'date', v: 1, opt: 1 }], reward: { cash: 2.5e4, kebux: 50, knowhow: 25 } },
-      { id: 5, act: 2, n: ['The Critic', 'Der Critic'], nw: 4e5, goals: [{ k: 'mastery', v: 3 }, { k: 'boss', v: 'critic' }, { k: 'networth', v: 4e5 }, { k: 'bond', v: 3, opt: 1 }], reward: { cash: 1.5e5, kebux: 60, knowhow: 40 } },
-      { id: 6, act: 3, n: ['Second Location', 'Zweite Location'], nw: 1.5e6, goals: [{ k: 'locations', v: 1 }, { k: 'managers', v: 1 }, { k: 'boss', v: 'baron' }, { k: 'networth', v: 1.5e6 }, { k: 'married', v: 1, opt: 1 }], reward: { cash: 8e5, kebux: 80, knowhow: 60 } },
+      { id: 5, act: 2, n: ['The Critic', 'Der Critic'], nw: 3e5, goals: [{ k: 'mastery', v: 3 }, { k: 'boss', v: 'critic' }, { k: 'networth', v: 3e5 }, { k: 'bond', v: 3, opt: 1 }], reward: { cash: 1.5e5, kebux: 60, knowhow: 40 } },
+      { id: 6, act: 3, n: ['Second Location', 'Zweite Location'], nw: 1e6, goals: [{ k: 'locations', v: 1 }, { k: 'managers', v: 1 }, { k: 'boss', v: 'baron' }, { k: 'networth', v: 1e6 }, { k: 'married', v: 1, opt: 1 }], reward: { cash: 8e5, kebux: 80, knowhow: 60 } },
       { id: 7, act: 3, n: ['Franchise Licence', 'Franchise-Lizenz'], nw: 2e7, goals: [{ k: 'locations', v: 3 }, { k: 'lab', v: 6 }, { k: 'networth', v: 2e7 }, { k: 'kids', v: 1, opt: 1 }], reward: { cash: 5e6, kebux: 100, knowhow: 80 } },
-      { id: 8, act: 4, n: ['Corporate', 'Konzern'], nw: 1.5e8, goals: [{ k: 'businesses', v: 2 }, { k: 'boss', v: 'auditor' }, { k: 'boss', v: 'ceo' }, { k: 'networth', v: 1.5e8 }], reward: { cash: 4e7, kebux: 150, knowhow: 120 } },
-      { id: 9, act: 4, n: ['Going Global', 'Weltweit'], nw: 1.2e9, goals: [{ k: 'tier', v: 5 }, { k: 'locations', v: 6 }, { k: 'replevel', v: 25 }, { k: 'networth', v: 1.2e9 }], reward: { cash: 3e8, kebux: 200, knowhow: 200 } },
-      { id: 10, act: 5, n: ['The Legacy', 'Das Vermächtnis'], nw: 1e10, goals: [{ k: 'networth', v: 1e10 }, { k: 'heir', v: 1 }, { k: 'boss', v: 'legacy' }], reward: { cash: 2e9, kebux: 500, stars: 100 } },
+      { id: 8, act: 4, n: ['Corporate', 'Konzern'], nw: 2.5e8, goals: [{ k: 'businesses', v: 2 }, { k: 'boss', v: 'auditor' }, { k: 'boss', v: 'ceo' }, { k: 'networth', v: 2.5e8 }], reward: { cash: 4e7, kebux: 150, knowhow: 120 } },
+      { id: 9, act: 4, n: ['Going Global', 'Weltweit'], nw: 2e9, goals: [{ k: 'tier', v: 5 }, { k: 'locations', v: 6 }, { k: 'replevel', v: 25 }, { k: 'networth', v: 2e9 }], reward: { cash: 3e8, kebux: 200, knowhow: 200 } },
+      { id: 10, act: 5, n: ['The Legacy', 'Das Vermächtnis'], nw: 2e10, goals: [{ k: 'networth', v: 2e10 }, { k: 'heir', v: 1 }, { k: 'boss', v: 'legacy' }], reward: { cash: 2e9, kebux: 500, stars: 100 } },
     ];
     D.ACTS = [['Street', 'Straße'], ['Main Street', 'Hauptstraße'], ['Chain', 'Kette'], ['Empire', 'Imperium'], ['Legacy', 'Vermächtnis']];
   })(DGP.data);

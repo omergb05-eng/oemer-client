@@ -20,11 +20,11 @@
       const S = DG.S, f = F();
       if (f.candDay === gameDay && f.candidates.length) return f.candidates;
       const r = X.rng(((S.seed | 0) + gameDay * 7919) >>> 0);
-      f.candidates = [0, 1, 2].map(i => ({ id: 'c' + gameDay + i, name: rnd(D.PARTNER_NAMES, r), pro: rnd(['he', 'she', 'they'], r), pers: rnd(D.PERSONALITIES, r)[0], ints: [rnd(D.INTERESTS, r)[0], rnd(D.INTERESTS, r)[0]].filter((x, j, a) => a.indexOf(x) === j), occ: rnd(D.OCCUPATIONS, r).id, face: rnd(D.FACES, r), match: 0 }));
+      f.candidates = [0, 1, 2].map(i => ({ id: 'c' + gameDay + i, name: rnd(D.PARTNER_NAMES, r), pro: rnd(['he', 'she', 'they'], r), pers: rnd(D.PERSONALITIES, r).id, ints: [rnd(D.INTERESTS, r).id, rnd(D.INTERESTS, r).id].filter((x, j, a) => a.indexOf(x) === j), occ: rnd(D.OCCUPATIONS, r).id, face: rnd(D.FACES, r), match: 0 }));
       f.candDay = gameDay; return f.candidates;
     }
-    const pers = id => D.PERSONALITIES.find(p => p[0] === id) || D.PERSONALITIES[0];
-    const intr = id => D.INTERESTS.find(p => p[0] === id) || D.INTERESTS[0];
+    const pers = id => D.PERSONALITIES.find(p => p.id === id) || D.PERSONALITIES[0];
+    const intr = id => D.INTERESTS.find(p => p.id === id) || D.INTERESTS[0];
     const occ = id => D.OCCUPATIONS.find(o => o.id === id) || D.OCCUPATIONS[0];
     const proLbl = p => ({ he: DG.t('he/him', 'er/ihm'), she: DG.t('she/her', 'sie/ihr'), they: DG.t('they/them', 'they/them') })[p] || p;
 
@@ -43,18 +43,18 @@
       const look = f.profile.look, list = candidates().filter(c => look === 'anyone' || (look === 'women' && c.pro === 'she') || (look === 'men' && c.pro === 'he') || (look === 'nb' && c.pro === 'they') || true);
       b.innerHTML = '<p class="dg-muted small">' + DG.t('New faces every in-game day.', 'Jeden Spieltag neue Gesichter.') + '</p>' + (list.length ? list.map(c => {
         const o = occ(c.occ), p = pers(c.pers);
-        return '<div class="dg-card dg-match"><div class="dg-mface">' + c.face + '</div><div class="dg-uinfo"><b>' + DG.esc(c.name) + ' <small>(' + proLbl(c.pro) + ')</small></b><small>' + p[1] + ' ' + DG.L([p[2], p[3]]) + ' · ' + o.icon + ' ' + DG.L(o.n) + '</small><small>' + c.ints.map(i => intr(i)[1] + ' ' + DG.L([intr(i)[2], intr(i)[3]])).join(' · ') + '</small><small class="gold">✦ ' + DG.L(o.d) + '</small></div><div class="dg-col">' + ui.btn('💬', 'data-act="like" data-arg="' + c.id + '"') + ui.btn('✕', 'data-act="skip" data-arg="' + c.id + '"', 'sec') + '</div></div>';
+        return '<div class="dg-card dg-match"><div class="dg-mface">' + c.face + '</div><div class="dg-uinfo"><b>' + DG.esc(c.name) + ' <small>(' + proLbl(c.pro) + ')</small></b><small>' + p.icon + ' ' + DG.L(p.n) + ' · ' + o.icon + ' ' + DG.L(o.n) + '</small><small>' + c.ints.map(i => intr(i).icon + ' ' + DG.L(intr(i).n)).join(' · ') + '</small><small class="gold">✦ ' + DG.L(o.d) + '</small></div><div class="dg-col">' + ui.btn('💬', 'data-act="like" data-arg="' + c.id + '"') + ui.btn('✕', 'data-act="skip" data-arg="' + c.id + '"', 'sec') + '</div></div>';
       }).join('') : ui.empty('🌙', DG.t('No one new today. Come back tomorrow!', 'Heute niemand Neues. Komm morgen wieder!')));
     }
     function startChat(id) { const c = F().candidates.find(x => x.id === id); if (!c) return; chat = { c, step: 0, score: 0, log: [[0, DG.L(rnd(D.CHAT_OPEN[c.pers] || D.CHAT_OPEN.warm))]] }; DG.audio.play('heart'); amora(); }
     function renderChat(b) {
       const c = chat.c, opts = chat.opts || (chat.opts = D.CHAT_REPLIES.slice().sort(() => Math.random() - 0.5).slice(0, 3));
       b.innerHTML = '<div class="dg-chat"><div class="dg-chhead">' + c.face + ' <b>' + DG.esc(c.name) + '</b></div>' + chat.log.map(([me, t]) => '<div class="dg-msg ' + (me ? 'me' : '') + '">' + DG.esc(t) + '</div>').join('') + '</div>' +
-        (chat.step < 3 ? '<div class="dg-replies">' + opts.map((o, i) => '<button data-act="reply" data-arg="' + i + '">' + DG.esc(DG.L(o[0]).replace('{interest}', DG.L([intr(c.ints[0])[2], intr(c.ints[0])[3]]))) + '</button>').join('') + '</div>' : '');
+        (chat.step < 3 ? '<div class="dg-replies">' + opts.map((o, i) => '<button data-act="reply" data-arg="' + i + '">' + DG.esc(DG.L(o[0]).replace('{interest}', DG.L(intr(c.ints[0]).n))) + '</button>').join('') + '</div>' : '');
     }
     function chatReply(i) {
       const o = chat.opts[i]; if (!o) return; const c = chat.c;
-      chat.log.push([1, DG.L(o[0]).replace('{interest}', DG.L([intr(c.ints[0])[2], intr(c.ints[0])[3]]))]); chat.score += o[1]; chat.step++; chat.opts = null;
+      chat.log.push([1, DG.L(o[0]).replace('{interest}', DG.L(intr(c.ints[0]).n))]); chat.score += o[1]; chat.step++; chat.opts = null;
       const answers = [['Haha, I like that!', 'Haha, das gefällt mir!'], ['You are funny 😄', 'Du bist lustig 😄'], ['Tell me more sometime?', 'Erzählst du mir irgendwann mehr?'], ['Same here!', 'Geht mir genauso!']];
       chat.log.push([0, DG.L(rnd(answers))]); DG.audio.play('tap');
       if (chat.step >= 3) {
@@ -94,7 +94,7 @@
         h += '<h4>' + (f.solo ? DG.t('Apprentices', 'Azubis') : DG.t('Children', 'Kinder')) + '</h4>';
         h += kids.concat(apps).map(k => {
           const stg = stage(k.age || 0);
-          return '<div class="dg-card dg-kid"><div class="dg-mface">' + stg[2] + '</div><div class="dg-uinfo"><b>' + DG.esc(k.name) + ' <small>' + (k.app ? DG.t('Apprentice', 'Azubi') : DG.L([stg[3], stg[4]])) + ' · ' + Math.floor(k.age || 0) + ' ' + DG.t('yrs', 'J.') + '</small></b><small>' + (k.tal ? Object.entries(k.tal).filter(x => x[1] > 0).map(([t, v]) => { const T = D.TALENTS.find(x => x.id === t); return T ? T.icon + ' ' + Math.round(v) : ''; }).join(' ') : '') + '</small></div><div class="dg-col">' +
+          return '<div class="dg-card dg-kid"><div class="dg-mface">' + (k.app ? '🧑‍🍳' : stg.icon) + '</div><div class="dg-uinfo"><b>' + DG.esc(k.name) + ' <small>' + (k.app ? DG.t('Apprentice', 'Azubi') : DG.L(stg.n)) + ' · ' + Math.floor(k.age || 0) + ' ' + DG.t('yrs', 'J.') + '</small></b><small>' + (k.tal ? Object.entries(k.tal).filter(x => x[1] > 0).map(([t, v]) => { const T = D.TALENTS.find(x => x.id === t); return T ? T.icon + ' ' + Math.round(v) : ''; }).join(' ') : '') + '</small></div><div class="dg-col">' +
             ((k.age || 0) >= 3 || k.app ? '<button class="dg-mini" data-act="act" data-arg="' + k.id + '">🎒</button>' : '<button class="dg-mini" data-act="care" data-arg="' + k.id + '">🍼</button>') + ((k.age || 0) >= 12 || k.app ? '<button class="dg-mini ' + (f.heir === k.id ? 'on' : '') + '" data-act="heir" data-arg="' + k.id + '">👑</button>' : '') + '</div></div>';
         }).join('');
         if (kids.length + apps.length < 3) h += '<div class="dg-row wrap">' + (f.married ? ui.btn('👶 ' + DG.t('Welcome a baby', 'Ein Baby bekommen'), 'data-act="kid" data-arg="birth"', 'sec') + ui.btn('🤝 ' + DG.t('Adopt', 'Adoptieren'), 'data-act="kid" data-arg="adopt"', 'sec') : '') + ui.btn('🧑‍🍳 ' + DG.t('Take an apprentice', 'Azubi aufnehmen'), 'data-act="appr"', 'sec') + '</div>';
@@ -105,7 +105,7 @@
       if ((f.photos || []).length) h += '<h4>📸 ' + DG.t('Album', 'Album') + '</h4><div class="dg-cxg">' + f.photos.slice(-12).map(p => '<span class="dg-cx" title="' + DG.esc(DG.L(p.t)) + '">' + p.icon + '</span>').join('') + '</div>';
       b.innerHTML = h;
     }
-    function stage(age) { let s = D.STAGES[0]; D.STAGES.forEach(x => { if (age >= x[0]) s = x; }); return s; }
+    function stage(age) { let s = D.STAGES[0]; D.STAGES.forEach(x => { if (age >= x.age) s = x; }); return s; }
     function addBond(n) { const p = F().partner; if (!p) return; p.bond += n * (1 + (DG.E.bondGain || 0)); while (p.bond >= p.lvl * 30 && p.lvl < 10) { p.bond -= p.lvl * 30; p.lvl++; ui.toast('💞 Bond Lv ' + p.lvl + '!', 'gold'); DG.audio.play('levelup'); } }
     function photo(icon, t) { const f = F(); (f.photos = f.photos || []).push({ icon, t, at: Date.now() }); if (f.photos.length > 60) f.photos.shift(); }
     const NAMES_KID = ['Deniz', 'Mila', 'Can', 'Lea', 'Emir', 'Ida', 'Yusuf', 'Ella', 'Nova', 'Kaan', 'Aylin', 'Finn', 'Zeynep', 'Leo', 'Ronja', 'Elif'];
@@ -180,7 +180,7 @@
     let lastDay = null;
     DG.on('day', () => {
       const S = DG.S, f = F(); if (!S) return;
-      (f.kids || []).forEach(k => { const before = stage(k.age)[1]; k.age = (k.age || 0) + 1; const after = stage(k.age)[1]; if (before !== after) { ui.toast('🎂 ' + k.name + ': ' + DG.L([stage(k.age)[3], stage(k.age)[4]]), 'gold'); photo(stage(k.age)[2], [k.name + ' grew up', k.name + ' ist gewachsen']); } });
+      (f.kids || []).forEach(k => { const before = stage(k.age).id; k.age = (k.age || 0) + 1; const after = stage(k.age).id; if (before !== after) { ui.toast('🎂 ' + k.name + ': ' + DG.L(stage(k.age).n), 'gold'); photo(stage(k.age).icon, [k.name + ' grew up', k.name + ' ist gewachsen']); } });
       const target = f.plan === 'family' ? 80 : f.plan === 'work' ? 45 : 65;
       f.happy += (target - f.happy) * 0.2;
       if (f.partner && Math.random() < 0.6) familyEvent();

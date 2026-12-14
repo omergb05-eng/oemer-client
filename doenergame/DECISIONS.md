@@ -36,7 +36,40 @@ Context: Rebirth resets tier, staff and locations. A Rebirth mid-chapter used to
 - Shop tiers get a price multiplier `pm` (1/1.5/2.5/5/10): a restaurant charges more than a street stand. Tier 2 costs 1,500, tier 3 costs 12,000.
 - Tip bonus soft-capped at +60% (`K.TIP_CAP`); before that, milestone doublings pushed tips to over +300%.
 - Late dish prices smoothed to a geometric curve (48 … 6,000 instead of 28 … 50,000).
-- Chapter Net Worth targets: ch4 4e4, ch5 4e5, ch6 1.5e6 (new goal), ch7 2e7, ch8 1.5e8, ch9 1.2e9, ch10 1e10.
+- Chapter Net Worth targets: ch4 4e4, ch5 4e5, ch6 1.5e6 (new goal), ch7 2e7, ch8 1.5e8, ch9 1.2e9, ch10 1e10 (superseded by D-020).
 - Stars give a passive +10% income each (`K.STAR_BONUS`, multiplicative layer), on top of the Rebirth tier bonus and the Mastery Tree.
 - Legacy Trial needs rating 4.2 (was 4.4).
 Result: see docs/sim-report.md. Reverse: constants in p10-data.js / p20-econ.js.
+
+## D-012 PayPal Rebirth → Prestige app; legacy `rebirthLevel` is synced, not replaced
+Context: legacy Rebirth lives in the PayPal panel, only costs money and unlocks apps by tier. v2 Rebirth gives Stars and resets the run. Options: keep both / delete the old one / redirect. Choice: `renderPaypalOverview` is wrapped (not deleted). The PayPal button now reads "⭐ Prestige öffnen" and opens the Prestige app. After every v2 Rebirth, `rebirthLevel` is raised to `min(5, prestige.rebirths)`; it is never lowered. Reason: one Rebirth path, no exploit through the cheap old Rebirth, and legacy unlocks keep working. Reverse: remove the wrapper in `prog/g10-prestige.js`.
+
+## D-013 "Döner" opens Shop 2.0, Classic stays reachable
+Context: the old Döner mini-game is a feature in its own right. Choice: the home icon opens Shop 2.0 (`DG.redirect`). "Mehr → Klassischer Laden" or the "Klassischer Modus" setting opens the old game. Kebux are stored in the existing `cod.kebux` (no new currency). Reverse: switch off the `shop2` flag in Settings → Debug flags.
+
+## D-014 Economy Bridge works through `logTx`, with escrow instead of loss
+Context: the prompt wants every legacy income routed through `Econ.earn` with a `dailyCap`. Every legacy faucet already calls `logTx(amount, label)` right after `money += x` (inventory: docs/ECONOMY-inventory.md, 75 writes). Options: rewrite each payout / wrap `logTx`. Choice: wrap `logTx` and classify the label into a source (vinted, weg, racing, careers, rent, leisure). Each source has a daily cap = max(floor × chapter, mult × shop income per game day). Anything above the cap goes into **escrow (Treuhand)** and is paid out on the following game days. Escrow counts toward Net Worth, so nothing is lost. Not capped: principal returns (asset and car sales), refunds, transfers, admin gifts, gambling (dormant). One-line legacy change: Musiker `musFinish` now calls `logTx` (it did not before). Reverse: delete `core/c10-bridge.js` from `_order.json`.
+
+## D-015 Jail confiscation in v2
+Context: legacy jail takes ALL cash and one Rebirth tier. In v2, cash is your shop progress, and the v2 Rebirth sync would raise the tier back again (conflict). As the prompt asks, the rule is replaced: when released (not escaped), you lose **25 % of cash + 1 game day of idle income** (capped at your cash) and **no Rebirth tier**. Tickets, crypto positions, cars and Darkweb goods are still confiscated as before. Never touched: Stars, Mastery, Family, Codex, Trophies, Chapters. Code: `DG.jailKeep` (bridge) + 3 lines in legacy `jailRelease`. Reverse: `DG.jailKeep = null`.
+
+## D-016 Wealth tax only on hoarded cash
+Context: wealth tax (1e9+ brackets) now hits campaign targets of up to 2e10. Choice: cash up to ~30 minutes of active income is tax-free (`DG.taxFree`), and the legacy brackets apply to the rest. Bank savings are not taxed. Währungsreform unchanged (one-time, above 5e10). Reverse: `DG.taxFree = null`.
+
+## D-017 Trading position cap
+Context: the prompt asks for a position cap per Rebirth tier. Choice: max position per asset = max(5,000 €, (25 % + 5 % per Rebirth, at most 50 %) × Net Worth). `buyAsset` is wrapped; a larger order is reduced to the limit with a toast. Stocks and crypto count toward Net Worth at market price.
+
+## D-018 Veteran bonus
+Context: legacy saves without v2 state. Choice: backup `pre2:<id>` in IndexedDB before the first migration. Starting chapter from Rebirth, orders and cash. Stars = 3 × rebirthLevel². Title "Founding Member". Gift: Know-How 25+10×rb and Kebux 50+25×rb (claimed in the What's New dialog). Cash, cars, stocks and businesses stay untouched, and the shop book value comes on top, so Net Worth never drops (no compensation payout needed). Dein Weg prices are **not** rescaled (owned businesses would change value); their daily income goes through the bridge cap instead.
+
+## D-019 Shop extras (P1-SHOP-11)
+Combo Meal: main + side + drink pays +15 %. Trending dish: one non-main dish per game day, ordered more often, +50 %. Campaigns: Flyer (ch2, +30 %, 5 min, costs 2 min of income), Radio (ch4, +60 %, 10 min, 6 min), Social (ch6, +100 %, 15 min, 15 min), 20 min cooldown. All of these are **not** included in the simulator (it is conservative, up to roughly +10 % upside).
+
+## D-020 Phase 9 rebalance: chapter targets
+Chapter Net Worth targets after all systems are in: ch5 3e5 (was 4e5), ch6 1e6 (1.5e6), ch7 2e7, ch8 2.5e8 (1.5e8), ch9 2e9 (1.2e9), ch10 2e10 (1e10). Two variants were tried and rejected (ch7 5e7 or 3e7 with ch10 3e10: median 5:08 / 4:47). Result seed 7: Fast 2:47 ✅, Median 4:09 ✅, Relaxed 5:55 (window 4.4–5.6). ch10 stays below the top wealth-tax bracket (5e10).
+
+## D-021 v2 screens are built lazily
+Context: legacy `openApp` expects `#screen-<id>` to exist. Choice: `DG.prep(id)` builds a v2 screen right before it is activated (inside `openApp`), and `openApp` returns if a screen is still missing. Reason: no empty DOM at startup, and robust against flag changes.
+
+## D-022 Family content
+Amora profiles: anyone / women / men / non-binary, or the Solo Path (apprentices instead of a partner; same Legacy option). Pronouns she/he/they. Adoption is equal to birth. There is no jealousy, death, guilt or sexual content. Family events are only positive or neutral (with a choice). Kids age per game day; an heir from age 16. The Legacy handover after ch10 is a special Rebirth: perk +10 % (by the heir's talent), generation +1, family starts fresh (photos stay).

@@ -130,7 +130,7 @@
     const weekKey = () => { const d = new Date(); const t = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + 'w' + Math.ceil(((d - t) / 864e5 + t.getDay() + 1) / 7); };
     function questOk(q) {
       const S = DG.S;
-      const need = { deliveries: () => DG.isApp('delivery') && (S.prog.ch | 0) >= 3, familyActs: () => DG.flag('family') && !!S.family.partner, research: () => (S.prog.ch | 0) >= 5, dates: () => DG.flag('family') && (S.prog.ch | 0) >= 4, raidJoins: () => false, bossWins: () => (S.prog.ch | 0) >= 3, vips: () => (S.prog.ch | 0) >= 3, specialsSold: () => false, spills: () => true, bounties: () => (S.prog.ch | 0) >= 2, tips: () => false, idleClaims: () => false, maxComboToday: () => true, perfectStreak: () => false };
+      const need = { deliveries: () => DG.isApp('delivery') && (S.prog.ch | 0) >= 3, familyActs: () => DG.flag('family') && !!S.family.partner, research: () => (S.prog.ch | 0) >= 5, dates: () => DG.flag('family') && (S.prog.ch | 0) >= 4, raidJoins: () => false, sideSales: () => (S.prog.ch | 0) >= 3 || rebirthLevel >= 3, comboMeals: () => (S.prog.ch | 0) >= 2, bossWins: () => (S.prog.ch | 0) >= 3, vips: () => (S.prog.ch | 0) >= 3, specialsSold: () => false, spills: () => true, bounties: () => (S.prog.ch | 0) >= 2, tips: () => false, idleClaims: () => false, maxComboToday: () => true, perfectStreak: () => false };
       return need[q.stat] ? need[q.stat]() : true;
     }
     const STAT_ALIAS = { boostTaps: 'boosts', spills: 'cleans', earnedMin: 'earned', maxComboToday: 'combo' };

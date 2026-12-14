@@ -24,6 +24,8 @@
       ['d_special', 'daily', 'specialsSold', 5, 1, 'Sell {n} Daily Specials', 'Verkaufe {n} Daily Specials'],
       ['d_research', 'daily', 'research', 1, 2, 'Finish {n} research', 'Schließe {n} Research ab'],
       ['d_hire', 'daily', 'hires', 1, 1, 'Hire {n} staff', 'Stelle {n} Staff ein'],
+      ['d_side', 'daily', 'sideSales', 2, 1, 'Collect {n} side-app payouts (Vinted, Dein Weg, careers …)', 'Kassiere {n} Auszahlungen aus Neben-Apps (Vinted, Dein Weg, Karrieren …)'],
+      ['d_meal', 'daily', 'comboMeals', 5, 1, 'Sell {n} Combo Meals', 'Verkaufe {n} Combo Meals'],
       ['w_earn', 'weekly', 'earnedMin', 60, 2, 'Earn {money} this week', 'Verdiene diese Woche {money}'],
       ['w_serve', 'weekly', 'served', 300, 2, 'Serve {n} customers', 'Bediene {n} Kunden'],
       ['w_perfect', 'weekly', 'perfects', 80, 2, 'Get {n} Perfects', 'Schaffe {n} Perfects'],

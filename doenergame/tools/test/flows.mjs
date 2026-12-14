@@ -115,11 +115,16 @@ check('mastery node bought', await ev(() => Object.values(DG.S.prestige.tree).so
 // --- Family: Amora → wedding → kid → legacy handover
 await ev(() => DG.go('amora')); await wait(300); await snap('amora');
 check('amora renders', await ev(() => document.querySelector('#screen-amora .dg-body').innerHTML.length > 50));
+await click('#screen-amora [data-act="profile"]'); await wait(300);
+const am = await ev(() => { const t = document.querySelector('#screen-amora').innerText; return { cands: (DG.S.family.candidates || []).length, bad: /undefined|NaN/.test(t), sample: t.slice(0, 160) }; });
+check('amora candidates render without undefined', am.cands > 0 && !am.bad, am);
 await ev(() => DG.go('family')); await wait(300);
 const fr = await ev(() => DG.debug.familyRun()); await wait(300);
 check('family run (partner, wedding, kid)', fr.join(',').includes('married=true') && fr.join(',').includes('teen=true'), fr);
 await ev(() => document.querySelectorAll('.dg-cere').forEach(o => o.remove()));
 await ev(() => DG.go('home')); await ev(() => DG.go('family')); await wait(300); await snap('family');
+const fam = await ev(() => { const t = document.querySelector('#screen-family').innerText; return { bad: (t.match(/.{0,30}(undefined|NaN).{0,30}/) || [null])[0], teen: /Teen/.test(t) }; });
+check('family screen renders kid stage without undefined', !fam.bad && fam.teen, fam);
 const gen0 = await ev(() => DG.S.profile.gen | 0);
 await click('#screen-family [data-act="legacy"]'); await modalYes(); await wait(600);
 check('legacy handover', await ev(g => (DG.S.profile.gen | 0) === g + 1 && DG.S.prog.ch === 1 && Object.keys(DG.S.prestige.legacy).length > 0, gen0)); await snap('legacy');
@@ -131,6 +136,30 @@ for (const lang of ['en', 'de']) {
   const bad = await ev(async () => { const bad = []; for (const id of Object.keys(DG.apps)) { try { DG.go(id); await new Promise(r => setTimeout(r, 120)); const s = document.getElementById('screen-' + id); if (!s || !s.classList.contains('active')) bad.push(id + ':inactive'); else if (/undefined|NaN/.test(s.innerText)) bad.push(id + ':' + (s.innerText.match(/.{0,20}(undefined|NaN).{0,20}/) || [''])[0]); } catch (e) { bad.push(id + ':' + e.message); } } DG.go('home'); return bad; });
   check('all v2 screens render (' + lang + ')', bad.length === 0, bad);
 }
+
+// --- Rich-state render sweep: every v2 screen and every shop sheet, late game + family
+const sweep = await ev(async () => {
+  const bad = [], sl = ms => new Promise(r => setTimeout(r, ms));
+  const scan = (name, root) => { if (!root) return; const t = root.innerText || ''; const m = t.match(/.{0,25}(undefined|NaN|\[object Object\]).{0,25}/); if (m) bad.push(name + ': ' + m[0].replace(/\n/g, ' ')); };
+  DG.debug.give(1e9); DG.debug.familyRun(); DG.debug.skipTo(9); DG.S.cur.knowhow = 999;
+  for (const lang of ['de', 'en']) {
+    DG.S.settings.lang = lang;
+    for (const id of Object.keys(DG.apps)) { DG.go(id); await sl(150); scan(lang + ':' + id, document.getElementById('screen-' + id)); }
+    DG.go('doener'); await sl(200);
+    for (const a of ['upg', 'staff', 'menu', 'locs', 'more']) {
+      document.querySelector('.dg-actions [data-act="' + a + '"]').click(); await sl(200);
+      const sh = document.querySelector('.dg-sheet'); scan(lang + ':sheet-' + a, sh);
+      if (sh) for (const tb of [...sh.querySelectorAll('[data-tab]')]) { tb.click(); await sl(80); scan(lang + ':sheet-' + a + '/' + tb.dataset.tab, document.querySelector('.dg-sheet')); }
+      DG.ui.closeSheets(); await sl(200);
+    }
+    DG.prog.chapterSheet(); await sl(200); scan(lang + ':chapters', document.querySelector('.dg-sheet')); DG.ui.closeSheets(); await sl(200);
+    DG.go('home'); await sl(300); scan(lang + ':home-widgets', document.getElementById('dgWidgets')); scan(lang + ':banner', document.getElementById('dgGoal'));
+    DG.go('settings'); await sl(200); scan(lang + ':settings', document.getElementById('dgSettings'));
+  }
+  DG.S.settings.lang = 'de'; DG.go('home');
+  return bad;
+});
+check('rich-state sweep: no undefined/NaN in any v2 screen or sheet (DE+EN)', sweep.length === 0, sweep.slice(0, 12));
 
 // --- Persistence after reload
 const before = await ev(() => ({ gen: DG.S.profile.gen, stars: DG.S.prestige.stars, rb: DG.S.prestige.rebirths }));

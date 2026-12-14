@@ -36,6 +36,7 @@
       const src = B.classify(desc);
       if (!src) return legacyLogTx(amount, desc);
       const b = st(); rollDay(b);
+      try { DGP.act.st(DG.S, 'sideSales'); DGP.act.st(DG.S, 'side_' + src); } catch (e) { }
       const cap = B.cap(src), got = +b.got[src] || 0, room = Math.max(0, cap - got);
       if (amount <= room) { b.got[src] = got + amount; return legacyLogTx(amount, desc); }
       const keep = Math.round(room * 100) / 100, excess = Math.round((amount - keep) * 100) / 100;
