@@ -1,0 +1,5 @@
+legacy/*.html binary -diff
+src/assets/**/*.b64 -diff linguist-generated
+src/omobile/*.html -diff
+src/js/vendor/*.js -diff
+dist/*.html -diff

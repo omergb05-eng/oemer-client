@@ -1,0 +1,4 @@
+  renderAccountPicker();
+
+  updateHud();
+})();

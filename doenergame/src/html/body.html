@@ -1,0 +1,1203 @@
+<div id="phone">
+  <div id="dynamicIsland"></div>
+  <div id="statusBar"><span id="clock">9:41</span><span>🔋100%</span></div>
+  <div id="hud">
+    <div class="stat">💶 <span id="moneyCount">0.00</span>€</div>
+    <div class="stat shStat" id="shStat"><i id="shIcoH"></i><span id="shardCount">0</span></div>
+    <div class="stat">❤️ <span id="lifeCount">3</span></div>
+    <div class="stat">🧑‍🍳 <span id="orderCount">0</span></div>
+  </div>
+  <div id="globalToast"></div>
+  <div id="pollBox" class="hidden" aria-live="polite"></div>
+  <div id="adminShout" aria-live="polite"><span class="asTag" id="adminShoutTag">👑 ADMIN</span><div class="asText" id="adminShoutText"></div></div>
+
+  <div id="screens">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div id="careerFolder" class="hidden"></div>
+      <div id="homeScroll">
+        <div id="appGrid">
+          <button class="appIcon" data-app="doener"><div class="glyph g-doener">🥙</div><div class="lbl">Dönerladen</div></button>
+          <button class="appIcon" data-app="paypal"><div class="glyph g-paypal">🅿️<span class="homeBadge" id="paypalHomeBadge"></span></div><div class="lbl">PayPal</div></button>
+          <button class="appIcon" data-app="settings"><div class="glyph g-settings">⚙️</div><div class="lbl">Einstellungen</div></button>
+          <button class="appIcon" data-app="knast"><div class="glyph g-knast">⛓️<span class="homeBadge" id="knHomeBadge"></span></div><div class="lbl">Knast</div></button>
+          <button class="appIcon" data-app="trading"><div class="glyph g-trading">📈</div><div class="lbl">Trading</div></button>
+          <button class="appIcon" data-app="import"><div class="glyph g-import">📦</div><div class="lbl">ImportHub</div></button>
+          <button class="appIcon" data-app="vinted"><div class="glyph g-vinted">🛍️<span class="homeBadge"></span></div><div class="lbl">Vinted</div></button>
+          <button class="appIcon" data-app="mobile"><div class="glyph g-mobile">🚘</div><div class="lbl">Ömobile</div></button>
+          <button class="appIcon" data-app="weg"><div class="glyph g-weg">🧭</div><div class="lbl">Dein Weg</div></button>
+          <button class="appIcon" data-app="darkweb"><div class="glyph g-darkweb">🧅<span class="homeBadge" id="dwHomeBadge"></span></div><div class="lbl">Darkweb</div></button>
+          <button class="appIcon" data-gone="1" data-app="shards"><div class="glyph g-shards" id="ssGlyph"></div><div class="lbl">Shard Shop</div></button>
+          <button class="appIcon hidden" id="garageIcon" data-app="garage"><div class="glyph g-garage">🏁</div><div class="lbl">Meine Garage</div></button>
+        </div>
+        <div id="bizIconSection" class="hidden">
+          <div class="bizSectionLabel">🏢 Deine Unternehmen</div>
+          <div id="bizIconGrid"></div>
+        </div>
+        <div class="madeBy home">Made by <b>Ömer</b></div>
+        <div class="relVer">Version 1.00 · <b>Release</b></div>
+      </div>
+      <div id="dock">
+        <button class="appIcon" data-app="doener"><div class="glyph g-doener">🥙</div></button>
+        <button class="appIcon" data-app="paypal"><div class="glyph g-paypal">🅿️</div></button>
+        <button class="appIcon" data-app="mobile"><div class="glyph g-mobile">🚘</div></button>
+        <button class="appIcon" data-app="settings"><div class="glyph g-settings">⚙️</div></button>
+      </div>
+    </div>
+
+    <!-- MOBILE -->
+    <div class="screen" id="screen-mobile">
+      <iframe id="omFrame" title="Ömobile" allow="autoplay; fullscreen" loading="lazy"></iframe>
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🚘 Mobile</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs" id="mobileTabs" style="padding:10px 12px 8px 12px;">
+          <button data-mtab="feed" class="active">🔍 Anzeigen</button>
+          <button data-mtab="saved">❤️ Gemerkt <span id="savedCount" class="tabBadge"></span></button>
+          <button data-mtab="cart">🛒 Warenkorb <span id="carCartCount" class="tabBadge"></span></button>
+        </div>
+
+        <div id="mTabFeed" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div class="mobileSearchBar">🔍 Marke, Modell oder Stichwort</div>
+          <div class="categoryPills" id="carCategoryPills"></div>
+          <button class="btn" id="refreshCarsBtn" style="width:100%; padding:8px 16px; font-size:12.5px; margin:8px 0;">🔄 Neue Anzeigen laden</button>
+          <div id="carFeedList"></div>
+        </div>
+
+        <div id="mTabSaved" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div id="carSavedList"></div>
+          <div id="savedEmptyMsg" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Noch nichts gemerkt.</div>
+        </div>
+
+        <div id="mTabCart" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div id="carCartList"></div>
+          <div id="cartEmptyMsg2" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Warenkorb ist leer.</div>
+          <div id="carCartTotal" style="font-size:13px; font-weight:bold; color:var(--gold); text-align:right; margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GARAGE -->
+    <div class="screen" id="screen-garage">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🏁 Meine Garage</h2></div>
+      <div class="appBody">
+        <div id="garageList"></div>
+        <div id="garageEmptyMsg" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Noch keine Autos gekauft.</div>
+      </div>
+    </div>
+
+    <!-- STRASSENRENNEN (aus der Garage) -->
+    <div class="screen" id="screen-drive">
+      <div class="appHeader drvHeader"><button class="backBtn" data-app-back="garage">‹ Garage</button><h2>🏁 Straßenrennen</h2></div>
+      <div class="drvStage" id="drvStage">
+        <canvas id="drvCanvas"></canvas>
+        <div class="drvHud hidden" id="drvHud">
+          <div class="drvHudTop">
+            <button class="drvPauseBtn" id="drvPauseBtn" aria-label="Pause">⏸</button>
+            <div class="drvScoreBox"><div class="drvScore" id="drvScore">0</div><div class="drvBest" id="drvBestLive">🏆 0</div></div>
+            <div class="drvCash"><span id="drvCash">+0,00</span> €<span class="drv2x hidden" id="drv2x">2X</span></div>
+          </div>
+          <div class="drvHudRow">
+            <div class="drvHp"><span>HP</span><div class="drvHpBar"><div class="drvHpFill" id="drvHpFill"></div></div><b id="drvHpVal">100</b></div>
+            <div class="drvSpeed"><b id="drvKmh">0</b><span>km/h</span></div>
+          </div>
+          <div class="drvNitro hidden" id="drvNitro">⚡ NITRO · Coins ×2</div>
+        </div>
+        <button class="drvArrow left hidden" id="drvLeft" aria-label="Nach links">◀</button>
+        <button class="drvArrow right hidden" id="drvRight" aria-label="Nach rechts">▶</button>
+
+        <div class="drvPanel" id="drvStartPanel">
+          <canvas id="drvPreview" width="120" height="200"></canvas>
+          <div class="drvCarName" id="drvCarName"></div>
+          <div class="drvCarModel" id="drvCarModel"></div>
+          <div class="drvStats" id="drvStats"></div>
+          <div class="drvHint">Tippe links / rechts oder wische, um die Spur zu wechseln. Sammle Coins – je schneller dein Auto, desto mehr ist jeder Coin wert. Unfälle kosten HP und senken den Wert deines Autos.</div>
+          <button class="drvGo" id="drvGoBtn">▶ Losfahren</button>
+          <div class="drvWarn" id="drvWarn"></div>
+        </div>
+        <div class="drvPanel hidden" id="drvPausePanel">
+          <div class="drvBig">⏸ Pause</div>
+          <button class="drvGo" id="drvResumeBtn">▶ Weiterfahren</button>
+          <button class="drvGhost" id="drvQuitBtn">Fahrt beenden</button>
+        </div>
+        <div class="drvPanel hidden" id="drvEndPanel">
+          <div class="drvBig" id="drvEndTitle">🏁 Fahrt beendet</div>
+          <div class="drvNewBest hidden" id="drvNewBest">🏆 Neuer Highscore!</div>
+          <div class="drvEndRows" id="drvEndRows"></div>
+          <button class="drvGo" id="drvAgainBtn">🔁 Nochmal</button>
+          <button class="drvGhost" id="drvGarageBtn">Zur Garage</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAR DETAIL (dynamisch) -->
+    <div class="screen" id="screen-car-detail">
+      <div class="appHeader"><button class="backBtn" data-app-back="garage">‹ Garage</button><h2>Auto</h2></div>
+      <div class="appBody">
+        <div class="carHero" id="carHero">
+          <span class="heroSpoiler" id="carHeroSpoiler"></span>
+          <div class="heroEmoji" id="carHeroEmoji"></div>
+          <div class="heroName" id="carHeroName"></div>
+          <div class="heroModel" id="carHeroModel"></div>
+        </div>
+
+        <h3>🔧 Werkstatt</h3>
+        <div class="repairBox" id="carRepairBox"></div>
+
+        <div class="statGrid">
+          <div class="sBox"><div class="sLabel">Leistung</div><div class="sVal" id="statPs"></div></div>
+          <div class="sBox"><div class="sLabel">0–100 km/h</div><div class="sVal" id="stat0100"></div></div>
+          <div class="sBox"><div class="sLabel">Topspeed</div><div class="sVal" id="statTop"></div></div>
+          <div class="sBox"><div class="sLabel">Wiederverkaufswert</div><div class="sVal" id="statResale"></div></div>
+        </div>
+
+        <h3>✏️ Name</h3>
+        <div class="nameInputRow">
+          <input type="text" id="carNameInput" placeholder="Gib deinem Auto einen Namen" maxlength="24">
+        </div>
+
+        <h3>🎨 Lackfarbe</h3>
+        <div class="colorPickRow">
+          <input type="color" id="carColorInput">
+          <div class="swatchRow" id="carSwatchRow"></div>
+        </div>
+
+        <h3>⚙️ Felgen</h3>
+        <div class="chipPickRow" id="rimPickRow"></div>
+
+        <h3>🛞 Reifen</h3>
+        <div class="chipPickRow" id="tirePickRow"></div>
+
+        <h3>🪽 Spoiler</h3>
+        <div class="chipPickRow" id="spoilerPickRow"></div>
+
+        <h3>🔧 Motor-Tuning</h3>
+        <div class="tuningBox">
+          <div class="tStage" id="tuningStageText"></div>
+          <button class="btn" id="tuningUpBtn" style="width:100%; padding:9px; font-size:12.5px;"></button>
+        </div>
+
+        <button class="sellBizBtn" id="sellCarBtn">Auto verkaufen</button>
+      </div>
+    </div>
+
+    <!-- DEIN WEG -->
+    <div class="screen" id="screen-weg">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🧭 Dein Weg</h2></div>
+      <div class="appBody">
+        <p>Kauf angeschlagene Unternehmen, stell Leute ein, bau sie aus und kassier jeden Tag. Voll ausgebaut bringen die großen Firmen 10.000 €+ pro Tag.</p>
+        <div class="wegSummary" id="wegSummary"></div>
+        <h3>🏢 Deine Unternehmen</h3>
+        <div id="ownedBizList"></div>
+        <h3>🏷️ Zum Verkauf</h3>
+        <div id="wegMarket"></div>
+      </div>
+    </div>
+
+    <!-- BUSINESS DETAIL (dynamisch) -->
+    <div class="screen" id="screen-business">
+      <div class="appHeader"><button class="backBtn" id="bizBackBtn">‹ Dein Weg</button><h2 id="bizHeaderTitle">Unternehmen</h2></div>
+      <div class="appBody">
+        <div class="bizStatRow"><span>Level</span><span id="bizLevel">1 / 5</span></div>
+        <div class="bizBar"><div class="bizBarFill" id="bizProgFill"></div></div>
+        <div class="bizStatRow"><span>Reputation</span><span id="bizRep"></span></div>
+        <div class="bizStatRow"><span>Dein Anteil</span><span id="bizOwnership"></span></div>
+        <div class="bizStatRow"><span>Geschätzter Wert</span><span id="bizValuation"></span></div>
+
+        <div class="dailyIncomeCard">
+          <div class="dicLabel">📅 Dein Gewinn pro Tag</div>
+          <div class="dicAmount" id="bizDailyNet">0,00 €/Tag</div>
+          <div class="dicGrid" id="bizDailyGrid"></div>
+          <div class="dicBreakdown" id="bizDailyBreakdown"></div>
+        </div>
+
+        <h3>👥 Mitarbeiter</h3>
+        <p style="font-size:11px; opacity:.75;">Angestellte bringen mehr Umsatz, als sie kosten. Löhne werden jeden Tag automatisch abgezogen. Mehr Plätze bekommst du mit „Größere Fläche“.</p>
+        <div class="bizStatRow" style="margin-bottom:0;"><span>Plätze belegt</span><span id="bizSlotText">0 / 2</span></div>
+        <div class="slotBar" id="bizSlotBar"></div>
+        <div id="bizStaffList"></div>
+
+        <h3>🛠️ Ausbau</h3>
+        <p style="font-size:11px; opacity:.75;">Dauerhafte Upgrades, je 5 Stufen. Erhöhen auch den Firmenwert.</p>
+        <div id="bizUpgList"></div>
+
+        <h3>🎧 Kundenwunsch</h3>
+        <div class="taskRow">
+          <div class="tInfo"><b>Kundenwunsch erfüllen</b><br>Kostenlos, bringt Level-Fortschritt und Reputation. Ein Manager macht das automatisch.</div>
+          <button id="wishTaskBtn">Erledigen</button>
+        </div>
+
+        <h3>👔 Steuerberater</h3>
+        <p style="font-size:11px; opacity:.75;">Mit Steuerberater werden 19 % vom Gewinn abgezogen, dafür bist du bei Steuerprüfungen abgesichert. Ohne Berater behältst du alles, gehst aber ein Risiko ein.</p>
+        <div id="advisorStatus" class="planStatus"></div>
+        <div class="planRow" id="advisorPlans"></div>
+
+        <h3>📢 Werbung / Kunden</h3>
+        <p style="font-size:11px; opacity:.75;">Befristete Kampagne für mehr Umsatz. Je länger die Laufzeit, desto größer der Boost.</p>
+        <div id="adStatus" class="planStatus"></div>
+        <div class="planRow" id="adPlans"></div>
+
+        <h3>💰 Kapital</h3>
+        <div class="listItem" style="flex-direction:column; align-items:stretch;">
+          <div class="info" style="margin-bottom:6px;">Geld einzahlen, um schneller zu leveln (zählt zum Firmenwert)</div>
+          <div class="equityRow" id="invRow"></div>
+        </div>
+        <div class="listItem" style="flex-direction:column; align-items:stretch; margin-top:8px;">
+          <div class="info" style="margin-bottom:6px;">Anteile an Investoren abgeben (sofort Geld, aber du bekommst weniger vom Gewinn)</div>
+          <div class="equityRow" id="equitySellRow"></div>
+        </div>
+
+        <h3>💼 Exit</h3>
+        <p style="font-size:11px; opacity:.75;">Ab Level 3 kannst du komplett verkaufen und aussteigen.</p>
+        <button class="sellBizBtn" id="sellBizFullBtn">Unternehmen komplett verkaufen</button>
+      </div>
+    </div>
+
+    <!-- DÖNERLADEN -->
+    <div class="screen" id="screen-doener">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🥙 Dönerladen</h2></div>
+      <div class="appBody">
+        <div id="timerWrap"><div id="timerBar"></div></div>
+        <div id="orderArea">
+          <div id="feedback"></div>
+          <div id="customerCard">
+            <div id="customerAvatar">🧑</div>
+            <div id="customerMeta"><div id="customerName">Kunde</div><div id="modRow"></div></div>
+          </div>
+          <div id="dishCard">
+            <div id="dishPlate">🥙</div>
+            <div id="dishInfo"><div id="dishTitle">Kunde wartet...</div><div id="priceTag"></div></div>
+          </div>
+          <div id="plate"></div>
+          <button id="acceptBtn">Bestellung annehmen ▶️</button>
+          <button id="sellBtn">An Kunde verkaufen 💶</button>
+          <button id="nextBtn">Nächster Kunde ➡️</button>
+        </div>
+        <div id="tray"></div>
+      </div>
+    </div>
+
+    <!-- FINANZEN -->
+    <div class="screen" id="screen-paypal">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🅿️ PayPal</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs" id="paypalTabs" style="padding:10px 12px 8px 12px;">
+          <button data-ptab="overview" class="active">🏠 Übersicht</button>
+          <button data-ptab="history">📜 Verlauf</button>
+          <button data-ptab="p2p">💸 Senden</button>
+          <button data-ptab="send">🎁 Spenden</button>
+          <button data-ptab="gift">🎴 Karten</button>
+        </div>
+
+        <div id="pTabOverview" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="ppBalanceCard">
+            <div class="ppBalanceLabel">PayPal-Guthaben</div>
+            <div class="ppBalanceAmount" id="ppBalance">0,00 €</div>
+          </div>
+          <div class="evCard" id="ppEventCard"></div>
+          <div class="ppCashbackCard">
+            <div><b id="ppCashbackEuro">0,00 €</b> Cashback</div>
+            <div style="font-size:11px; opacity:.8;" id="ppCashbackPoints">0 Punkte</div>
+          </div>
+          <p style="font-size:11px; opacity:.75; margin-top:6px;">Bei jeder Zahlung gibt's automatisch Cashback-Punkte (100 Punkte = 1€). Zahlungen ab 120,00€ müssen extra bestätigt werden. Selten gibt's eine Rabattaktion: komplette Rückerstattung! 🎉</p>
+
+          <h3 style="margin-top:18px;">🔁 Rebirth</h3>
+          <div class="statRow"><span>Aktuelle Stufe</span><span id="ppRebirthLevel">0 / 4</span></div>
+          <p id="ppRebirthDesc" style="font-size:11.5px;"></p>
+          <div class="progWrap"><div class="progFill" id="ppRebirthProg"></div></div>
+          <button class="btn gold" id="ppRebirthBtn" style="width:100%; margin-top:8px;">Rebirth durchführen</button>
+          <div class="infSectionHead" style="margin-top:16px;">🗺️ Rebirth-Fahrplan</div>
+          <div id="ppRebirthRoadmap"></div>
+        </div>
+
+        <div id="pTabHistory" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div id="txList"></div>
+          <div id="txEmptyMsg" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Noch keine Transaktionen.</div>
+        </div>
+
+        <div id="pTabP2p" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div id="ppP2pBody"></div>
+        </div>
+
+        <div id="pTabGift" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;"><div id="gcRoot"></div></div>
+
+        <div id="pTabSend" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <h3>🎁 An eine Organisation spenden</h3>
+          <div id="orgList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KNAST -->
+    <div class="screen" id="screen-knast">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>⛓️ Knast & Finanzamt</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="knHero"><div id="knHeroArt"></div><div class="knHeroStatus"><span id="knHeroText">Saubere Weste</span><span id="knHeroOpen"></span></div></div>
+        <div class="knTabs" id="knTabs">
+          <button data-kntab="amt" class="active">🏛️ Buchungen<span class="dwBadge" id="knBadge"></span></button>
+          <button data-kntab="akte">📜 Akte</button>
+          <button data-kntab="regeln">ℹ️ Regeln</button>
+        </div>
+        <div class="knPane" id="knPaneAmt">
+          <div class="knHead">Offene Buchungen</div>
+          <p>Hohe Gewinne musst du hier verbuchen und versteuern, bevor die Frist abläuft. Fristen laufen nur, während du spielst.</p>
+          <div id="knOpenList"></div>
+          <div class="knHead">Bereits versteuert</div>
+          <div id="knLogList"></div>
+        </div>
+        <div class="knPane hidden" id="knPaneAkte">
+          <div class="knHead">Deine Akte</div>
+          <div id="knAkte"></div>
+        </div>
+        <div class="knPane hidden" id="knPaneRegeln">
+          <div class="knHead">Steuern</div>
+          <div class="knRule"><b>📈 Trading:</b> Gewinn pro Verkauf unter 1.000 € ist steuerfrei. Von 1.000 bis 10.000 € werden 10 % Aktiensteuer automatisch abgezogen. Mehr als 10.000 € Gewinn auf einen Schlag: 19 %, und das musst du hier verbuchen.</div>
+          <div class="knRule"><b>🎰 Casino:</b> Gewinn pro Runde unter 1.000 🎫 ist steuerfrei. Von 1.000 bis 4.999 🎫 werden 10 % automatisch abgezogen. Ab 5.000 🎫: 10 %, und das musst du hier verbuchen.</div>
+          <div class="knRule"><b>⏱️ Fristen:</b> 5 Minuten zum Verbuchen. Danach kommt eine Mahnung mit 20 % Säumniszuschlag und 3 Minuten Frist. Ignorierst du auch die, gehst du in den Knast.</div>
+          <div class="knRule"><b>🏛️ Steuerprüfung:</b> Ab und zu meldet sich das Finanzamt. Beantwortest du die Prüfungsfrage falsch, zahlst du eine Strafe.</div>
+          <div class="knHead">Knast</div>
+          <div class="knRule"><b>🧅 Darkweb-Verkäufe:</b> Direkt verkaufen = 75 % Risiko, 2 Min warten = 45 %, 5 Min warten = 5 %, erwischt zu werden.</div>
+          <div class="knRule"><b>⛓️ Haft:</b> Etwa 1 Minute. Sitzt du sie ab, wird alles beschlagnahmt: Geld, Tickets, Aktien und Crypto, Autos, Darkweb-Ware. Und du verlierst 1 Rebirth-Stufe.</div>
+          <div class="knRule"><b>🔓 Ausbruch:</b> 5 schwere Fragen. Höchstens 1 Fehler erlaubt, jeder Fehler kostet +10 Sekunden. Schaffst du es, behältst du alles. Nur 1 Versuch pro Haft.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARKWEB -->
+    <div class="screen" id="screen-darkweb">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🧅 Darkweb</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column; color:#cfe9d8;">
+
+        <div id="dwGate" class="dwGate hidden">
+          <div class="big">🧅</div>
+          <h3>Zugang gesperrt</h3>
+          <p style="max-width:280px;">Der Darkweb-Zugang kostet einmalig <b>10.000 €</b>. Bezahlt wird im Markt mit der Crypto-Währung <b>SHD (Shadow Coin)</b>.</p>
+          <div class="test" id="dwGateTest">🧪 Test-Modus: Zugang gerade kostenlos</div>
+          <button class="dwBtn" id="dwUnlockBtn" style="padding:12px 22px; font-size:14px;">Zugang freischalten</button>
+          <p style="font-size:10.5px; opacity:.6; max-width:260px;">Verfügbar ab Rebirth 5.</p>
+        </div>
+
+        <div id="dwMain" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+          <div class="dwWallet">
+            <div><div class="bal" id="dwBal">0.00 SHD</div><div class="eur" id="dwBalEur">≈ 0 €</div></div>
+            <div class="rate"><div id="dwRate">1 SHD = 0 €</div><div id="dwSpark"></div></div>
+          </div>
+          <div class="dwTabs" id="dwTabs">
+            <button data-dwtab="market" class="active">🛒 Markt</button>
+            <button data-dwtab="orders">📦 Bestellungen<span class="dwBadge" id="dwOrdersBadge"></span></button>
+            <button data-dwtab="sell">🏷️ Verkauf<span class="dwBadge" id="dwSellBadge"></span></button>
+            <button data-dwtab="wallet">💼 Wallet</button>
+          </div>
+
+          <div class="dwPane" id="dwPaneMarket">
+            <div class="dwPills" id="dwCats"></div>
+            <div class="dwHead"><span>// Angebote</span><button class="dwBtn ghost" id="dwRefreshBtn" style="padding:5px 10px; font-size:11px;">🔄 Neu laden</button></div>
+            <p>Lieferung dauert einige Minuten. Vorsicht: Sehr billige Preise und reißerische Untertitel sind meist Scams – vergleiche mit dem Marktwert.</p>
+            <div id="dwMarketList"></div>
+          </div>
+
+          <div class="dwPane hidden" id="dwPaneOrders">
+            <div class="dwHead"><span>// Deine Bestellungen</span></div>
+            <div id="dwOrderList"></div>
+          </div>
+
+          <div class="dwPane hidden" id="dwPaneSell">
+            <div class="dwHead"><span>// Anfragen von Käufern</span><button class="dwBtn orange" id="dwShipAllBtn" style="padding:5px 10px; font-size:11px;">Alle versenden</button></div>
+            <div id="dwInboxList"></div>
+
+            <div class="dwHead"><span>// Dein Lager</span></div>
+            <div id="dwStockList"></div>
+
+            <div class="dwForm hidden" id="dwListForm">
+              <b style="color:#39ff88;" id="dwFormTitleHead">Verkaufsseite erstellen</b>
+              <label>Titel</label>
+              <input type="text" id="dwFormTitle" maxlength="40">
+              <label>Beschreibung</label>
+              <textarea id="dwFormDesc" rows="2" maxlength="120"></textarea>
+              <label>Preis (SHD)</label>
+              <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="dwFormPrice" step="0.01" min="0.01">
+              <div class="dwHint" id="dwFormHint"></div>
+              <div class="dwModes">
+                <button class="dwBtn yellow r0" data-dwmode="0">⚡ Direkt verkaufen <small>75 % Risiko</small></button>
+                <button class="dwBtn yellow" data-dwmode="1">⏳ 2 Min warten <small>45 % Risiko</small></button>
+                <button class="dwBtn yellow" data-dwmode="2">🕐 5 Min warten <small>5 % Risiko</small></button>
+                <button class="dwBtn ghost" id="dwFormCancel">Abbrechen</button>
+              </div>
+            </div>
+
+            <div class="dwHead"><span>// Deine Verkaufsseiten</span></div>
+            <div id="dwListingList"></div>
+          </div>
+
+          <div class="dwPane hidden" id="dwPaneWallet">
+            <div class="dwHead"><span>// SHD kaufen</span></div>
+            <p>Der Markt akzeptiert nur Crypto. Tausche hier Euro gegen Shadow Coin (SHD). Der Kurs schwankt auch im Trading.</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="dwBtn" data-dwbuy="100">100 €</button>
+              <button class="dwBtn" data-dwbuy="1000">1.000 €</button>
+              <button class="dwBtn" data-dwbuy="10000">10.000 €</button>
+              <button class="dwBtn" data-dwbuy="100000">100.000 €</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="dwBuyCustom" placeholder="Betrag in € (z.B. 1,5k oder 2M)" style="flex:1; background:#050c08; border:1px solid #39ff8833; border-radius:10px; padding:9px 10px; color:#e6fff0; font-size:12.5px;">
+              <button class="dwBtn" id="dwBuyCustomBtn">Kaufen</button>
+            </div>
+            <div class="dwHead"><span>// SHD verkaufen</span></div>
+            <div style="display:flex; gap:6px;">
+              <button class="dwBtn ghost" data-dwsell="0.25">25%</button>
+              <button class="dwBtn ghost" data-dwsell="0.5">50%</button>
+              <button class="dwBtn ghost" data-dwsell="1">Alles</button>
+            </div>
+            <div class="dwHead"><span>// Übersicht</span></div>
+            <div id="dwWalletStats"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFLUENCER -->
+    <div class="screen" id="screen-influencer">
+      <div class="appHeader"><button class="backBtn" id="infBackBtn">‹ Karriere</button><h2>🎥 Influencer</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs" id="infTabs" style="padding:10px 12px 6px 12px;">
+          <button data-itab="home" class="active">🏠 Kanal</button>
+          <button data-itab="live">🔴 Live</button>
+          <button data-itab="skills">⭐ Skills</button>
+          <button data-itab="collab">🤝 Collab</button>
+          <button data-itab="achievements">🏅</button>
+        </div>
+        <div class="carHud" id="infHud"></div>
+
+        <div id="infTabHome" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="subsHero">
+            <div class="subCount" id="infSubCount">0</div>
+            <div class="subLabel">Abonnenten</div>
+            <div class="subRank" id="infRankTitle">Unbekannt</div>
+          </div>
+          <div class="musTrend infTrend" id="infTrendHome"></div>
+          <div class="carStats" id="infStatGrid"></div>
+          <div class="infSectionHead">🖥️ Dein Setup</div>
+          <div id="infSetupList"></div>
+          <p class="carNote">💡 Kein Pay-to-Win: Dein Kanal wächst nur durch Streams, Videos und Collabs. Jede Aktion kostet 🔋 Energie, die sich von selbst wieder auflädt. Level-Ups bringen Skillpunkte für besseres Setup.</p>
+        </div>
+
+        <div id="infTabLive" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="contentCatRow" id="contentCatRow"></div>
+          <div class="lvScene" id="infScene" data-mode="idle">
+            <div class="lvScreen" id="infScreen">
+              <div class="lvTop"><span class="lvLive" id="infLiveTag">OFFLINE</span><span class="lvView" id="infViewTag">👁 0</span><span class="lvTime" id="infTimeTag">00:00</span></div>
+              <div class="lvCenter" id="infCenter"></div>
+              <div class="lvRec"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="lvRecDot">● REC</span><span class="lvBat">🔋 4K · 60fps</span><div class="lvSubj" id="infSubj">🎬</div><span class="lvTc" id="infTc">00:00:00:00</span></div>
+              <div class="lvEdit">
+                <div class="lvPrev"><span>▶</span></div>
+                <div class="lvTrack"><i style="left:2%;width:30%;background:#5ad1ff"></i><i style="left:34%;width:22%;background:#bf5af2"></i><i style="left:58%;width:38%;background:#5ad1ff"></i></div>
+                <div class="lvTrack"><i style="left:6%;width:18%;background:#ffd60a"></i><i style="left:40%;width:26%;background:#ff9f0a"></i><i style="left:72%;width:14%;background:#ffd60a"></i></div>
+                <div class="lvTrack"><i style="left:0;width:96%;background:#30d158"></i></div>
+                <div class="lvHead"></div>
+                <div class="lvRender" id="infRender">Rendering 0 %</div>
+              </div>
+              <div class="lvCam"><span>🧑‍💻</span></div>
+              <div class="lvCam2" id="infCam2"></div>
+              <div class="lvHearts" id="infHearts"></div>
+              <div class="lvDone"><div class="lvDoneT" id="infDoneT"></div><div class="lvChips" id="infDoneChips"></div></div>
+            </div>
+            <div class="lvChat" id="infChat"></div>
+            <div class="lvProg"><i id="infProg"></i></div>
+          </div>
+          <div id="streamResult" class="carResult"></div>
+          <div class="streamBtnRow carBtnRow">
+            <button class="streamBtn" id="startStreamBtn">🔴 Live gehen</button>
+            <button class="videoBtn" id="uploadVideoBtn">🎬 Video drehen</button>
+          </div>
+          <button class="carSkip" id="infSkipBtn" style="display:none;">⏩ Überspringen</button>
+        </div>
+
+        <div id="infTabSkills" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="carPtsInfo" id="infPtsInfo"></div>
+          <div id="infSkillList"></div>
+        </div>
+
+        <div id="infTabCollab" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div id="infMpBox"></div>
+          <div class="infSectionHead">🤝 Collab-Streams · Top 50</div>
+          <p style="font-size:11px; opacity:.8;">Streame zusammen mit einem anderen Streamer – ohne Gage, nur mit Energie. Je größer er ist, desto mehr Zuschauer bringt er mit. Große Streamer collabben erst ab einer bestimmten Abo-Zahl mit dir.</p>
+          <div id="collabList"></div>
+        </div>
+
+        <div id="infTabAchievements" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="infSectionHead">▶️ Play-Buttons</div>
+          <div id="achPlayList"></div>
+          <div class="infSectionHead">🏆 Streaming-Pokale</div>
+          <div id="achTrophyList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIKER/IN -->
+    <div class="screen" id="screen-musiker">
+      <div class="appHeader"><button class="backBtn" id="musBackBtn">‹ Karriere</button><h2>🎤 Musiker/in</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs" id="musTabs" style="padding:10px 12px 6px 12px;">
+          <button data-mtab="home" class="active">🏠 Home</button>
+          <button data-mtab="studio">🎙️ Studio</button>
+          <button data-mtab="stage">🎤 Bühne</button>
+          <button data-mtab="skills">⭐ Skills</button>
+          <button data-mtab="awards">🏆</button>
+        </div>
+        <div class="carHud mus" id="musHud"></div>
+
+        <div id="musTabHome" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="subsHero musHero">
+            <div class="subCount" id="musFanCount">0</div>
+            <div class="subLabel">Fans</div>
+            <div class="subRank" id="musRankTitle">Straßenmusiker</div>
+          </div>
+          <div class="musTrend" id="musTrendHome"></div>
+          <div id="musMpBox"></div>
+          <div class="carStats" id="musStatGrid"></div>
+          <div class="infSectionHead">🎹 Instrumente & Können</div>
+          <div id="musSlotList"></div>
+          <div class="infSectionHead">💿 Diskografie</div>
+          <div id="musDiscList"></div>
+          <p class="carNote">💡 Kein Pay-to-Win: Instrumente, Stimme und Studio verbesserst du mit Skillpunkten aus Level-Ups. Jede Aktion kostet 🎵 Kreativität, die sich von selbst wieder auflädt.</p>
+        </div>
+
+        <div id="musTabStudio" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="msScene" id="musStudioScene" data-mode="idle">
+            <div class="msRoom">
+              <div class="msOnAir">ON AIR</div>
+              <div class="msTc" id="musScTc">00:00:00</div>
+              <div class="msHead"><b id="musScTitle">Bereit für die Aufnahme</b><small id="musScSub"></small></div>
+              <div class="msWave" id="musWave"></div>
+              <div class="msVu"><span><i></i></span><span><i></i></span></div>
+              <div class="msFaders" id="musFaders"></div>
+              <div class="msVid"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="lvRecDot">● REC</span><div class="msClap">🎬</div><div class="msSinger">🧑‍🎤</div></div>
+              <div class="msDone"><div id="musCoverWrap" class="msCoverWrap"></div><div class="lvChips" id="musStudioChips"></div></div>
+            </div>
+            <div class="lvProg"><i id="musScProg"></i></div>
+          </div>
+          <button class="carSkip" id="musStudioSkip" style="display:none;">⏩ Überspringen</button>
+          <div class="infSectionHead">🎶 Pop-Richtung</div>
+          <div class="contentCatRow" id="musGenreRow"></div>
+          <div class="musGenreInfo" id="musGenreInfo"></div>
+          <div class="infSectionHead">📝 Songtitel</div>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="musTitleInput" maxlength="28" class="musInput" aria-label="Songtitel">
+            <button class="btn" id="musTitleDice" style="padding:8px 12px;" aria-label="Zufälliger Titel">🎲</button>
+          </div>
+          <div class="statLabelRow"><span>Erwartete Song-Qualität</span><span id="musQualPrev">0</span></div>
+          <div class="statBarWrap"><div class="statBarFill musBar" id="musQualPrevBar" style="width:0%;"></div></div>
+          <div class="musResult carResult" id="musResult"></div>
+          <button class="musRecBtn carBig" id="musRecordBtn">🎙️ Song aufnehmen</button>
+
+          <div class="infSectionHead">🎬 Musikvideo drehen</div>
+          <p style="font-size:11px; opacity:.8; margin:0 0 8px 0;">Jeder Song kann ein Musikvideo bekommen. Mit mehr Fans werden größere Produktionen möglich – ganz ohne Geld.</p>
+          <select id="musVideoSong" class="musInput" style="width:100%; margin-bottom:8px;" aria-label="Song für das Musikvideo"></select>
+          <div id="musVideoTierInfo"></div>
+          <div class="musResult carResult" id="musVidResult"></div>
+          <button class="musGigBtn carBig" id="musVideoBtn">🎬 Musikvideo drehen</button>
+        </div>
+
+        <div id="musTabStage" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="stScene" id="musStage" data-mode="idle">
+            <div class="stLights"><i></i><i></i><i></i></div>
+            <div class="stTop"><span class="lvLive stLive">● LIVE</span><span class="stVenue" id="musVenue"></span><span class="lvView" id="musAud">👥 0</span></div>
+            <div class="stBack"></div>
+            <div class="stStar">🧑‍🎤</div>
+            <div class="stFloor"></div>
+            <div class="stCrowd" id="musCrowd"></div>
+            <div class="msDone stDone"><div class="lvDoneT">🎤 Auftritt beendet – Zugabe!</div><div class="lvChips" id="musStageChips"></div></div>
+            <div class="lvProg stProg"><i id="musStageProg"></i></div>
+          </div>
+          <button class="carSkip" id="musStageSkip" style="display:none;">⏩ Überspringen</button>
+          <div class="musTrend" id="musVenueInfo"></div>
+          <div class="musResult carResult" id="musGigResult"></div>
+          <button class="musGigBtn carBig" id="musGigBtn">🎤 Live auftreten</button>
+        </div>
+
+        <div id="musTabSkills" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="carPtsInfo mus" id="musPtsInfo"></div>
+          <div id="musSkillList"></div>
+        </div>
+
+        <div id="musTabAwards" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 14px 16px 14px;">
+          <div class="infSectionHead">🏆 Fan-Auszeichnungen</div>
+          <div id="musFanAwards"></div>
+          <div class="infSectionHead">🎖️ Grammys</div>
+          <div id="musGrammyList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUSSBALLER (Karriere) -->
+    <div class="screen" id="screen-agent"><div id="agRoot"></div></div>
+    <div class="screen" id="screen-cod"><div id="cdRoot"></div></div>
+    <div class="screen" id="screen-avatar"><div id="avRoot"></div></div>
+    <div class="screen" id="screen-news"><div id="nwRoot"></div></div>
+    <div class="screen" id="screen-shards"><div id="ssRoot"></div></div>
+    <div class="screen" id="screen-immobilien"><div id="reRoot"></div></div>
+    <div class="screen" id="screen-fussball">
+      <div class="appHeader fbHeader"><button class="backBtn" id="fbBackBtn">‹ Karriere</button><h2>⚽ Fußballer</h2><span class="fbHdrInfo" id="fbHdrInfo"></span></div>
+      <div class="fbBody" id="fbBody">
+        <div class="fbModeSeg" id="fbModeSeg"><button data-mode="player" class="on">⚽ Spieler-Karriere</button><button data-mode="trainer">📋 Trainer-Karriere</button></div>
+        <div id="trRoot" class="hidden"></div>
+
+        <!-- 1) Start: Probetraining -->
+        <div id="fbIntro" class="fbView">
+          <div class="fbHero">
+            <div class="fbHeroGlow"></div>
+            <div class="fbHeroKicker">KARRIEREMODUS</div>
+            <div class="fbHeroTitle">Vom Probetraining<br>zum Weltstar</div>
+            <div class="fbHeroText">Zeig dich im Probetraining: <b>10 Elfmeter</b> und <b>5 Freistöße</b>. Du brauchst mindestens <b>7 Elfmeter-Tore</b> und <b>3 Freistoß-Tore</b> – dann bekommst du einen Vertrag in der Bundesliga, Premier League, La Liga, Serie A, Süper Lig, Saudi Pro League oder MLS.</div>
+          </div>
+          <label class="fbLabel" for="fbNameInput">Dein Spielername</label>
+          <input type="text" id="fbNameInput" class="fbInput" maxlength="18" placeholder="z.B. Omer">
+          <label class="fbLabel" for="fbNationSel">Nationalität</label>
+          <select id="fbNationSel" class="fbInput"></select>
+          <div class="fbChoice">
+            <div class="fbLabel">Position</div>
+            <div class="fbSeg" id="fbPosSeg"><button data-pos="ST" class="active">ST · Stürmer</button><button data-pos="ZOM">ZOM · Spielmacher</button><button data-pos="LF">LF · Flügel</button></div>
+          </div>
+          <button class="fbBtn primary" id="fbTryoutBtn">Probetraining starten</button>
+          <div class="fbNote" id="fbTryoutNote"></div>
+        </div>
+
+        <!-- 2) Schuss-Minispiel (Probetraining & Highlights) -->
+        <div id="fbShoot" class="fbView hidden">
+          <div class="fbShootTop">
+            <div class="fbShootTitle" id="fbShootTitle">Elfmeter</div>
+            <div class="fbShootSub" id="fbShootSub"></div>
+          </div>
+          <div class="fbDots" id="fbDots"></div>
+          <div class="fbCanvasWrap"><canvas id="fbShotCanvas"></canvas><div class="fbShotMsg" id="fbShotMsg"></div></div>
+          <div class="fbPower"><div class="fbPowerZone"></div><div class="fbPowerMark" id="fbPowerMark"></div></div>
+          <div class="fbHint" id="fbShotHint">① Tippe ins Tor, wohin du schießen willst · ② „Schießen“ drücken und im grünen Bereich stoppen</div>
+          <button class="fbBtn primary" id="fbShotBtn">Schießen</button>
+        </div>
+
+        <!-- 3) Ergebnis Probetraining + Vertragsangebote -->
+        <div id="fbTryoutEnd" class="fbView hidden">
+          <div class="fbResultHead" id="fbTryoutTitle"></div>
+          <div class="fbStatRow" id="fbTryoutStats"></div>
+          <div id="fbOffers"></div>
+          <button class="fbBtn" id="fbTryoutBack">Zurück</button>
+        </div>
+
+        <!-- 4) Karriere-Hub -->
+        <div id="fbHub" class="fbView hidden">
+          <div class="fbTabs" id="fbTabs">
+            <button data-ft="home" class="active">Übersicht</button>
+            <button data-ft="cal">Kalender</button>
+            <button data-ft="table">Tabelle</button>
+            <button data-ft="player">Spieler</button>
+            <button data-ft="train">Training</button>
+            <button data-ft="transfer">Transfer</button>
+            <button data-ft="duel">⚔️ Duell</button>
+            <button data-ft="nation">Nation</button>
+            <button data-ft="awards">Erfolge</button>
+          </div>
+          <div id="fbTabHome" class="fbTab"></div>
+          <div id="fbTabCal" class="fbTab hidden"></div>
+          <div id="fbTabTable" class="fbTab hidden"></div>
+          <div id="fbTabPlayer" class="fbTab hidden"></div>
+          <div id="fbTabTrain" class="fbTab hidden"></div>
+          <div id="fbTabTransfer" class="fbTab hidden"></div>
+          <div id="fbTabDuel" class="fbTab hidden"></div>
+          <div id="fbTabNation" class="fbTab hidden"></div>
+          <div id="fbTabAwards" class="fbTab hidden"></div>
+        </div>
+
+        <!-- 5) Spiel -->
+        <div id="fbMatch" class="fbView hidden">
+          <div class="fbMatchTitle" id="fbMatchTitle"></div>
+          <div class="fbSb">
+            <div class="fbSbTeam" id="fbSbHome"></div>
+            <div class="fbSbMid"><div class="fbSbScore" id="fbSbScore">0 : 0</div><div class="fbSbMin" id="fbSbMin">0'</div></div>
+            <div class="fbSbTeam right" id="fbSbAway"></div>
+          </div>
+          <div class="fbPitchWrap"><canvas id="fbPitch" width="360" height="232"></canvas><div class="fbGoalFlash" id="fbGoalFlash"></div></div>
+          <div class="fbSimBtns"><button class="fbBtn small" id="fbSpeedBtn">⏩ 2×</button><button class="fbBtn small" id="fbSkipBtn">⏭️ Simulieren</button></div>
+          <div class="fbTicker" id="fbTicker"></div>
+        </div>
+
+        <!-- 6) Nach dem Spiel -->
+        <div id="fbPost" class="fbView hidden">
+          <div class="fbMatchTitle" id="fbPostTitle"></div>
+          <div class="fbPostScore" id="fbPostScore"></div>
+          <div class="fbRating" id="fbPostRating"></div>
+          <div class="fbStatRow" id="fbPostRows"></div>
+          <button class="fbBtn primary" id="fbPostBtn">Weiter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPICO -->
+    <div class="screen" id="screen-tipico">
+      <div class="appHeader tipHeader"><button class="backBtn" data-home>‹ Home</button><h2>⚽ Tipico</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs tipTabs" id="tipTabs" style="padding:10px 12px 8px 12px;">
+          <button data-ttab="games" class="active">⚽ Spiele</button>
+          <button data-ttab="bets">🧾 Meine Wetten</button>
+        </div>
+
+        <div id="tipTabGames" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div id="tipListView">
+            <div class="tipInfo">Tippe auf ein Spiel. <b>Sieger-Wette</b>: bis 100 € (bei Unentschieden gibt's den Einsatz zurück). <b>Über 100 €</b> geht nur mit dem <b>exakten Ergebnis</b>.</div>
+            <div id="tipFixtures"></div>
+            <button class="btn" id="tipRefreshBtn" style="width:100%; margin-top:6px;">🔄 Neue Spiele laden</button>
+          </div>
+
+          <div id="tipBetView" class="hidden">
+            <button class="tipBackLink" id="tipBetBack">‹ Alle Spiele</button>
+            <div class="tipMatchHead" id="tipBetHead"></div>
+            <div class="tipSeg" id="tipTypeSeg">
+              <button data-btype="win" class="active">🏆 Sieger <small>max. 100 €</small></button>
+              <button data-btype="exact">🎯 Exaktes Ergebnis</button>
+            </div>
+            <div id="tipWinBox" class="tipWinBox"></div>
+            <div id="tipExactBox" class="tipExactBox hidden">
+              <div class="tipScorePick">
+                <div class="tipStep"><button data-sc="h" data-d="1">＋</button><span id="tipScH">1</span><button data-sc="h" data-d="-1">－</button></div>
+                <div class="tipColon">:</div>
+                <div class="tipStep"><button data-sc="a" data-d="1">＋</button><span id="tipScA">0</span><button data-sc="a" data-d="-1">－</button></div>
+              </div>
+              <div class="tipExactQuote">Quote <b id="tipExactQuote">–</b></div>
+            </div>
+            <div class="tipStakeRow">
+              <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="tipStake" min="1" step="1" value="10" aria-label="Einsatz in Euro">
+              <span>€</span>
+            </div>
+            <div class="tipChips" id="tipChips"></div>
+            <div class="tipPotential" id="tipPotential"></div>
+            <button class="tipPlaceBtn" id="tipPlaceBtn">Wette platzieren & Anpfiff</button>
+          </div>
+
+          <div id="tipSimView" class="hidden">
+            <div class="tipScoreboard">
+              <div class="tipSbTeam" id="tipSbHome"></div>
+              <div class="tipSbMid"><div class="tipSbScore" id="tipSbScore">0 : 0</div><div class="tipSbMin" id="tipSbMin">0'</div></div>
+              <div class="tipSbTeam" id="tipSbAway"></div>
+            </div>
+            <div class="tipPitchWrap"><canvas id="tipPitch" width="360" height="232"></canvas><div class="tipGoalFlash" id="tipGoalFlash"></div></div>
+            <div class="tipBetNote" id="tipBetNote"></div>
+            <div class="tipSimBtns">
+              <button class="btn" id="tipSpeedBtn">⏩ 2×</button>
+              <button class="btn" id="tipSkipBtn">⏭️ Zum Ergebnis</button>
+            </div>
+            <div class="tipTicker" id="tipTicker"></div>
+            <div class="tipResult hidden" id="tipResult"></div>
+            <button class="tipPlaceBtn hidden" id="tipDoneBtn">Weiter</button>
+          </div>
+        </div>
+
+        <div id="tipTabBets" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div class="tipStats" id="tipStats"></div>
+          <div id="tipHistory"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VINTED -->
+    <div class="screen" id="screen-vinted">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🛍️ Vinted</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="casinoTabs" id="vintedTabs" style="padding:10px 12px 8px 12px;">
+          <button data-vtab="feed" class="active">🏠 Feed</button>
+          <button data-vtab="sell">➕ Verkaufen <span id="unlistedCount" class="tabBadge"></span></button>
+          <button data-vtab="inbox">📥 Nachrichten <span id="inboxBadge" class="tabBadge"></span></button>
+        </div>
+
+        <div id="vTabFeed" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div id="trendDisplay"></div>
+          <div class="categoryPills" id="vCategoryPills"></div>
+          <div class="vintedGrid" id="vintedFeed"></div>
+        </div>
+
+        <div id="vTabSell" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <h3>📦 Deine gekauften Artikel</h3>
+          <button class="btn" id="listAllBtn" style="width:100%; padding:9px; font-size:12.5px; margin-bottom:10px; display:none;">📋 Alle zur Empfehlung inserieren</button>
+          <div id="unlistedList"></div>
+          <div id="listingForm" class="listingForm hidden">
+            <h3>Artikel inserieren</h3>
+            <label>Titel</label>
+            <input type="text" id="listTitle" placeholder="z.B. Neue Ralph Lauren T-Shirt">
+            <label>Beschreibung</label>
+            <textarea id="listDesc" placeholder="Erzähle Käufern mehr darüber" rows="3"></textarea>
+            <label>Preis</label>
+            <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="listPrice" min="1" step="0.5">
+            <div id="priceHint" class="priceHint"></div>
+            <button class="btn" id="publishListBtn" style="width:100%; margin-top:8px;">Hochladen</button>
+            <button class="btn ghost" id="cancelListBtn" style="width:100%; margin-top:6px;">Abbrechen</button>
+          </div>
+        </div>
+
+        <div id="vTabInbox" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <button class="btn" id="sendAllBtn" style="width:100%; padding:9px; font-size:12.5px; margin-bottom:10px; display:none;">📤 Alle versenden</button>
+          <div id="inboxList"></div>
+          <div id="inboxEmptyMsg" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Noch keine Verkäufe.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRADING -->
+    <div class="screen" id="screen-trading">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>📈 Trading</h2></div>
+      <div class="appBody">
+        <div class="tradeLiveBar" id="tradeLiveBar"><span class="tlDot"></span><b>LIVE-VOLATILITÄT</b><span>Kurse bewegen sich im Millisekunden-Takt</span></div>
+        <div id="portfolioSummary" style="text-align:center; font-size:12.5px; font-weight:bold; margin-bottom:10px; color:var(--gold);"></div>
+        <div class="tradeNote">ℹ️ Gebühr 1 % pro Kauf/Verkauf (bei Aktien-Events 2,5 %). Große Orders bewegen den Kurs. Nach Events gibt es keinen automatischen Rücksprung. Fällt ein Coin unter 5 % seines Startwerts, wird er delistet.</div>
+        <div id="tradingList"></div>
+      </div>
+    </div>
+
+    <!-- ASSET CHART -->
+    <div class="screen" id="screen-asset-chart">
+      <div class="appHeader"><button class="backBtn" data-app-back="trading">‹ Trading</button><h2 id="chartHeaderTitle">Chart</h2></div>
+      <div class="appBody">
+        <div class="tradeLiveBar" id="chartLiveBar"><span class="tlDot"></span><b>LIVE-VOLATILITÄT</b><span>10 Ticks pro Sekunde</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <div style="font-size:22px; font-weight:900;" id="chartPrice">0.00€</div>
+          <div style="font-size:13px; font-weight:bold;" id="chartChange">0.00%</div>
+        </div>
+        <div class="contentCatRow" id="timeframeRow"></div>
+        <div id="candleChartWrap"></div>
+        <div id="chartHoldingInfo" style="font-size:12px; margin:10px 0; text-align:center;"></div>
+        <div class="equityRow" style="margin-bottom:8px;">
+          <button data-camt="10">10€</button>
+          <button data-camt="25">25€</button>
+          <button data-camt="50">50€</button>
+          <button data-camt="100">100€</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="chartCustomAmt" placeholder="Betrag € (z.B. 10k oder 1M)" style="flex:1; background:#ffffff12; border:1px solid #ffffff30; border-radius:10px; padding:9px 10px; color:#fff; font-size:12.5px;">
+          <button class="btn" id="chartCustomBuyBtn" style="padding:9px 16px; font-size:12.5px;">Kaufen</button>
+        </div>
+        <button class="sellBizBtn" id="chartSellBtn" style="display:none;">Position verkaufen</button>
+      </div>
+    </div>
+
+    <!-- IMPORT -->
+    <div class="screen" id="screen-import">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>📦 ImportHub</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;">
+        <div class="shopSearchBar">🔍 Produktlink oder Schlüsselwort</div>
+        <div class="casinoTabs" id="importTabs" style="padding:0 12px 8px 12px;">
+          <button data-itab="shop" class="active">🛍️ Shop</button>
+          <button data-itab="cart">🧺 Warenkorb <span id="cartCount">0</span></button>
+          <button data-itab="transit">📦 Unterwegs</button>
+        </div>
+
+        <div id="importTabShop" class="importTabContent" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div class="missionBanner">🎯 Mission: Vergleiche die Preise und schnapp dir immer den günstigsten Agenten!</div>
+          <div class="categoryPills" id="categoryPills"></div>
+          <button class="btn" id="refreshMarketBtn" style="padding:8px 16px; font-size:12.5px; width:100%; margin:10px 0;">🔄 Neue Ware anzeigen</button>
+          <button id="buyPageBtn">⚡ Ganze Seite holen</button>
+          <div id="marketList"></div>
+          <div class="photoCredit">📷 Produktfotos: Unsplash</div>
+        </div>
+
+        <div id="importTabCart" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <div id="couponBanner" class="hidden" style="background:linear-gradient(90deg,#2fe08a,#0a84ff); border-radius:12px; padding:10px 12px; margin-bottom:10px; color:#06241a; font-size:12px; font-weight:bold;"></div>
+          <div id="cartGroups"></div>
+          <div id="cartEmptyMsg" style="opacity:.6; font-size:12px; text-align:center; padding:20px 0;">Dein Warenkorb ist leer.</div>
+          <div id="cartSummary"></div>
+          <label class="agreeRow"><input type="checkbox" id="agreeCheckbox"> Ich stimme den Versandbedingungen zu</label>
+          <button class="btn" id="submitCartBtn" style="width:100%;" disabled>Bestellung abschicken</button>
+        </div>
+
+        <div id="importTabTransit" class="importTabContent hidden" style="flex:1; overflow-y:auto; padding:0 12px 16px 12px;">
+          <h3>📦 Unterwegs</h3>
+          <div id="warehouseList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KISTEN -->
+    <!-- CASINO -->
+    <div class="screen" id="screen-casino">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🎰 Casino</h2></div>
+      <div class="casinoTabs">
+        <button id="tabSlotsBtn" class="active">🎰 Slots</button>
+        <button id="tabRouletteBtn">🎡 Roulette</button>
+        <button id="tabBjBtn">🃏 Blackjack</button>
+      </div>
+      <div class="appBody">
+        <div class="vegasHeader">✨ VEGAS NIGHTS ✨</div>
+        <div class="ticketKiosk">
+          <div class="tkBalance">🎫 <span id="ticketBalance">0</span> Tickets</div>
+          <div class="tkRow" id="buyTicketRow"></div>
+          <div class="tkCustom">
+            <input type="text" id="tkCustomIn" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Betrag, z. B. 2500 oder 1,5M" aria-label="Eigener Betrag">
+            <button id="tkCustomIn_dep" class="tkDep">⬆️ Einzahlen</button>
+            <button id="tkCustomIn_out" class="tkOut">⬇️ Auszahlen</button>
+          </div>
+          <div class="tkRow">
+            <button id="allInTicketBtn" class="tkAllIn">🔥 Alles in Tickets (All In)</button>
+            <button id="cashOutTicketBtn" class="tkCashout">🏧 Alle auszahlen</button>
+          </div>
+          <p class="tkNote">1€ = 1 Ticket · 1 Ticket = 1€ beim Auszahlen</p>
+        </div>
+        <div id="casinoChartWrap">
+          <div id="casinoChartLabel"><span>Session-Verlauf</span><span id="casinoChartDelta">+0.00€</span></div>
+          <div id="casinoChart"></div>
+        </div>
+        <div id="slotsPanel">
+          <div class="machineRow" id="machineRow"></div>
+          <div class="paytable" id="paytable"></div>
+          <div id="reelsRow"><div class="reel">❔</div><div class="reel">❔</div><div class="reel">❔</div></div>
+          <div id="casinoResult"></div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="customBetInput" placeholder="Eigener Einsatz in Tickets" min="1" style="flex:1; background:#ffffff12; border:1px solid #ffffff30; border-radius:12px; padding:8px 10px; color:#fff; font-size:12.5px;">
+          </div>
+          <div class="betRow" id="betRow"></div>
+        </div>
+        <div id="roulettePanel" class="hidden">
+          <div id="rouletteWheelWrap">
+            <div id="rouletteWheel">❔</div>
+          </div>
+          <div id="rouletteResult"></div>
+          <div class="chipPickRow" id="rouletteBetTypeRow"></div>
+          <div id="rouletteNumberRow" class="hidden" style="margin-bottom:10px;">
+            <input type="number" id="rouletteNumberInput" min="0" max="36" placeholder="Zahl 0–36" style="width:100%; background:#ffffff12; border:1px solid #ffffff30; border-radius:12px; padding:8px 10px; color:#fff; font-size:12.5px;">
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="rouletteBetInput" placeholder="Einsatz in Tickets" min="1" style="flex:1; background:#ffffff12; border:1px solid #ffffff30; border-radius:12px; padding:8px 10px; color:#fff; font-size:12.5px;">
+          </div>
+          <div class="betRow" id="rouletteBetPresetRow"></div>
+          <button class="btn purple" id="rouletteSpinBtn" style="width:100%; margin-top:8px;">🎡 Drehen</button>
+        </div>
+        <div id="blackjackPanel" class="hidden">
+          <div class="bjTable">
+            <div class="bjRow">
+              <div class="who">Dealer</div>
+              <div class="bjHand" id="dealerHand"></div>
+              <div class="bjTotal" id="dealerTotal"></div>
+            </div>
+            <div class="bjRow">
+              <div class="who">Du</div>
+              <div class="bjHand" id="playerHand"></div>
+              <div class="bjTotal" id="playerTotal"></div>
+            </div>
+          </div>
+          <div id="bjMessage"></div>
+          <div class="bjActions" id="bjActions"></div>
+          <div class="chipRow" id="bjChipRow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="screen" id="screen-settings">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>⚙️ Einstellungen</h2></div>
+      <div class="appBody">
+        <div class="aboutCard"><div class="aboutLogo">🥙</div><div><b>DönerPhone</b><small>Made by <b>Ömer</b> · Idee, Design &amp; Updates</small></div></div>
+        <div class="toggleRow"><span>🔊 Soundeffekte</span><button class="switch on" id="soundToggle"><div class="knob"></div></button></div>
+        <p>Schaltet alle Sounds im Dönerladen, Casino und Kisten-Shop an oder aus.</p>
+
+        <div class="toggleRow"><span>🎵 Musik</span><button class="switch on" id="musicToggle"><div class="knob"></div></button></div>
+        <div class="volRow" id="musicVolRow"><span>🔈</span><input type="range" id="musicVolume" min="0" max="100" step="5" value="50" aria-label="Musik-Lautstärke"><span>🔊</span><span class="volVal" id="musicVolLabel">50%</span></div>
+        <p>Hintergrundmusik in Dauerschleife. Bei Musik-Events (Madison Beer Concert, Brazil, Crab Rave) stoppt sie automatisch und der Event-Song läuft – danach geht sie weiter.</p>
+
+        <div class="toggleRow"><span>⚡ Starke Event-Effekte</span><button class="switch on" id="fxToggle"><div class="knob"></div></button></div>
+        <p>Leichte Blitze, Konfetti und Equalizer im Takt der Event-Musik. Ausschalten, wenn dir Lichtblitze unangenehm sind.</p>
+
+        <div id="testSection" class="hidden">
+          <h3>🧪 Test-Modus (Modded)</h3>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn" id="dwTestMoneyBtn" style="width:100%;">+ 1.000.000 €</button>
+            <button class="btn" id="testJailBtn" style="width:100%;">⛓️ Knast testen</button>
+            <button class="btn" id="testAuditBtn" style="width:100%;">🏛️ Steuerprüfung testen</button>
+            <button class="btn" id="testBookingBtn" style="width:100%;">📑 Steuer-Buchung testen</button>
+            <button class="btn gold" data-evtest="stocks" style="width:100%;">🚀 Event Trading 2X starten</button>
+            <button class="btn gold" data-evtest="concert" style="width:100%;">🎤 Event Madison Beer Concert starten</button>
+            <button class="btn gold" data-evtest="brazil" style="width:100%;">🇧🇷 Event Brazil starten</button>
+            <button class="btn gold" data-evtest="crab" style="width:100%;">🦀 Event Crab Rave starten</button>
+          </div>
+        </div>
+
+        <div id="setCloudBox"></div>
+        <h3>👤 Accounts (<span id="accCountLabel">1/5</span>)</h3>
+        <div id="settingsAccountList"></div>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input type="text" id="settingsNewAccName" placeholder="Neuer Account-Name" maxlength="16" style="flex:1; background:#ffffff12; border:1px solid #ffffff30; border-radius:10px; padding:9px 10px; color:#fff; font-size:12.5px;">
+          <button class="btn" id="settingsCreateAccBtn" style="padding:9px 14px; font-size:12px;">+ Neu</button>
+        </div>
+        <div id="svBox"></div>
+        <p class="onStatus" id="onStatusLine">⚪ Offline-Modus</p>
+      </div>
+    </div>
+
+    <!-- RANGLISTE -->
+    <div class="screen" id="screen-rangliste">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>🏆 Rangliste</h2></div>
+      <div class="appBody" style="padding:0; display:flex; flex-direction:column;"><div id="rkBody"></div></div>
+    </div>
+
+    <div class="screen" id="screen-chat">
+      <div class="appHeader"><button class="backBtn" data-home>‹ Home</button><h2>💬 Chat</h2></div>
+      <div class="appBody chatBody"><div id="chatList" class="chatList"></div><div id="chatBar" class="chatBar"></div></div>
+    </div>
+
+    <!-- ADMIN-PANEL (versteckt: 5× auf die Online-Statuszeile in den Einstellungen tippen) -->
+    <div class="screen" id="screen-admin">
+      <div class="appHeader"><button class="backBtn" data-app-back="settings">‹ Einstellungen</button><h2>👑 Admin</h2></div>
+      <div class="appBody" id="adminBody"></div>
+    </div>
+
+
+  </div>
+
+  <div id="fxLayer" class="hidden" aria-hidden="true"></div>
+  <div id="homeIndicator"><div id="eventBar" aria-label="Aktive Events"></div><div class="pill"></div></div>
+
+  <!-- GLOBAL OVERLAYS -->
+  <div id="startScreen" class="overlay">
+    <div class="signboard">
+      <h1>🥙 Dönerladen Chaos</h1>
+      <p>Dein Handy ist die Zentrale: Öffne die App "Dönerladen" zum Kochen, verdiene Geld und investiere es über ImportHub, Vinted, Kisten oder das Casino!</p>
+    </div>
+    <div id="accountPicker" style="width:100%; max-width:320px;"></div>
+    <div id="newAccountRow" style="width:100%; max-width:320px; display:flex; gap:8px;">
+      <input type="text" id="newAccountName" placeholder="Account-Name" maxlength="16" style="flex:1; background:#ffffff12; border:1px solid #ffffff30; border-radius:10px; padding:10px 12px; color:#fff; font-size:13px;">
+      <button class="btn" id="createAccountBtn" style="padding:10px 16px; font-size:13px;">Erstellen</button>
+    </div>
+    <p id="accountLimitMsg" style="font-size:11px; color:#ff9f6a; display:none;">Maximal 5 Accounts – lösche erst einen in den Einstellungen.</p>
+    <button class="clStartBtn hidden" id="clStartBtn">☁️ Mit Account anmelden</button>
+    <div class="madeBy start">Made by <b>Ömer</b></div>
+    <div class="relVer">Version 1.00 · <b>Release</b></div>
+  </div>
+
+  <div id="shopScreen" class="overlay hidden">
+    <h1>🛒 Feierabend</h1>
+    <div class="casinoTabs" id="feierabendTabs" style="width:100%; max-width:320px;">
+      <button data-ftab="upgrades" class="active">⬆️ Upgrades</button>
+      <button data-ftab="mitarbeiter">👥 Personal</button>
+      <button data-ftab="bewertung">⭐ Bewertung</button>
+      <button data-ftab="werbung">📢 Werbung</button>
+    </div>
+
+    <div id="fTabUpgrades" style="width:100%; max-width:320px;">
+      <div id="unlockMsg"></div>
+      <div id="shopList"></div>
+    </div>
+
+    <div id="fTabMitarbeiter" class="hidden" style="width:100%; max-width:320px; text-align:left;">
+      <div class="infSectionHead" style="margin-top:0;">🧽 Sauberkeit der Theke</div>
+      <div class="cleanBarWrap"><div class="cleanBarFill" id="cleanBarFill"></div></div>
+      <p id="cleanText" style="font-size:11.5px;"></p>
+      <button class="btn" id="cleanNowBtn" style="width:100%; padding:9px; font-size:12.5px; margin-bottom:6px;">Jetzt reinigen</button>
+      <div class="infSectionHead">👥 Personal</div>
+      <div id="employeeList"></div>
+    </div>
+
+    <div id="fTabBewertung" class="hidden" style="width:100%; max-width:320px;">
+      <div class="stars" id="starsDisplay"></div>
+      <p id="ratingText" style="text-align:center;"></p>
+    </div>
+
+    <div id="fTabWerbung" class="hidden" style="width:100%; max-width:320px; text-align:left;">
+      <div id="promoActive" style="text-align:center; margin-bottom:10px; color:#8be08a; font-weight:bold;"></div>
+      <div id="promoList"></div>
+    </div>
+
+    <button class="btn" id="continueBtn">Laden wieder öffnen</button>
+  </div>
+
+  <div id="paypalConfirmScreen" class="overlay hidden">
+    <div class="ppLogoBig">🅿️</div>
+    <h1>Zahlung bestätigen</h1>
+    <p id="paypalConfirmDesc"></p>
+    <div class="ppConfirmAmount" id="paypalConfirmAmount">0,00€</div>
+    <p style="font-size:11.5px; opacity:.75;">Zahlungen ab 120,00€ müssen von dir bestätigt werden.</p>
+    <button class="btn" id="paypalConfirmYesBtn" style="width:100%; max-width:280px;">Bezahlen</button>
+    <button class="btn ghost" id="paypalConfirmNoBtn" style="width:100%; max-width:280px;">Abbrechen</button>
+  </div>
+
+  <div id="clLoginOv" class="overlay hidden">
+    <div class="clBox">
+      <div class="admBigIco">☁️</div>
+      <h2 id="clLoginTitle">Mit Account anmelden</h2>
+      <p class="clSub" id="clLoginSub">Dein Spielstand auf Handy, iPad und PC – und ein @username für Rangliste & Geld senden.</p>
+      <button class="clGoogle" id="clGoogleBtn"><span class="gIco">G</span>Mit Google anmelden</button>
+      <div class="clOr"><span>oder mit E-Mail</span></div>
+      <input id="clEmail" type="email" autocomplete="email" autocapitalize="off" placeholder="E-Mail">
+      <input id="clPass" type="password" autocomplete="current-password" placeholder="Passwort (mind. 6 Zeichen)">
+      <div class="clErr" id="clErr"></div>
+      <div class="clRow"><button class="admGo" id="clLoginBtn">Anmelden</button><button class="admGo ghost" id="clSignupBtn">Konto erstellen</button></div>
+      <div class="clRow"><button class="admLink" id="clForgot">Passwort vergessen?</button><button class="admLink muted" id="clCancel">Abbrechen</button></div>
+    </div>
+  </div>
+  <div id="clAskOv" class="overlay hidden">
+    <div class="clBox">
+      <h2 id="clAskTitle"></h2>
+      <p class="clSub" id="clAskText"></p>
+      <div id="clAskBtns" class="clBtns"></div>
+    </div>
+  </div>
+
+  <div id="taxPopup" class="overlay hidden">
+    <div class="taxIcon" id="taxPopIcon">🏛️</div>
+    <h1 id="taxPopTitle">Finanzamt</h1>
+    <p id="taxPopText"></p>
+    <div id="taxPopBtns"></div>
+  </div>
+
+  <div id="jailScreen" class="overlay hidden">
+    <div class="jailArt" id="jailArt"></div>
+    <div class="jailTimer" id="jailTimer">01:00</div>
+    <p class="jailReason" id="jailReason"></p>
+    <div id="jailQuizBox" class="hidden">
+      <div id="jailQProg"></div>
+      <div id="jailQText"></div>
+      <div id="jailQOpts"></div>
+      <div id="jailFlash"></div>
+    </div>
+    <button class="btn gold" id="jailEscapeBtn" style="width:100%; max-width:300px;">🔓 Ausbruch versuchen (5 Fragen)</button>
+    <p class="jailWarn" id="jailWarn">Läuft die Zeit ab, wird alles beschlagnahmt: Geld, Tickets, Aktien und Crypto, Autos, Darkweb-Ware. Dazu verlierst du 1 Rebirth-Stufe.</p>
+  </div>
+
+  <div id="bizEventScreen" class="overlay hidden">
+    <div class="ppLogoBig" id="bizEventIcon" style="background:linear-gradient(160deg,#c9a24a,#5a3ea8);">🏢</div>
+    <h1 id="bizEventTitle">Wichtige Entscheidung</h1>
+    <p id="bizEventBiz" style="color:var(--gold); font-weight:bold;"></p>
+    <p id="bizEventText"></p>
+    <button class="btn" id="bizEventYesBtn" style="width:100%; max-width:280px;"></button>
+    <button class="btn ghost" id="bizEventNoBtn" style="width:100%; max-width:280px;"></button>
+  </div>
+
+  <div id="rebirthScreen" class="overlay hidden">
+    <h1>🔁 Rebirth</h1>
+    <p id="rebirthText"></p>
+    <button class="btn gold" id="rebirthConfirmBtn">Rebirth durchführen</button>
+    <button class="btn ghost" id="rebirthCancelBtn">Abbrechen</button>
+  </div>
+
+  <div id="overScreen" class="overlay hidden">
+    <h1>Laden geschlossen!</h1>
+    <p id="overText"></p>
+    <button class="btn" id="retryBtn">Neuer Tag</button>
+  </div>
+
+</div>
+
+<audio id="bgMusic" loop preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-bgMusic}}"></audio>
+<audio id="concertAudio" loop preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-concertAudio}}"></audio>
+<audio id="brazilAudio" loop preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-brazilAudio}}"></audio>
+<audio id="engineAudio" loop preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-engineAudio}}"></audio>
+<audio id="crabAudio" loop preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-crabAudio}}"></audio>
+<audio id="russiaAudio" loop preload="none"></audio>
+<audio id="espressoAudio" loop preload="none"></audio>
+<audio id="madisonAudio" loop preload="none"></audio>
+<audio id="pianoAudio" preload="none"></audio>
+<audio id="casinoSfx" preload="auto" src="data:audio/mpeg;base64,{{asset:audio/body-casinoSfx}}"></audio>
+<audio id="primeAudio" loop preload="none"></audio>
+<audio id="vertiyAudio" loop preload="none"></audio>
+<audio id="tjrAudio" loop preload="none"></audio>
+<audio id="badEnoughAudio" loop preload="none"></audio>
+<audio id="yesBabyAudio" loop preload="none"></audio>
+<audio id="galaxyAudio" loop preload="none"></audio>
+<audio id="xmasAudio" loop preload="none"></audio>
+<audio id="halloweenAudio" loop preload="none"></audio>
+<audio id="chipiAudio" loop preload="none"></audio>
+<audio id="gatitoAudio" loop preload="none"></audio>
+<audio id="oiiaAudio" loop preload="none"></audio>
