@@ -1,0 +1,73 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Fabric Loom: 1.19.7
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+Cannot remap schedule because it does not exist in any of the targets [net/minecraft/class_6757]
+Cannot remap handleLogin because it does not exist in any of the targets [net/minecraft/class_634]
+Cannot remap close because it does not exist in any of the targets [net/minecraft/class_634]
+Cannot remap enableChunkLight because it does not exist in any of the targets [net/minecraft/class_634]
+Cannot remap save because it does not exist in any of the targets [net/minecraft/class_3898]
+Cannot remap updateLightTexture(F)V because it does not exist in any of the targets [net/minecraft/class_765]
+Cannot remap renderGroup because it does not exist in any of the targets [net/minecraft/class_11532]
+Cannot remap forName(Ljava/lang/String;)Ljava/util/concurrent/Executor; because it does not exist in any of the targets [net/minecraft/class_10207]
+Cannot remap renderLevel because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap prepareChunkRenders because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap teleport because it does not exist in any of the targets [net/minecraft/class_3222]
+Cannot remap setServerLevel because it does not exist in any of the targets [net/minecraft/class_3222]
+Cannot remap init because it does not exist in any of the targets [net/minecraft/class_429]
+Cannot remap setupFog because it does not exist in any of the targets [net/minecraft/class_758]
+
+> Task :compileJava NO-SOURCE
+> Task :remapSourcesJar SKIPPED
+> Task :processTestResources NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :processClientResources
+> Task :processResources
+> Task :classes
+
+> Task :processIncludeJars
+(oNqCUHFk) is not valid semver for dependency maven.modrinth:distanthorizons:oNqCUHFk
+
+> Task :compileClientJava
+Note: /home/runner/work/oemer-client/oemer-client/src/client/java/com/oemer/client/feature/SchematicPlacer.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :clientClasses
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :jar
+> Task :remapJar
+> Task :assemble
+> Task :build
+
+[Incubating] Problems report is available at: file:///home/runner/work/oemer-client/oemer-client/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 20s
+6 actionable tasks: 6 executed
+Configuration cache entry stored.
