@@ -1,6 +1,6 @@
 # Morning Report — DönerGame v2.0 „Empire“
 
-Branch: `claude/magical-hopper-up8sua` · fertige Datei: `dist/doenergame.html` (15,6 MB, offline lauffähig) · Tag: `v2.0-empire`
+Branch: `claude/magical-hopper-up8sua` · fertige Datei: `doenergame/dist/doenergame.html` (15,6 MB, offline lauffähig) · Tag `v2.0-empire` = Commit `f3b1493` (nur lokal gesetzt, siehe Abschnitt 7)
 
 ## 1. Kurzfassung in 5 Sätzen
 1. Das Empire-Update ist eingebaut: ein neuer **Shop 2.0** mit Hands-On-Minispiel, Staff, 53 Upgrades, 36 Gerichten, Locations und Kampagnen, eine **Kampagne mit 10 Kapiteln** und 6 Bossen sowie **Rebirth mit Stars und Mastery Tree**.
@@ -57,7 +57,15 @@ Alle Seeds (3/7/11/42/99): 4 von 5 liegen insgesamt im ±25-%-Rahmen. Details in
 
 ## 7. So machst du es rückgängig
 - **Ganz zurück:** `legacy/doenerladen_3.original.html` ist das unveränderte Original (SHA-256 in `docs/CODEMAP.md`).
-- **Git-Stände:** `git tag` zeigt `stable-phase-1` … `stable-phase-5`, `stable-phase-9` und `v2.0-empire`. Zum Beispiel `git checkout stable-phase-5`.
+- **Git-Stände:** Die Tags konnte ich **nicht pushen**, weil die Session nur auf den Branch schreiben darf (HTTP 403 bei Tags). Hier die Commits, auf die sie zeigen. Du kannst sie selbst setzen, z. B. mit `git tag v2.0-empire f3b1493 && git push origin v2.0-empire`:
+
+  | Tag | Commit | Stand |
+  |---|---|---|
+  | `stable-phase-0` | `5bf4037` | Werkzeuge, Original-Backup, Split (Round-Trip byte-identisch) |
+  | `stable-phase-1` … `-4` | `4cf58ce` | v2-Laufzeit komplett (Shop, Kapitel, Prestige, Apps, Familie, UI) |
+  | `stable-phase-5` | `e0d41d7` | + Economy Bridge, Veteranen-Bonus, Shop-Extras |
+  | `stable-phase-9` | `38e67bf` | + Rebalancing, Familien-Fix, Doku |
+  | `v2.0-empire` | `f3b1493` | finaler Build + dieser Bericht |
 - **Einzelne Systeme abschalten** (ohne Code): `?debug=1` → Einstellungen → Debug-Flags (shop2, family, bank, delivery, lab, quests, …).
 - **Spielstände:** Vor der ersten v2-Migration wird jeder Account als `pre2:<id>` in IndexedDB gesichert. Das alte Backup-System (Ringe und Tagesstände) läuft unverändert weiter.
 - **Nur Legacy bauen:** `node tools/build.mjs --no-v2`.
